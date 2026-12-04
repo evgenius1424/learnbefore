@@ -1,22 +1,7 @@
 import type { BookInfo } from '../../books/model'
-import { appearances, type Appearance } from '../appearance'
 import { Cover, PlusIcon } from '../parts'
 
-export function Library({
-  shelf,
-  appearance,
-  setAppearance,
-  open,
-  preload,
-  add,
-}: {
-  shelf: BookInfo[]
-  appearance: Appearance
-  setAppearance: (appearance: Appearance) => void
-  open: (id: string) => void
-  preload: (id: string) => void
-  add: () => void
-}) {
+export function Library({ shelf, open, preload, add }: { shelf: BookInfo[]; open: (id: string) => void; preload: (id: string) => void; add: () => void }) {
   return (
     <>
       <h1 className="title">Your books</h1>
@@ -31,15 +16,6 @@ export function Library({
           <span>Add a book</span>
         </button>
       </div>
-      <footer className="footnotes">
-        <div className="appearance" aria-label="Appearance">
-          {appearances.map((item) => (
-            <button key={item.value} aria-pressed={appearance === item.value} onClick={() => setAppearance(item.value)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </footer>
     </>
   )
 }

@@ -3,7 +3,6 @@ import { loadBook, loadShelf, removeBook, saveBook } from '../books/library'
 import type { BookInfo, Card, WordState } from '../books/model'
 import { warmPicker } from '../books/picking'
 import type { Level } from '../picker/picker'
-import { useAppearance } from './appearance'
 import { Library } from './screens/Library'
 import { useStored } from './storage'
 
@@ -20,7 +19,6 @@ export function App() {
   const [words, setWords] = useStored<Record<string, WordState>>('words', {})
   const [level, setLevel] = useStored<Level>('level', 'comfortable')
   const [searching, setSearching] = useState<boolean>()
-  const [appearance, setAppearance] = useAppearance()
 
   useEffect(() => {
     loadShelf().then(setShelf, () => setShelf([]))
@@ -79,14 +77,7 @@ export function App() {
       <main>
         <Suspense fallback={null}>
           {screen.name === 'library' && (
-            <Library
-              shelf={shelf}
-              appearance={appearance}
-              setAppearance={setAppearance}
-              open={openBook}
-              preload={(id) => void Promise.all([loadBook(id), loadBookPage()])}
-              add={() => setScreen({ name: 'add' })}
-            />
+            <Library shelf={shelf} open={openBook} preload={(id) => void Promise.all([loadBook(id), loadBookPage()])} add={() => setScreen({ name: 'add' })} />
           )}
           {screen.name === 'add' && (
             <AddBook

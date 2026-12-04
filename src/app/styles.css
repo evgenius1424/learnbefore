@@ -5,31 +5,23 @@
 @import 'shadcn/tailwind.css';
 
 :root {
-  color-scheme: dark;
-  --ground: light-dark(#f4f1ea, #111517);
-  --raised: light-dark(#efebe3, #181d20);
-  --raised-focus: light-dark(#fbf9f4, #1b2124);
-  --ink: light-dark(#1a1a18, #ede6d6);
-  --glow: light-dark(#e4dfd4, #1a2424);
-  --danger: light-dark(#9a3b22, #f0b9a4);
-  --soft: color-mix(in srgb, var(--ink) 80%, transparent);
-  --dim: color-mix(in srgb, var(--ink) 66%, transparent);
-  --faint: color-mix(in srgb, var(--ink) 48%, transparent);
-  --line: color-mix(in srgb, var(--ink) 10%, transparent);
-  --edge: color-mix(in srgb, var(--ink) 20%, transparent);
-  --wash: color-mix(in srgb, var(--ink) 6%, transparent);
-  --cover-0: linear-gradient(160deg, #2a3238 0%, #161b1e 100%);
-  --cover-1: linear-gradient(160deg, #2b2a25 0%, #15140f 100%);
-  --cover-2: linear-gradient(160deg, #262a33 0%, #13151a 100%);
-  --cover-3: linear-gradient(160deg, #2c2826 0%, #171413 100%);
-  --cover-4: linear-gradient(160deg, #23302c 0%, #121816 100%);
+  --ground: #111517;
+  --raised: #181d20;
+  --ink: #ede6d6;
+  --soft: rgba(237, 230, 214, 0.8);
+  --dim: rgba(237, 230, 214, 0.66);
+  --faint: rgba(237, 230, 214, 0.45);
+  --line: rgba(237, 230, 214, 0.1);
+  --edge: rgba(237, 230, 214, 0.2);
+  --wash: rgba(237, 230, 214, 0.06);
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --sans: 'Inter Variable', system-ui, sans-serif;
+  color-scheme: dark;
   --background: var(--ground);
   --foreground: var(--ink);
   --card: var(--raised);
   --card-foreground: var(--ink);
-  --popover: light-dark(#fbf9f4, #1c2225);
+  --popover: #1c2225;
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--ground);
@@ -37,22 +29,13 @@
   --secondary-foreground: var(--ink);
   --muted: var(--wash);
   --muted-foreground: var(--dim);
-  --accent: color-mix(in srgb, var(--ink) 10%, transparent);
+  --accent: rgba(237, 230, 214, 0.1);
   --accent-foreground: var(--ink);
-  --destructive: var(--danger);
-  --border: color-mix(in srgb, var(--ink) 12%, transparent);
-  --input: color-mix(in srgb, var(--ink) 16%, transparent);
-  --ring: color-mix(in srgb, var(--ink) 60%, transparent);
+  --destructive: #f0b9a4;
+  --border: rgba(237, 230, 214, 0.12);
+  --input: rgba(237, 230, 214, 0.16);
+  --ring: rgba(237, 230, 214, 0.6);
   --radius: 0.875rem;
-}
-
-:root[data-theme='day'] {
-  color-scheme: light;
-  --cover-0: linear-gradient(160deg, #e3ddd0 0%, #d2cbbc 100%);
-  --cover-1: linear-gradient(160deg, #e6e0d2 0%, #d6cdb8 100%);
-  --cover-2: linear-gradient(160deg, #dedcd6 0%, #cbc8c0 100%);
-  --cover-3: linear-gradient(160deg, #e7ddd5 0%, #d5c7bb 100%);
-  --cover-4: linear-gradient(160deg, #dde2da 0%, #c9d0c5 100%);
 }
 
 * {
@@ -61,14 +44,7 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 0 0, var(--glow), transparent 520px),
-    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 460px), var(--ground);
-  background-attachment: fixed;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -154,7 +130,7 @@ nav {
 .ghost:hover,
 .round:hover:not(:disabled),
 .book:hover {
-  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  border-color: rgba(237, 230, 214, 0.4);
 }
 
 .primary {
@@ -224,7 +200,7 @@ nav {
 
 .book {
   background: var(--raised);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border: 1px solid rgba(237, 230, 214, 0.12);
   border-radius: 20px;
   padding: 0;
   overflow: hidden;
@@ -233,47 +209,10 @@ nav {
   display: flex;
 }
 
-.footnotes {
-  margin-top: 56px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  align-items: center;
-  font-size: 14px;
-}
-
-.appearance {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--wash);
-}
-
-.appearance button {
-  border: 0;
-  background: none;
-  padding: 6px 14px;
-  border-radius: 999px;
-  color: var(--faint);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.appearance button:hover {
-  color: var(--dim);
-}
-
-.appearance button[aria-pressed='true'] {
-  background: var(--raised);
-  color: var(--ink);
-  box-shadow: 0 1px 2px color-mix(in srgb, black 12%, transparent);
-}
-
 .book.add {
   background: none;
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
+  border-color: rgba(237, 230, 214, 0.24);
   color: var(--dim);
   flex-direction: column;
   align-items: center;
@@ -318,7 +257,7 @@ nav {
 select,
 textarea {
   background: var(--raised);
-  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border: 1px solid rgba(237, 230, 214, 0.16);
   border-radius: 14px;
   padding: 14px 16px;
 }
@@ -337,7 +276,7 @@ textarea::placeholder {
   max-height: 50vh;
   padding: 18px 20px;
   border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border: 1px solid rgba(237, 230, 214, 0.14);
   background: var(--raised);
   font-family: var(--serif);
   font-size: 18px;
@@ -355,15 +294,15 @@ textarea::placeholder {
 }
 
 .paste:hover {
-  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
+  border-color: rgba(237, 230, 214, 0.24);
 }
 
 .paste:focus,
 .paste:focus-visible {
   outline: none;
-  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
-  background: var(--raised-focus);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 5%, transparent);
+  border-color: rgba(237, 230, 214, 0.4);
+  background: #1b2124;
+  box-shadow: 0 0 0 6px rgba(237, 230, 214, 0.05);
 }
 
 .paste-actions {
@@ -382,7 +321,7 @@ textarea::placeholder {
 .drop {
   position: relative;
   background: var(--raised);
-  border: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border: 1px dashed rgba(237, 230, 214, 0.3);
   border-radius: 20px;
   padding: 56px 24px;
   display: flex;
@@ -395,7 +334,7 @@ textarea::placeholder {
 
 .drop:hover,
 .drop.dragging {
-  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  border-color: rgba(237, 230, 214, 0.55);
 }
 
 .drop:focus-within {
@@ -416,7 +355,7 @@ textarea::placeholder {
 
 .problem {
   margin: 0;
-  color: var(--danger);
+  color: #f0b9a4;
 }
 
 .reading {
@@ -428,7 +367,7 @@ textarea::placeholder {
 .bar {
   height: 4px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  background: rgba(237, 230, 214, 0.12);
   overflow: hidden;
 }
 
@@ -552,8 +491,8 @@ textarea::placeholder {
 
 .chip:hover,
 .chip:focus-visible {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  background: rgba(237, 230, 214, 0.12);
+  border-color: rgba(237, 230, 214, 0.28);
 }
 
 .chip.entering {
@@ -640,7 +579,7 @@ textarea::placeholder {
 
 .card {
   background: var(--raised);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border: 1px solid rgba(237, 230, 214, 0.12);
   border-radius: 28px;
   padding: 56px 48px 32px;
   min-height: 400px;
@@ -680,7 +619,7 @@ textarea::placeholder {
   font-family: var(--serif);
   font-style: italic;
   font-size: 20px;
-  color: color-mix(in srgb, var(--ink) 85%, transparent);
+  color: rgba(237, 230, 214, 0.85);
 }
 
 .example u {

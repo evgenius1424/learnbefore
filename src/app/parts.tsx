@@ -3,7 +3,7 @@ import type { Card } from '../books/model'
 
 export function Cover({ title }: { title: string }) {
   return (
-    <div className="cover" style={{ background: `var(--cover-${hash(title) % 5})` }}>
+    <div className="cover" style={{ background: covers[hash(title) % covers.length] }}>
       <span>{title}</span>
     </div>
   )
@@ -88,3 +88,11 @@ function hash(text: string): number {
   for (const char of text) value = (value * 31 + char.charCodeAt(0)) >>> 0
   return value
 }
+
+const covers = [
+  'linear-gradient(160deg, #2A3238 0%, #161B1E 100%)',
+  'linear-gradient(160deg, #2B2A25 0%, #15140F 100%)',
+  'linear-gradient(160deg, #262A33 0%, #13151A 100%)',
+  'linear-gradient(160deg, #2C2826 0%, #171413 100%)',
+  'linear-gradient(160deg, #23302C 0%, #121816 100%)',
+]
