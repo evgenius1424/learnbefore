@@ -14,10 +14,14 @@ export interface Chapter {
   words: Card[]
 }
 
-export interface Book {
+export interface BookInfo {
   id: string
   title: string
   level: Level
+  added: number
+}
+
+export interface Book extends BookInfo {
   chapters: Chapter[]
 }
 

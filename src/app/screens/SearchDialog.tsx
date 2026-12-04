@@ -1,34 +1,26 @@
-import { useEffect, useState } from 'react'
-import { SearchIcon } from 'lucide-react'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
-import type { Book, Card, WordState } from '../books/model'
+import type { Book, BookInfo, Card, WordState } from '../../books/model'
+import { useAllBooks } from './Words'
 
-export function Search({
-  books,
+export default function SearchDialog({
+  open,
+  setOpen,
+  shelf,
   words,
   openBook,
   openWord,
   goTo,
 }: {
-  books: Book[]
+  open: boolean
+  setOpen: (open: boolean) => void
+  shelf: BookInfo[]
   words: Record<string, WordState>
   openBook: (id: string) => void
   openWord: (card: Card) => void
   goTo: (screen: 'add' | 'words') => void
 }) {
-  const [open, setOpen] = useState(false)
+  const books = useAllBooks(shelf)
   const cards = uniqueCards(books)
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault()
-        setOpen((current) => !current)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   const run = (value: string) => {
     setOpen(false)
@@ -43,18 +35,14 @@ export function Search({
 
   return (
     <>
-      <button className="tab search-trigger" aria-label="Search" onClick={() => setOpen(true)}>
-        <SearchIcon aria-hidden="true" />
-        <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
-      </button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Find a word or a book" className="search">
         <Command onAction={run} filter={matches}>
           <CommandInput placeholder="Find a word or a book" />
           <CommandEmpty className="text-muted-foreground empty:hidden">Nothing here yet</CommandEmpty>
           <CommandList className="search-list">
-            {books.length > 0 && (
+            {shelf.length > 0 && (
               <CommandGroup heading="Books">
-                {books.map((book) => (
+                {shelf.map((book) => (
                   <CommandItem key={book.id} value={`book:${book.id}`} label={book.title} className="search-item data-highlighted:bg-accent">
                     <span className="serif-item">{book.title}</span>
                   </CommandItem>
@@ -94,8 +82,6 @@ function matches(item: { label: string; keywords?: readonly string[] }, query: s
   if (texts.some((text) => text.startsWith(typed))) return 2
   return texts.some((text) => text.split(/\s+/).some((part) => part.startsWith(typed))) ? 1 : 0
 }
-
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
 
 function uniqueCards(books: Book[]): Map<string, Card> {
   const cards = new Map<string, Card>()

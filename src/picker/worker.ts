@@ -6,13 +6,9 @@ import { Lexicon } from './lexicon'
 import { pickWords, withLikeliestSense, type Level, type PickedWord } from './picker'
 import { tokenize } from './tokens'
 
-export interface PickRequest {
-  chapters: ChapterText[]
-  level: Level
-  known: string[]
-}
+export type PickRequest = { id: number; chapters: ChapterText[]; level: Level; known: string[] } | { id: number; warm: true }
 
-export type PickEvent = { type: 'chapter'; index: number; words: Card[] } | { type: 'done' } | { type: 'error'; message: string }
+export type PickEvent = { id: number } & ({ type: 'chapter'; index: number; words: Card[] } | { type: 'done' } | { type: 'error'; message: string })
 
 let lexicon: Promise<Lexicon> | undefined
 
@@ -20,15 +16,20 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
   try {
     lexicon ??= openLexicon()
     const loaded = await lexicon
+    if ('warm' in data) {
+      tokenize('Warm up.')
+      return post({ id: data.id, type: 'done' })
+    }
     const excluding = new Set(data.known)
     data.chapters.forEach((chapter, index) => {
       const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding }).map(card)
       words.forEach((word) => excluding.add(word.lemma))
-      post({ type: 'chapter', index, words })
+      post({ id: data.id, type: 'chapter', index, words })
     })
-    post({ type: 'done' })
+    post({ id: data.id, type: 'done' })
   } catch (error) {
-    post({ type: 'error', message: String(error) })
+    lexicon = undefined
+    post({ id: data.id, type: 'error', message: String(error) })
   }
 }
 

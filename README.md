@@ -17,3 +17,7 @@ The iOS repo is the source of truth. `public/` holds untouched copies of its `le
 - `npm test` checks that the TypeScript picker returns exactly the iOS picks, given the tokens Apple's NLTagger produced, and that with the browser tokenizer (wink-nlp) it still agrees on more than 95% of picks.
 
 Without Apple Intelligence to choose between meanings, the web uses the likeliest meaning, as iOS does on devices without it.
+
+## Performance
+
+`npm run perf` builds the app and drives it in Chrome: cold load, adding a 20-chapter book, tapping words known, moving between screens, a repeat visit and offline. Add `--slow` for a 4× slower CPU and a 10 Mbit network, `--book=<file>` to time a real book, and `--many=<n>` to add n more books first.

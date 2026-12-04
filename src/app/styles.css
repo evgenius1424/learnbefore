@@ -304,6 +304,7 @@ textarea::placeholder {
 }
 
 .paste-actions {
+  animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -459,6 +460,11 @@ textarea::placeholder {
   font-size: 28px;
 }
 
+.chapters section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -474,13 +480,29 @@ textarea::placeholder {
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--wash);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
 }
 
 .chip:hover,
 .chip:focus-visible {
   background: rgba(237, 230, 214, 0.12);
   border-color: rgba(237, 230, 214, 0.28);
+}
+
+.chip.entering {
+  animation: chip-in 0.32s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(4px);
+  }
+}
+
+.chip:active {
+  transform: scale(0.94);
 }
 
 .chip.seen {
@@ -736,6 +758,13 @@ textarea::placeholder {
   margin-left: auto;
   font-size: 13px;
   color: var(--faint);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 @media (max-width: 560px) {
