@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster, toast } from '@/components/ui/toast'
+import { Textarea } from '@ui-sdk/react/textarea'
 import { acceptedFiles, readFile, readFolder, readPasted, type BookText } from '../books/importing'
 import type { Book, Card, WordState } from '../books/model'
 import { pickChapters } from '../books/picking'
@@ -212,12 +213,33 @@ function AddBook({ level, setLevel, known, added }: { level: Level; setLevel: (l
       </label>
       <label className="field">
         <span>Or paste text</span>
-        <textarea rows={6} value={pasted} onChange={(event) => setPasted(event.target.value)} placeholder="A chapter or a whole book" />
+        <Textarea
+          className="paste"
+          autoResize
+          value={pasted}
+          onValueChange={setPasted}
+          submitShortcut="mod+enter"
+          onSubmit={() => pasted.trim() && start(async () => readPasted(pasted))}
+          placeholder="A chapter or a whole book"
+        />
       </label>
       {problem && <p className="problem">{problem}</p>}
-      <button className="primary large" disabled={!pasted.trim()} onClick={() => start(async () => readPasted(pasted))}>
-        Find the words
-      </button>
+      <AnimatePresence initial={false}>
+        {pasted.trim() && (
+          <motion.div
+            className="paste-actions"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+          >
+            <button className="primary large" onClick={() => start(async () => readPasted(pasted))}>
+              Find the words
+            </button>
+            <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵'}</kbd>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

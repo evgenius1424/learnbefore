@@ -271,6 +271,50 @@ textarea::placeholder {
   color: var(--faint);
 }
 
+.paste {
+  width: 100%;
+  min-height: 132px;
+  max-height: 50vh;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(237, 230, 214, 0.14);
+  background: var(--raised);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  resize: none;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.paste::placeholder {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.paste:hover {
+  border-color: rgba(237, 230, 214, 0.24);
+}
+
+.paste:focus,
+.paste:focus-visible {
+  outline: none;
+  border-color: rgba(237, 230, 214, 0.4);
+  background: #1b2124;
+  box-shadow: 0 0 0 6px rgba(237, 230, 214, 0.05);
+}
+
+.paste-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.paste-actions kbd {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--faint);
+}
+
 .drop {
   position: relative;
   background: var(--raised);
