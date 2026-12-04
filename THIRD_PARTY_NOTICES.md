@@ -1,6 +1,6 @@
 # Third-party notices
 
-Learnbefore is built on open data, fonts and libraries. Thank you to their authors. The full licence texts for the data and fonts are in [`public/licenses`](public/licenses) and [`public/fonts`](public/fonts), and the app lists them at [learnbefore.com/notices.html](https://learnbefore.com/notices.html).
+Learnbefore is built on open data, fonts and libraries. Thank you to their authors. The full licence texts for the data and fonts are in [`public/licenses`](public/licenses) and [`public/fonts`](public/fonts).
 
 ## Data
 
