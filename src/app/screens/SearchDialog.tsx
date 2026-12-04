@@ -52,7 +52,13 @@ export default function SearchDialog({
             {cards.size > 0 && (
               <CommandGroup heading="Words">
                 {[...cards.values()].map((card) => (
-                  <CommandItem key={card.lemma} value={`word:${card.lemma}`} label={card.lemma} keywords={[card.surface]} className="search-item data-highlighted:bg-accent">
+                  <CommandItem
+                    key={card.lemma}
+                    value={`word:${card.lemma}`}
+                    label={card.lemma}
+                    keywords={[card.surface]}
+                    className="search-item data-highlighted:bg-accent"
+                  >
                     <span className="serif-item">{card.lemma}</span>
                     <span className="search-meaning">{card.meaning}</span>
                     {words[card.lemma] === 'known' && <span className="search-state">Known</span>}

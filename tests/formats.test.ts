@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { readBytes } from '../src/books/importing'
 import { palmDoc } from '../src/books/formats/mobi'
 
@@ -18,7 +18,9 @@ test.each(['epub', 'html', 'docx', 'odt', 'rtf', 'txt', 'fb2', 'mobi', 'pdf', 'n
 
 test('reads a book inside a zip', async () => {
   const { zipSync } = await import('fflate')
-  const zipped = zipSync({ 'Three Old Chapters.fb2': new Uint8Array(readFileSync('tests/books/book.fb2')) })
+  const zipped = zipSync({
+    'Three Old Chapters.fb2': new Uint8Array(readFileSync('tests/books/book.fb2')),
+  })
   const book = await readBytes(zipped, 'Three Old Chapters.fb2.zip')
   expect(book.title).toBe('Three Old Chapters')
   expect(book.chapters).toHaveLength(3)

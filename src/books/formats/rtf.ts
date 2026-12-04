@@ -13,7 +13,12 @@ export function rtfText(source: string): string {
     if (c === '{') {
       depth++
       i++
-      if (source.startsWith('\\*', i) || /^\\(fonttbl|colortbl|stylesheet|info|pict|header|footer|footnote|listtable|listoverridetable|rsidtbl|generator|xmlnstbl)\b/.test(source.slice(i, i + 20))) {
+      if (
+        source.startsWith('\\*', i) ||
+        /^\\(fonttbl|colortbl|stylesheet|info|pict|header|footer|footnote|listtable|listoverridetable|rsidtbl|generator|xmlnstbl)\b/.test(
+          source.slice(i, i + 20),
+        )
+      ) {
         skipped.push(depth)
       }
     } else if (c === '}') {

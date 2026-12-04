@@ -17,7 +17,10 @@ export async function readPdf(bytes: Uint8Array, fallbackTitle: string): Promise
   const texts = withoutRunningLines(pages).map(joinLines)
   const starts = await outlineStarts(doc)
   if (starts.length >= 2) {
-    const found: ChapterText[] = starts.map((start, i) => ({ name: start.title, text: texts.slice(start.page, starts[i + 1]?.page ?? texts.length).join('\n') }))
+    const found: ChapterText[] = starts.map((start, i) => ({
+      name: start.title,
+      text: texts.slice(start.page, starts[i + 1]?.page ?? texts.length).join('\n'),
+    }))
     const kept = found.filter((chapter) => wordCount(chapter.text) >= minimumChapterWords && !frontMatter.test(chapter.name))
     if (kept.length > 0) return { title, chapters: kept }
   }

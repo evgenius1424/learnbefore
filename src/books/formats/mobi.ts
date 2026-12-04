@@ -22,10 +22,13 @@ export function readMobi(bytes: Uint8Array, fallbackTitle: string): BookText {
   const title = (isMobiHeader && mobiTitle(header, headerView, encoding)) || fallbackTitle
 
   const decompress =
-    compression === 1 ? (data: Uint8Array) => data
-    : compression === 2 ? palmDoc
-    : compression === 17480 ? huffCdic(record, headerView.getUint32(0x70), headerView.getUint32(0x74))
-    : undefined
+    compression === 1
+      ? (data: Uint8Array) => data
+      : compression === 2
+        ? palmDoc
+        : compression === 17480
+          ? huffCdic(record, headerView.getUint32(0x70), headerView.getUint32(0x74))
+          : undefined
   if (!decompress) throw new Error('This Kindle file uses a format we can’t read')
 
   const parts: Uint8Array[] = []
@@ -37,7 +40,7 @@ export function readMobi(bytes: Uint8Array, fallbackTitle: string): BookText {
 
 export function palmDoc(data: Uint8Array): Uint8Array {
   const output: number[] = []
-  for (let i = 0; i < data.length; ) {
+  for (let i = 0; i < data.length;) {
     const c = data[i++]
     if (c === 0 || (c >= 0x09 && c <= 0x7f)) output.push(c)
     else if (c <= 0x08) for (let n = 0; n < c && i < data.length; n++) output.push(data[i++])

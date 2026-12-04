@@ -17,7 +17,8 @@ export function readFb2(bytes: Uint8Array, fallbackTitle: string): BookText {
       const name = child.localName
       if (name === 'title') blocks.push({ heading: element.localName === 'section', text: clean(child.textContent ?? '') })
       else if (name === 'section' || name === 'cite' || name === 'poem' || name === 'stanza' || name === 'epigraph') walk(child)
-      else if (name === 'p' || name === 'v' || name === 'subtitle' || name === 'text-author') blocks.push({ heading: false, text: clean(child.textContent ?? '') })
+      else if (name === 'p' || name === 'v' || name === 'subtitle' || name === 'text-author')
+        blocks.push({ heading: false, text: clean(child.textContent ?? '') })
     }
   }
   if (body) walk(body)

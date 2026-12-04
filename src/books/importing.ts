@@ -17,7 +17,9 @@ export async function readFile(file: File): Promise<BookText> {
 
 export async function readBytes(bytes: Uint8Array, name: string): Promise<BookText> {
   const title = name.replace(/^.*\//, '').replace(knownExtensions, '')
-  const start = strFromU8(bytes.subarray(0, 1024), true).replace(/^\uFEFF/, '').trimStart()
+  const start = strFromU8(bytes.subarray(0, 1024), true)
+    .replace(/^\uFEFF/, '')
+    .trimStart()
   if (isZip(bytes)) return readZip(unzipSync(bytes), title)
   if (start.startsWith('%PDF')) return (await import('./formats/pdf')).readPdf(bytes, title)
   if (isMobi(bytes)) return readMobi(bytes, title)
@@ -25,7 +27,8 @@ export async function readBytes(bytes: Uint8Array, name: string): Promise<BookTe
   if (isRtf(start)) return { title, chapters: chapters(rtfText(strFromU8(bytes, true))) }
   if (/^\s*(<!doctype html|<html|<\?xml[^>]*>\s*<html)/i.test(start) || /\.x?html?$/i.test(name)) return readHtml(decodeText(bytes), title)
   const text = decodeText(bytes)
-  if (/\.(srt|vtt)$/i.test(name) || /^WEBVTT|^\d+\r?\n\d\d:\d\d:\d\d[,.]\d+ -->/.test(start)) return { title, chapters: [{ name: 'the video', text: subtitles(text) }] }
+  if (/\.(srt|vtt)$/i.test(name) || /^WEBVTT|^\d+\r?\n\d\d:\d\d:\d\d[,.]\d+ -->/.test(start))
+    return { title, chapters: [{ name: 'the video', text: subtitles(text) }] }
   return { title, chapters: chapters(text) }
 }
 

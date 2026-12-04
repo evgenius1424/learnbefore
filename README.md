@@ -7,6 +7,8 @@ Everything runs in the browser. The book never leaves the device: the lexicon do
 ```sh
 npm install
 npm run dev
+npm run check   # format, lint and type check (Vite+: Oxfmt, Oxlint, tsrs)
+npm test
 ```
 
 ## Same words as the iPhone app

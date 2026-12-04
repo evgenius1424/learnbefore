@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test } from 'vite-plus/test'
 import { iosWordLimit, pickWords, type PickedWord } from '../src/picker/picker'
 import { goldens, levels, lexicon, type GoldenPick } from './fixtures'
 

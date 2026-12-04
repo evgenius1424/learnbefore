@@ -7,7 +7,17 @@ import { pickChapters, warmPicker } from '../../books/picking'
 import type { Level } from '../../picker/picker'
 import { UploadIcon } from '../parts'
 
-export default function AddBook({ level, setLevel, known, added }: { level: Level; setLevel: (level: Level) => void; known: () => string[]; added: (book: Book) => void }) {
+export default function AddBook({
+  level,
+  setLevel,
+  known,
+  added,
+}: {
+  level: Level
+  setLevel: (level: Level) => void
+  known: () => string[]
+  added: (book: Book) => Promise<void>
+}) {
   const [pasted, setPasted] = useState('')
   const [reading, setReading] = useState<{ text: BookText; ready: Set<number> }>()
   const [problem, setProblem] = useState('')
@@ -27,14 +37,18 @@ export default function AddBook({ level, setLevel, known, added }: { level: Leve
         setReading((current) => current && { ...current, ready: new Set(current.ready).add(index) }),
       )
       if (chapters.length === 0) throw new Error('No words worth learning here')
-      added({ id: crypto.randomUUID(), title: text.title, level, added: Date.now(), chapters })
+      await added({ id: crypto.randomUUID(), title: text.title, level, added: Date.now(), chapters })
     } catch (error) {
       setReading(undefined)
       setProblem(error instanceof Error ? error.message : String(error))
     }
   }
-  const chooseFile = (file: File | undefined) => file && start(() => readFile(file))
-  const submit = () => pasted.trim() && start(async () => readPasted(pasted))
+  const chooseFile = (file: File | undefined) => {
+    if (file) void start(() => readFile(file))
+  }
+  const submit = () => {
+    if (pasted.trim()) void start(async () => readPasted(pasted))
+  }
 
   if (reading) {
     const progress = reading.ready.size / reading.text.chapters.length
@@ -84,7 +98,7 @@ export default function AddBook({ level, setLevel, known, added }: { level: Leve
           event.preventDefault()
           setDragging(false)
           const entry = event.dataTransfer.items[0]?.webkitGetAsEntry()
-          if (entry?.isDirectory) start(() => readFolder(entry as FileSystemDirectoryEntry))
+          if (entry?.isDirectory) void start(() => readFolder(entry as FileSystemDirectoryEntry))
           else chooseFile(event.dataTransfer.files[0])
         }}
       >
@@ -95,7 +109,15 @@ export default function AddBook({ level, setLevel, known, added }: { level: Leve
       </label>
       <label className="field">
         <span>Or paste text</span>
-        <Textarea className="paste" autoResize value={pasted} onValueChange={setPasted} submitShortcut="mod+enter" onSubmit={submit} placeholder="A chapter or a whole book" />
+        <Textarea
+          className="paste"
+          autoResize
+          value={pasted}
+          onValueChange={setPasted}
+          submitShortcut="mod+enter"
+          onSubmit={submit}
+          placeholder="A chapter or a whole book"
+        />
       </label>
       {problem && <p className="problem">{problem}</p>}
       {pasted.trim() && (

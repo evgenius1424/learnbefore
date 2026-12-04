@@ -90,7 +90,10 @@ class Picker {
       for (const { entry, positions } of this.phraseMatches(position, lowered, tokens)) {
         const claimsWords = this.isWorthACard(entry)
         if (claimsWords && positions.some((p) => inPhrase.has(p))) continue
-        const surface = tokens.slice(position, positions.at(-1)! + 1).map((t) => t.surface).join(' ')
+        const surface = tokens
+          .slice(position, positions.at(-1)! + 1)
+          .map((t) => t.surface)
+          .join(' ')
         this.record(entry, sentences[token.sentence], surface, undefined, position, found)
         if (claimsWords) positions.forEach((p) => inPhrase.add(p))
       }

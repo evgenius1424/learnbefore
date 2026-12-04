@@ -5,7 +5,8 @@ import type { Book, BookInfo, Card, WordState } from '../../books/model'
 export default function Words({ shelf, words, review }: { shelf: BookInfo[]; words: Record<string, WordState>; review: (deck: Card[]) => void }) {
   const books = useAllBooks(shelf)
   const cards = new Map<string, Card>()
-  for (const book of books) for (const chapter of book.chapters) for (const card of chapter.words) if (words[card.lemma] && !cards.has(card.lemma)) cards.set(card.lemma, card)
+  for (const book of books)
+    for (const chapter of book.chapters) for (const card of chapter.words) if (words[card.lemma] && !cards.has(card.lemma)) cards.set(card.lemma, card)
   const list = [...cards.values()]
   const unsure = list.filter((card) => words[card.lemma] === 'seen')
   return (
@@ -37,7 +38,7 @@ export function useAllBooks(shelf: BookInfo[]): Book[] {
   const [books, setBooks] = useState<Book[]>([])
   useEffect(() => {
     let current = true
-    loadAllBooks(shelf).then((loaded) => current && setBooks(loaded))
+    void loadAllBooks(shelf).then((loaded) => current && setBooks(loaded))
     return () => {
       current = false
     }

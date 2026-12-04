@@ -23,7 +23,7 @@ export function App() {
   useEffect(() => {
     loadShelf().then(setShelf, () => setShelf([]))
     whenIdle(() => {
-      for (const load of screens) load()
+      for (const load of screens) void load()
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
     })
     const onKey = (event: KeyboardEvent) => {
@@ -47,7 +47,7 @@ export function App() {
   )
   const learn = (deck: Card[], ending: string, back: Screen) => deck.length && setScreen({ name: 'cards', deck, index: 0, ending, back })
   const openBook = (id: string) => {
-    loadBook(id)
+    void loadBook(id)
     setScreen({ name: 'book', id })
   }
 
@@ -76,14 +76,16 @@ export function App() {
       </header>
       <main>
         <Suspense fallback={null}>
-          {screen.name === 'library' && <Library shelf={shelf} open={openBook} preload={(id) => (loadBook(id), loadBookPage())} add={() => setScreen({ name: 'add' })} />}
+          {screen.name === 'library' && (
+            <Library shelf={shelf} open={openBook} preload={(id) => void Promise.all([loadBook(id), loadBookPage()])} add={() => setScreen({ name: 'add' })} />
+          )}
           {screen.name === 'add' && (
             <AddBook
               level={level}
               setLevel={setLevel}
               known={() => Object.keys(words).filter((lemma) => words[lemma] === 'known')}
-              added={(book) => {
-                saveBook(book)
+              added={async (book) => {
+                await saveBook(book)
                 setShelf((current) => [book, ...(current ?? [])])
                 setScreen({ name: 'book', id: book.id })
               }}
@@ -96,7 +98,7 @@ export function App() {
               markWord={markWord}
               learn={(deck, ending) => learn(deck, ending, screen)}
               remove={() => {
-                removeBook(screen.id)
+                void removeBook(screen.id)
                 setShelf((current) => current?.filter((book) => book.id !== screen.id))
                 setScreen({ name: 'library' })
               }}

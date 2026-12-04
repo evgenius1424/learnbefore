@@ -21,7 +21,10 @@ export function chapters(text: string): ChapterText[] {
   if (headings.length >= 2) {
     const found = headings.map((start, i) => ({
       name: lines[start].trim().replace(/[.:]$/, ''),
-      text: lines.slice(start + 1, headings[i + 1] ?? lines.length).join('\n').trim(),
+      text: lines
+        .slice(start + 1, headings[i + 1] ?? lines.length)
+        .join('\n')
+        .trim(),
     }))
     return found.filter((chapter) => wordCount(chapter.text) >= minimumChapterWords)
   }

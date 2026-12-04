@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { chapters, subtitles } from '../src/books/importing'
 
 const paragraph = (word: string) => Array.from({ length: 320 }, () => word).join(' ')

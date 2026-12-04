@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
   AlertDialog,
@@ -30,7 +30,9 @@ export default function BookPage({
 }) {
   const book = useBook(id)
   const latest = useRef({ words, markWord, learn })
-  latest.current = { words, markWord, learn }
+  useLayoutEffect(() => {
+    latest.current = { words, markWord, learn }
+  })
 
   const know = useCallback((lemma: string) => {
     const { words, markWord } = latest.current
@@ -56,11 +58,19 @@ export default function BookPage({
         <div className="cover-large">
           <Cover title={book.title} />
         </div>
-        <button className="primary" onClick={() => learn(book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'), 'Enjoy the book')}>
+        <button
+          className="primary"
+          onClick={() =>
+            learn(
+              book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'),
+              'Enjoy the book',
+            )
+          }
+        >
           Learn the whole book
         </button>
         <AlertDialog>
-          <AlertDialogTrigger render={<button className="quiet" />}>Remove</AlertDialogTrigger>
+          <AlertDialogTrigger className="quiet">Remove</AlertDialogTrigger>
           <AlertDialogContent className="rounded-3xl bg-card p-7">
             <AlertDialogHeader>
               <AlertDialogTitle className="font-serif text-2xl font-normal">Remove {book.title}?</AlertDialogTitle>
@@ -77,7 +87,13 @@ export default function BookPage({
       <div className="chapters">
         <p className="hint">Tap a word you already know</p>
         {book.chapters.map((chapter, index) => (
-          <ChapterSection key={index} chapter={chapter} states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')} know={know} learn={learnChapter} />
+          <ChapterSection
+            key={index}
+            chapter={chapter}
+            states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')}
+            know={know}
+            learn={learnChapter}
+          />
         ))}
       </div>
       <Toaster />
@@ -85,7 +101,17 @@ export default function BookPage({
   )
 }
 
-const ChapterSection = memo(function ChapterSection({ chapter, states, know, learn }: { chapter: Chapter; states: string; know: (lemma: string) => void; learn: (cards: Card[]) => void }) {
+const ChapterSection = memo(function ChapterSection({
+  chapter,
+  states,
+  know,
+  learn,
+}: {
+  chapter: Chapter
+  states: string
+  know: (lemma: string) => void
+  learn: (cards: Card[]) => void
+}) {
   const chips = useRef<HTMLDivElement>(null)
   const items = chapter.words.map((card, i) => ({ card, seen: states[i] === 's' })).filter((_, i) => states[i] !== 'k')
   const remaining = items.map((item) => item.card)
@@ -109,7 +135,8 @@ const ChapterSection = memo(function ChapterSection({ chapter, states, know, lea
         const after = child.getBoundingClientRect()
         const dx = before.left - after.left
         const dy = before.top - after.top
-        if (dx || dy) child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' })
+        if (dx || dy)
+          child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' })
       }
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish()
@@ -156,7 +183,7 @@ function useBook(id: string): Book | undefined {
   const [book, setBook] = useState(() => cachedBook(id))
   useEffect(() => {
     let current = true
-    loadBook(id).then((loaded) => current && setBook(loaded))
+    void loadBook(id).then((loaded) => current && setBook(loaded))
     return () => {
       current = false
     }

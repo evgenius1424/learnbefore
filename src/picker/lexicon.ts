@@ -54,7 +54,15 @@ export class Lexicon {
     this.version = String(rows("SELECT value FROM meta WHERE key = 'version'")[0]?.[0] ?? 'unknown')
     const separable = new Map<number, boolean>()
     for (const [id, lemma, phrase, isSeparable, rank, flags] of rows('SELECT id, lemma, phrase, separable, rank, flags FROM entries ORDER BY id')) {
-      const entry: Entry = { id: Number(id), lemma: String(lemma), isPhrase: phrase !== 0, rank: rank === null ? null : Number(rank), flags: Number(flags), ipa: ipa.get(String(lemma)) ?? '', senses: [] }
+      const entry: Entry = {
+        id: Number(id),
+        lemma: String(lemma),
+        isPhrase: phrase !== 0,
+        rank: rank === null ? null : Number(rank),
+        flags: Number(flags),
+        ipa: ipa.get(String(lemma)) ?? '',
+        senses: [],
+      }
       this.byId.set(entry.id, entry)
       this.byLemma.set(entry.lemma, entry)
       separable.set(entry.id, isSeparable !== 0)
@@ -129,7 +137,10 @@ function roleOf(role: string): Role {
 }
 
 function list(text: string): string[] {
-  return text.split(',').map((item) => item.trim()).filter(Boolean)
+  return text
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
 }
 
 function pronunciations(text: string): Map<string, string> {
@@ -144,5 +155,8 @@ function pronunciations(text: string): Map<string, string> {
 }
 
 function lines(text: string): string[] {
-  return text.split(/\r?\n/).map((line) => line.trim().toLowerCase()).filter(Boolean)
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim().toLowerCase())
+    .filter(Boolean)
 }

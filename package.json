@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "test": "vp test run",
     "sync-ios": "scripts/sync-ios.sh",
-    "perf": "vite build && node scripts/perf.mjs"
+    "perf": "vp build && node scripts/perf.mjs",
+    "check": "vp check",
+    "fix": "vp check --fix"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -37,7 +39,10 @@
     "playwright-core": "^1.65.2",
     "shadcn": "^4.24.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
   }
 }
