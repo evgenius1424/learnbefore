@@ -293,6 +293,10 @@ textarea::placeholder {
   font-style: italic;
 }
 
+.serif-italic-loading .paste::placeholder {
+  color: transparent;
+}
+
 .paste:hover {
   border-color: rgba(237, 230, 214, 0.24);
 }
