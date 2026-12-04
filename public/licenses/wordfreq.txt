@@ -1,0 +1,12 @@
+wordfreq 3.1.1, by Robyn Speer
+https://github.com/rspeer/wordfreq
+
+Learnbefore's English word frequency list is derived from the wordfreq data (top_n_list("en", 100000), filtered to lowercase alphabetic words).
+
+The wordfreq data is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0). The derived list is shared under the same licence.
+
+You are free to share and adapt this material for any purpose, even commercially, as long as you give appropriate credit, provide a link to the licence, indicate if changes were made, and distribute your contributions under the same licence.
+
+Full licence: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+wordfreq contains data extracted from Google Books Ngrams, Wikipedia, OpenSubtitles, SUBTLEX, Twitter, Reddit, the Common Crawl via OSCAR and other sources, credited in the wordfreq README.

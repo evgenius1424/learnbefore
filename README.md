@@ -1,36 +1,19 @@
-# Learnbefore
+# learnbefore for the web
 
-[![Build](https://github.com/evgenius1424/learnbefore/actions/workflows/build.yml/badge.svg)](https://github.com/evgenius1424/learnbefore/actions/workflows/build.yml)
+Add a book, get the words worth learning before each chapter, learn them on cards, then read.
 
-Learnbefore is a platform designed to help you discover unfamiliar words, allowing you to learn them in advance, before
-encountering them in films, books, blogs, etc.
+Everything runs in the browser. The book never leaves the device: the lexicon downloads once and a worker picks the words.
 
-<p align="center">
-  <img src="img/learnie.jpg" alt="Learnie" style="width: 200px">
-</p>
+```sh
+npm install
+npm run dev
+```
 
-## Development Status
+## Same words as the iPhone app
 
-🚧 **Beta Stage: Base Functionality Ready**
+The iOS repo is the source of truth. `public/` holds untouched copies of its `lexicon-en.sqlite`, stopwords and pronunciations, which the browser reads directly with sql.js, and `src/picker` is a port of its `LexiconPicker`. The web shows every word above the threshold instead of stopping at 15, and picks each chapter without the words of the chapters before it.
 
-The [learnbefore.com](https://learnbefore.com) has progressed to the beta stage of development. The website is now
-deployed and supports authentication
-and persistence. While development remains active, the core functionality is available and ready to use.
+- `npm run sync-ios [path]` copies those files from the iOS repo and regenerates `parity/golden` by running the real Swift picker on the eval excerpts.
+- `npm test` checks that the TypeScript picker returns exactly the iOS picks, given the tokens Apple's NLTagger produced, and that with the browser tokenizer (wink-nlp) it still agrees on more than 95% of picks.
 
-## How to use
-
-You can login to the website and see the chat page. Entering the text and clicking Send will give you a list of likely
-unfamiliar words that you can learn in advance.
-
-## Social Media Accounts
-
-Follow us on Twitter and Instagram to stay updated on our progress, exciting features, and language learning tips!
-
-- Website: [learnbefore.com](https//learnbefore.com)
-- Twitter: [@learnbeforecom](https://twitter.com/learnbeforecom)
-- Instagram: [@learnbeforecom](https://www.instagram.com/learnbeforecom/)
-- Threads [@learnbeforecom](https://www.threads.net/@learnbeforecom)
-- YouTube [@LearnBefore](https://www.youtube.com/@LearnBefore)
-
-Feel free to reach out, share your thoughts, and join the community as we embark on this language learning journey
-together! 🌐✨
+Without Apple Intelligence to choose between meanings, the web uses the likeliest meaning, as iOS does on devices without it.

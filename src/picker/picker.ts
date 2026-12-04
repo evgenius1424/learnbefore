@@ -1,0 +1,336 @@
+import { adjectiveForms, americanSpelling, baseForms, length } from './inflections'
+import { internationalFlag, type Entry, type Lexicon, type PhrasePattern, type Sense } from './lexicon'
+
+export type Level = 'gettingBy' | 'comfortable' | 'almostFluent'
+
+export interface Token {
+  surface: string
+  lemma?: string | null
+  pos?: string | null
+  name: boolean
+  sentence: number
+}
+
+export interface Text {
+  sentences: string[]
+  tokens: Token[]
+}
+
+export interface WordSense {
+  partOfSpeech: string
+  gloss: string
+  meaning: string
+  example: string
+  core?: string
+}
+
+export interface PickedWord {
+  lemma: string
+  surface: string
+  ipa: string
+  position: number
+  sense?: WordSense
+  senses: WordSense[]
+  sentences: string[]
+}
+
+export const iosWordLimit = 15
+export const minimumValue = 2
+export const phraseGap = 3
+export const sentencesPerWord = 3
+
+export function pickWords(lexicon: Lexicon, text: Text, level: Level, options: { excluding?: Set<string>; limit?: number } = {}): PickedWord[] {
+  return new Picker(lexicon, level).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
+}
+
+export function withLikeliestSense(word: PickedWord): PickedWord {
+  return word.sense || word.senses.length === 0 ? word : { ...word, sense: word.senses[0], senses: [], sentences: [] }
+}
+
+const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
+const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
+const modifierBonus = 2
+const flagPenalty = 8
+const anchorDiscount = 0.5
+const stopThreshold = 30
+const expressiveStopThreshold = 26
+const commonRank = 10_000
+
+interface Found {
+  entry: Entry
+  surface: string
+  position: number
+  sentences: string[]
+  occurrences: number
+  partsOfSpeech: Set<string>
+}
+
+interface Scored {
+  found: Found
+  score: number
+  isDiscounted: boolean
+}
+
+class Picker {
+  private readonly minimum: number
+
+  constructor(
+    private readonly lexicon: Lexicon,
+    private readonly level: Level,
+  ) {
+    this.minimum = minimumCEFR[level]
+  }
+
+  pick({ sentences, tokens }: Text, excluding: Set<string>, limit: number): PickedWord[] {
+    const lowered = tokens.map((token) => normalized(token.surface))
+    const lowercaseWords = new Set(lowered.filter((_, i) => !isCapitalized(tokens[i].surface)))
+    const found = new Map<string, Found>()
+    const inPhrase = new Set<number>()
+    tokens.forEach((token, position) => {
+      for (const { entry, positions } of this.phraseMatches(position, lowered, tokens)) {
+        const claimsWords = this.isWorthACard(entry)
+        if (claimsWords && positions.some((p) => inPhrase.has(p))) continue
+        const surface = tokens.slice(position, positions.at(-1)! + 1).map((t) => t.surface).join(' ')
+        this.record(entry, sentences[token.sentence], surface, undefined, position, found)
+        if (claimsWords) positions.forEach((p) => inPhrase.add(p))
+      }
+      if (inPhrase.has(position)) return
+      const word = lowered[position]
+      const tag = partOfSpeech(token.pos)
+      const opensSentence = position === 0 || tokens[position - 1].sentence !== token.sentence
+      if (token.name && !lowercaseWords.has(word)) return
+      if (isCapitalized(token.surface) && !opensSentence && !lowercaseWords.has(word)) return
+      if (!isWord(word) || this.lexicon.isStopWord(word)) return
+      const entry = this.entryFor(word, token.lemma ?? undefined, tag)
+      if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
+    })
+    const scored: Scored[] = []
+    for (const candidate of found.values()) {
+      if (excluding.has(candidate.entry.lemma)) continue
+      const score = this.scoreFound(candidate)
+      if (score !== undefined) scored.push({ found: candidate, score, isDiscounted: false })
+    }
+    return this.selected(scored, limit)
+      .sort((a, b) => a.found.position - b.found.position)
+      .map((candidate) => this.pickedWord(candidate.found))
+  }
+
+  score(entry: Entry, occurrences = 1, partOfSpeech?: string): number | undefined {
+    const senses = candidateSenses(entry, partOfSpeech)
+    if (this.isBasic(entry) || this.hasKnownSense(entry, senses)) return undefined
+    let best: number | undefined
+    for (const index of senses) {
+      const score = this.senseScore(entry.senses[index], entry)
+      if (score !== undefined && (best === undefined || score > best)) best = score
+    }
+    if (best === undefined) return undefined
+    return best + 2 * Math.log(occurrences) + (entry.isPhrase ? 1 : 0)
+  }
+
+  private entryFor(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
+    const entry = this.lexicon.entry(word)
+    if (entry) return (partOfSpeech ?? 'verb') === 'verb' ? (this.irregularVerb(word, entry) ?? entry) : entry
+    const american = americanSpelling(word)
+    const americanEntry = american === undefined ? undefined : this.lexicon.entry(american)
+    if (americanEntry) return americanEntry
+    if (this.lexicon.isSkipped(word)) return undefined
+    const lemma = tagged === undefined ? undefined : normalized(tagged)
+    if (lemma !== undefined && lemma !== word) {
+      const taggedEntry = this.lexicon.entry(lemma)
+      if (taggedEntry) return taggedEntry
+    }
+    for (const form of baseForms(word)) {
+      const base = this.lexicon.entry(form)
+      if (base) return base
+    }
+    return this.adjectiveOfAdverb(word)
+  }
+
+  private adjectiveOfAdverb(word: string): Entry | undefined {
+    for (const form of adjectiveForms(word)) {
+      const entry = this.lexicon.entry(form)
+      if (entry?.senses.some((sense) => sense.partOfSpeech === 'adjective')) return entry
+    }
+    return undefined
+  }
+
+  private irregularVerb(word: string, besides: Entry): Entry | undefined {
+    const regular = new Set(baseForms(word))
+    return this.lexicon
+      .entries(word)
+      .find((other) => other.id !== besides.id && !regular.has(other.lemma) && other.senses.some((sense) => sense.partOfSpeech === 'verb'))
+  }
+
+  private phraseMatches(position: number, words: string[], tokens: Token[]): { entry: Entry; positions: number[] }[] {
+    const sentence = tokens[position].sentence
+    let sentenceEnd = position
+    while (sentenceEnd < tokens.length && tokens[sentenceEnd].sentence === sentence) sentenceEnd++
+    const matches: { entry: Entry; positions: number[] }[] = []
+    for (const pattern of this.lexicon.phrases(words[position])) {
+      const positions = matchedPositions(pattern, position, words, sentenceEnd)
+      const entry = positions && this.lexicon.entryById(pattern.entryId)
+      if (positions && entry) matches.push({ entry, positions })
+    }
+    return matches.sort((a, b) => b.positions.length - a.positions.length)
+  }
+
+  private isWorthACard(entry: Entry): boolean {
+    const score = this.score(entry)
+    return score !== undefined && score >= stopThreshold
+  }
+
+  private record(entry: Entry, sentence: string, surface: string, partOfSpeech: string | undefined, position: number, found: Map<string, Found>) {
+    const existing = found.get(entry.lemma)
+    if (existing) {
+      existing.occurrences += 1
+      if (partOfSpeech) existing.partsOfSpeech.add(partOfSpeech)
+      if (existing.sentences.length < sentencesPerWord && !existing.sentences.includes(sentence)) existing.sentences.push(sentence)
+      return
+    }
+    found.set(entry.lemma, {
+      entry,
+      surface,
+      position,
+      sentences: [sentence],
+      occurrences: 1,
+      partsOfSpeech: new Set(partOfSpeech ? [partOfSpeech] : []),
+    })
+  }
+
+  private scoreFound(found: Found): number | undefined {
+    return this.score(found.entry, found.occurrences, onlyPartOfSpeech(found))
+  }
+
+  private senseScore(sense: Sense, entry: Entry): number | undefined {
+    if (sense.value < minimumValue || sense.cefr < this.minimum) return undefined
+    let score = sense.value * 10 + (sense.cefr - this.minimum) * 2
+    if (sense.role === 'expressive' && this.coreLevel(sense) <= this.minimum) {
+      score += expressiveBonus[this.level]
+      if (sense.partOfSpeech === 'adjective' || sense.partOfSpeech === 'adverb') score += modifierBonus
+    }
+    if (entry.flags & internationalFlag) score -= flagPenalty
+    return score > 0 ? score : undefined
+  }
+
+  private selected(candidates: Scored[], limit: number): Scored[] {
+    const pending = [...candidates]
+    const chosen: Scored[] = []
+    const anchors = new Set<string>()
+    while (chosen.length < limit && pending.length > 0) {
+      let best = 0
+      for (let i = 1; i < pending.length; i++) if (ranksBelow(pending[best], pending[i])) best = i
+      const [candidate] = pending.splice(best, 1)
+      const anchor = anchorOf(candidate.found.entry)
+      if (anchor !== undefined && anchors.has(anchor) && !candidate.isDiscounted) {
+        pending.push({ ...candidate, score: candidate.score * anchorDiscount, isDiscounted: true })
+        continue
+      }
+      if (candidate.score < stopThresholdFor(candidate.found.entry)) continue
+      chosen.push(candidate)
+      if (anchor !== undefined) anchors.add(anchor)
+    }
+    return chosen
+  }
+
+  private isBasic(entry: Entry): boolean {
+    const first = entry.senses[0]
+    if (!first) return false
+    const isCommon = entry.rank !== null && entry.rank <= commonRank
+    return first.cefr < this.minimum || (isCommon && first.value < minimumValue)
+  }
+
+  private hasKnownSense(entry: Entry, senses: number[]): boolean {
+    return senses.length > 1 && senses.some((index) => entry.senses[index].cefr < this.minimum)
+  }
+
+  private coreLevel(sense: Sense): number {
+    let level: number | undefined
+    for (const word of sense.core) {
+      const cefrs = this.lexicon.entry(word)?.senses.map((s) => s.cefr) ?? []
+      const lowest = cefrs.length ? Math.min(...cefrs) : 1
+      level = level === undefined ? lowest : Math.max(level, lowest)
+    }
+    return level ?? 1
+  }
+
+  private pickedWord(found: Found): PickedWord {
+    const candidates = candidateSenses(found.entry, onlyPartOfSpeech(found))
+    const senses = candidates
+      .filter((index) => this.senseScore(found.entry.senses[index], found.entry) !== undefined)
+      .map((index) => wordSense(found.entry.senses[index]))
+    const resolved = candidates.length === 1 ? senses[0] : undefined
+    return {
+      lemma: found.entry.lemma,
+      surface: found.surface,
+      ipa: found.entry.ipa,
+      position: found.position,
+      sense: resolved,
+      senses: resolved ? [] : senses,
+      sentences: resolved ? [] : found.sentences,
+    }
+  }
+}
+
+function matchedPositions(pattern: PhrasePattern, position: number, words: string[], end: number): number[] | undefined {
+  const positions = [position]
+  let index = position + 1
+  for (const word of pattern.words.slice(1)) {
+    const limit = Math.min(index + (pattern.isSeparable ? phraseGap : 0), end - 1)
+    while (index < limit && words[index] !== word) index++
+    if (index > limit || words[index] !== word) return undefined
+    positions.push(index)
+    index++
+  }
+  return positions
+}
+
+function ranksBelow(lhs: Scored, rhs: Scored): boolean {
+  return lhs.score !== rhs.score ? lhs.score < rhs.score : lhs.found.position > rhs.found.position
+}
+
+function stopThresholdFor(entry: Entry): number {
+  const isExpressive = entry.senses.some((sense) => sense.role === 'expressive' && sense.value >= minimumValue)
+  return isExpressive ? expressiveStopThreshold : stopThreshold
+}
+
+function anchorOf(entry: Entry): string | undefined {
+  return entry.senses.find((sense) => sense.role === 'expressive' && sense.core.length > 0)?.core[0]
+}
+
+function candidateSenses(entry: Entry, partOfSpeech: string | undefined): number[] {
+  const all = entry.senses.map((_, index) => index)
+  if (partOfSpeech === undefined) return all
+  const matching = all.filter((index) => entry.senses[index].partOfSpeech === partOfSpeech)
+  return matching.length ? matching : all
+}
+
+function onlyPartOfSpeech(found: Found): string | undefined {
+  return found.partsOfSpeech.size === 1 ? [...found.partsOfSpeech][0] : undefined
+}
+
+function wordSense(sense: Sense): WordSense {
+  return {
+    partOfSpeech: sense.partOfSpeech,
+    gloss: sense.gloss,
+    meaning: sense.meaning,
+    example: sense.example,
+    core: sense.role === 'expressive' ? sense.core[0] : undefined,
+  }
+}
+
+function partOfSpeech(tag: string | null | undefined): string | undefined {
+  return tag === 'noun' || tag === 'verb' || tag === 'adjective' || tag === 'adverb' ? tag : undefined
+}
+
+function normalized(word: string): string {
+  return word.toLowerCase().replaceAll('’', "'")
+}
+
+function isCapitalized(surface: string): boolean {
+  const first = [...surface][0] ?? ''
+  return first !== first.toLowerCase() && first === first.toUpperCase()
+}
+
+function isWord(text: string): boolean {
+  return length(text) >= 3 && /^\p{L}(?:[\p{L}'-]*\p{L})?$/u.test(text)
+}
