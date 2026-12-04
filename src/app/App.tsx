@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster, toast } from '@/components/ui/toast'
-import { readFile, readFolder, readPasted, type BookText } from '../books/importing'
+import { acceptedFiles, readFile, readFolder, readPasted, type BookText } from '../books/importing'
 import type { Book, Card, WordState } from '../books/model'
 import { pickChapters } from '../books/picking'
 import type { Level } from '../picker/picker'
@@ -206,9 +206,9 @@ function AddBook({ level, setLevel, known, added }: { level: Level; setLevel: (l
         }}
       >
         <UploadIcon />
-        <span className="big">Drop an EPUB, text or subtitles</span>
+        <span className="big">Drop a book</span>
         <span className="muted">or choose a file</span>
-        <input type="file" accept=".epub,.txt,.srt,.vtt,.md" onChange={(event) => chooseFile(event.target.files?.[0])} />
+        <input type="file" accept={acceptedFiles} onChange={(event) => chooseFile(event.target.files?.[0])} />
       </label>
       <label className="field">
         <span>Or paste text</span>

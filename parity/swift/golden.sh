@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-ios="${1:-$HOME/WebstormProjects/learnbefore-ios}"
+ios="${1:-${LEARNBEFORE_IOS:?pass the path to the learnbefore-ios checkout}}"
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$(dirname "$here")")"
 build="$(mktemp -d)"

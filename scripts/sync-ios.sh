@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-ios="${1:-$HOME/WebstormProjects/learnbefore-ios}"
+ios="${1:-${LEARNBEFORE_IOS:?pass the path to the learnbefore-ios checkout}}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
 cp "$ios/Learnbefore/Resources/Lexicon/lexicon-en.sqlite" "$ios/Learnbefore/Resources/Words/stopwords-en.txt" "$ios/Learnbefore/Resources/Words/pronunciations-en.txt" "$root/public/"
