@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111517" />
     <title>Notices · learnbefore</title>
+    <script>
+      try {
+        const chosen = JSON.parse(localStorage.getItem('learnbefore.appearance') ?? '"automatic"')
+        const day = chosen === 'day' || (chosen === 'automatic' && matchMedia('(prefers-color-scheme: light)').matches)
+        document.documentElement.dataset.theme = day ? 'day' : 'night'
+      } catch {}
+    </script>
     <style>
       @font-face {
         font-family: 'Source Serif 4 Variable';
@@ -18,11 +25,16 @@
       }
       :root {
         color-scheme: dark;
+        --ground: light-dark(#f4f1ea, #111517);
+        --ink: light-dark(#1a1a18, #ede6d6);
+      }
+      :root[data-theme='day'] {
+        color-scheme: light;
       }
       body {
         margin: 0;
-        background: #111517;
-        color: #ede6d6;
+        background: var(--ground);
+        color: var(--ink);
         font: 16px/1.6 'Inter Variable', system-ui, sans-serif;
       }
       main {
@@ -44,12 +56,12 @@
         margin: 40px 0 8px;
       }
       a {
-        color: #ede6d6;
+        color: var(--ink);
         text-underline-offset: 3px;
       }
       p,
       li {
-        color: rgba(237, 230, 214, 0.8);
+        color: color-mix(in srgb, var(--ink) 80%, transparent);
       }
       .home {
         font-family: 'Source Serif 4 Variable', Georgia, serif;

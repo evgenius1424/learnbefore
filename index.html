@@ -4,12 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111517" />
+    <script>
+      try {
+        const chosen = JSON.parse(localStorage.getItem('learnbefore.appearance') ?? '"automatic"')
+        const day = chosen === 'day' || (chosen === 'automatic' && matchMedia('(prefers-color-scheme: light)').matches)
+        document.documentElement.dataset.theme = day ? 'day' : 'night'
+        document.querySelector('meta[name=theme-color]').content = day ? '#f4f1ea' : '#111517'
+      } catch {}
+    </script>
     <title>learnbefore</title>
     <link rel="preload" href="/fonts/source-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       html {
         background: #111517;
+      }
+      html[data-theme='day'] {
+        background: #f4f1ea;
       }
       body:not(.ready) #root {
         opacity: 0;
