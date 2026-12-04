@@ -34,3 +34,23 @@ test('decodes PalmDOC back references and space pairs', () => {
 function normalized(text: string): string {
   return text.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/—/g, '-').replace(/\s+/g, ' ')
 }
+
+test.each(['ncx', 'nav'])('keeps nested EPUB sections in their parent chapter across files and splits at anchors (%s)', async (format) => {
+  const { strToU8, zipSync } = await import('fflate')
+  const words = (word: string) => Array(320).fill(word).join(' ')
+  const files = {
+    'META-INF/container.xml': '<container><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>',
+    'OPS/book.opf': `<package><manifest>${format === 'ncx' ? '<item id="toc" href="toc.ncx" media-type="application/x-dtbncx+xml"/>' : '<item id="toc" href="nav/toc.xhtml" properties="nav"/>'}<item id="a" href="a.xhtml"/><item id="b" href="b.xhtml"/></manifest><spine><itemref idref="a"/><itemref idref="b"/></spine></package>`,
+    'OPS/nav/toc.xhtml':
+      '<html xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc"><ol><li><a href="../a.xhtml#one">Chapter one</a><ol><li><a href="../b.xhtml#viii">viii</a></li></ol></li><li><a href="../b.xhtml#two">Chapter two</a></li></ol></nav></body></html>',
+    'OPS/toc.ncx':
+      '<ncx><navMap><navPoint><navLabel><text>Chapter one</text></navLabel><content src="a.xhtml#one"/><navPoint><navLabel><text>viii</text></navLabel><content src="b.xhtml#viii"/></navPoint></navPoint><navPoint><navLabel><text>Chapter two</text></navLabel><content src="b.xhtml#two"/></navPoint></navMap></ncx>',
+    'OPS/a.xhtml': `<html><body><h1 id="one">Chapter one</h1><p>${words('first')}</p></body></html>`,
+    'OPS/b.xhtml': `<html><body><h2 id="viii">viii</h2><p>${words('continuation')}</p><h1 id="two">Chapter two</h1><p>${words('second')}</p></body></html>`,
+  }
+  const book = await readBytes(zipSync(Object.fromEntries(Object.entries(files).map(([path, text]) => [path, strToU8(text)]))), 'book.epub')
+  expect(book.chapters.map((chapter) => chapter.name)).toEqual(['Chapter one', 'Chapter two'])
+  expect(book.chapters[0].text).toContain('continuation')
+  expect(book.chapters[0].text).not.toContain('second')
+  expect(book.chapters[1].text).toContain('second')
+})
