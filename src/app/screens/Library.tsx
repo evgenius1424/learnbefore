@@ -39,7 +39,6 @@ export function Library({
             </button>
           ))}
         </div>
-        <a href="/notices.html">Privacy and notices</a>
       </footer>
     </>
   )
