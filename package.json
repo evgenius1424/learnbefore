@@ -1,6 +1,7 @@
 {
   "name": "learnbefore-web",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vp dev",
@@ -10,7 +11,8 @@
     "sync-ios": "scripts/sync-ios.sh",
     "perf": "vp build && node scripts/perf.mjs",
     "check": "vp check",
-    "fix": "vp check --fix"
+    "fix": "vp check --fix",
+    "golden": "parity/swift/golden.sh"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

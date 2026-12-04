@@ -1,4 +1,4 @@
-const version = 'learnbefore-v1'
+const version = 'learnbefore-v2'
 const data = ['/lexicon-en.sqlite', '/stopwords-en.txt', '/pronunciations-en.txt']
 
 self.addEventListener('install', (event) => {
@@ -48,9 +48,9 @@ async function networkFirst(request, fallback) {
   const cache = await caches.open(version)
   try {
     const response = await fetch(request)
-    if (response.ok) cache.put(fallback, response.clone())
+    if (response.ok) cache.put(request, response.clone())
     return response
   } catch {
-    return (await cache.match(fallback)) ?? Response.error()
+    return (await cache.match(request)) ?? (await cache.match(fallback)) ?? Response.error()
   }
 }

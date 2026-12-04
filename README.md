@@ -1,25 +1,82 @@
-# learnbefore for the web
+# learnbefore
 
-Add a book, get the words worth learning before each chapter, learn them on cards, then read.
+[![CI](https://github.com/evgenius1424/learnbefore/actions/workflows/ci.yml/badge.svg)](https://github.com/evgenius1424/learnbefore/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ede6d6.svg)](LICENSE)
 
-Everything runs in the browser. The book never leaves the device: the lexicon downloads once and a worker picks the words.
+**Learn the words before you read them.** Add a book, and Learnbefore picks the words in each chapter that are worth learning at your level. Spend a few minutes on the cards, then enjoy the chapter without reaching for a dictionary.
+
+[learnbefore.com](https://learnbefore.com) is the web app. There is also a Learnbefore iPhone app, where you photograph a few pages of a paper book instead.
+
+![A book in Learnbefore, with the words to learn before each chapter](docs/book.png)
+
+## Features
+
+- **Words per chapter.** Each chapter gets its own deck, without the words of the chapters before it. You can also learn the whole book at once.
+- **Your level.** Three comfort levels, from "I get by" to "almost fluent".
+- **Known words stay known.** Tap a word you already know and it never comes up again, in this book or the next.
+- **Cards** with the meaning that fits, pronunciation, IPA and an example sentence.
+- **Search** across your books and words with ⌘K.
+- **Fast and offline.** The app loads in under 100 ms on a repeat visit and works without a connection.
+
+![A word card](docs/card.png)
+
+## Formats
+
+EPUB, PDF, Kindle (MOBI, AZW3, PRC), FB2, Word (DOCX), OpenDocument (ODT), RTF, HTML, plain text and Markdown, SRT and VTT subtitles, any of these in a ZIP, and Apple Books folders. You can also paste text.
+
+Files are recognised by their contents, not their extension. Chapters come from the table of contents, PDF bookmarks or headings, then from "Chapter …" lines, and otherwise the text is split into 4,000-word parts. Front matter such as the copyright page is skipped. Books protected with DRM can't be read.
+
+## Privacy
+
+Everything happens in your browser. The text of your books, your words and your progress stay on your device, in IndexedDB and local storage. The app downloads its dictionary once and never sends anything back. There are no accounts, ads, analytics or tracking.
+
+## How words are picked
+
+A web worker splits the text into sentences and tagged words with [wink-nlp](https://winkjs.org/wink-nlp/), then scores every word and phrase against a curated English lexicon of about 29,000 entries and 34,000 senses, read straight from SQLite with [sql.js](https://sql.js.org). Each sense has a CEFR level and a learning value. Words that are too basic for your level, that you already know, or that are mostly used in a plainer sense are left out. Separable phrases are matched with up to three words in between.
+
+The picker is a TypeScript port of the one in the Learnbefore iPhone app, and the two must agree. `parity/golden` holds the iPhone app's picks for 20 public-domain excerpts at all three levels, recorded by compiling its Swift picker. The tests require the web picker to return exactly the same words, surface forms and senses from the same tokens, and at least 95% of the same words from raw text with the browser tokenizer (currently 97%).
+
+The dictionary is maintained with the iPhone app. Its source is private, so `npm run sync-ios` and `npm run golden` need a local checkout of it.
+
+## Development
+
+Requires Node.js 24. The toolchain is [Vite+](https://viteplus.dev): Vite with Rolldown, Vitest, Oxlint with type-aware rules, Oxfmt and type checking through tsrs.
 
 ```sh
 npm install
 npm run dev
-npm run check   # format, lint and type check (Vite+: Oxfmt, Oxlint, tsrs)
-npm test
 ```
 
-## Same words as the iPhone app
+| Command                   | What it does                                                                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`             | Development server at http://localhost:5173                                                                                                                                                             |
+| `npm run check`           | Format, lint and type check                                                                                                                                                                             |
+| `npm run fix`             | Format and apply lint fixes                                                                                                                                                                             |
+| `npm test`                | Picker parity, tokenizer agreement, inflections and every book format                                                                                                                                   |
+| `npm run build`           | Production build in `dist/`                                                                                                                                                                             |
+| `npm run perf`            | Build and measure loading, adding a book, taps and navigation in Chrome. Add `--slow` for a 4× slower CPU and a 10 Mbit network, `--book=<file>` for a real book, `--many=<n>` to add more books first. |
+| `npm run sync-ios <path>` | Copy the dictionary from the iPhone app and record new parity goldens                                                                                                                                   |
 
-The iOS repo is the source of truth. `public/` holds untouched copies of its `lexicon-en.sqlite`, stopwords and pronunciations, which the browser reads directly with sql.js, and `src/picker` is a port of its `LexiconPicker`. The web shows every word above the threshold instead of stopping at 15, and picks each chapter without the words of the chapters before it.
+To check staged files before every commit, run `npx vp hooks enable` once.
 
-- `npm run sync-ios <path to learnbefore-ios>` (or set `LEARNBEFORE_IOS`) copies those files from the iOS repo and regenerates `parity/golden` by running the real Swift picker on the eval excerpts.
-- `npm test` checks that the TypeScript picker returns exactly the iOS picks, given the tokens Apple's NLTagger produced, and that with the browser tokenizer (wink-nlp) it still agrees on more than 95% of picks.
+### Project layout
 
-Without Apple Intelligence to choose between meanings, the web uses the likeliest meaning, as iOS does on devices without it.
+```
+src/
+  app/          React screens, styles and the service worker registration
+  books/        Book formats, chapter splitting and IndexedDB storage
+  picker/       Lexicon, word picker, tokenizer and the worker that runs them
+  components/   ui-sdk components generated by shadcn
+public/         Dictionary, fonts, licences and the service worker
+parity/         Excerpts, iPhone app goldens and the Swift harness that records them
+tests/          Unit tests and the same three public-domain chapters in every format
+scripts/        Sync, parity and performance scripts
+```
 
-## Performance
+## Deployment
 
-`npm run perf` builds the app and drives it in Chrome: cold load, adding a 20-chapter book, tapping words known, moving between screens, a repeat visit and offline. Add `--slow` for a 4× slower CPU and a 10 Mbit network, `--book=<file>` to time a real book, and `--many=<n>` to add n more books first.
+The app is a static site. `npm run build` writes `dist/`, and [learnbefore.com](https://learnbefore.com) serves it from Vercel. `vercel.json` sets long cache lifetimes for hashed assets and fonts. `public/sw.js` caches the app, fonts and dictionary so repeat visits are instant and the app works offline. Bump its `version` when its caching rules change.
+
+## License
+
+The code is available under the [MIT License](LICENSE). The word data, fonts and libraries keep their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Learnbefore™ is a trademark; see [TRADEMARKS.md](TRADEMARKS.md). To report a security issue, see [SECURITY.md](SECURITY.md).

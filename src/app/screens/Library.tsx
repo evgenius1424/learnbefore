@@ -16,6 +16,9 @@ export function Library({ shelf, open, preload, add }: { shelf: BookInfo[]; open
           <span>Add a book</span>
         </button>
       </div>
+      <a className="footnote" href="/notices.html">
+        Privacy and notices
+      </a>
     </>
   )
 }

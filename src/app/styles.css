@@ -209,6 +209,18 @@ nav {
   display: flex;
 }
 
+.footnote {
+  display: inline-block;
+  margin-top: 56px;
+  font-size: 14px;
+  color: var(--faint);
+  text-decoration: none;
+}
+
+.footnote:hover {
+  color: var(--dim);
+}
+
 .book.add {
   background: none;
   border-style: dashed;
