@@ -38,7 +38,7 @@ export default function BookPage({
     latest.current = { words, markWord, learn }
   })
 
-  const show = useCallback((lemma: string, chip: HTMLElement) => void peek.open({ payload: lemma, anchor: chip }), [peek])
+  const show = useCallback((lemma: string, chip: HTMLElement) => void peek.open({ payload: lemma, anchor: untransformed(chip) }), [peek])
 
   const know = useCallback(
     (lemma: string, chip: HTMLElement | undefined) => {
@@ -276,6 +276,15 @@ function useLongPress(hold: (chip: HTMLElement) => void) {
       const was = held.current
       held.current = false
       return was
+    },
+  }
+}
+
+function untransformed(chip: HTMLElement) {
+  return {
+    getBoundingClientRect: () => {
+      const parent = chip.offsetParent?.getBoundingClientRect() ?? new DOMRect()
+      return new DOMRect(parent.left + chip.offsetLeft, parent.top + chip.offsetTop, chip.offsetWidth, chip.offsetHeight)
     },
   }
 }
