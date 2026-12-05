@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, type MouseEvent, type PointerEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { createPopoverController, Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '@ui-sdk/react/popover'
+import { createPopoverController, Popover, PopoverContent, PopoverDescription, PopoverTitle } from '@ui-sdk/react/popover'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +14,7 @@ import {
 import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter, WordState } from '../../books/model'
-import { ChevronIcon, Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
+import { Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
 
 export default function BookPage({
   id,
@@ -32,47 +32,19 @@ export default function BookPage({
   const book = useBook(id)
   const [peek] = useState(() => createPopoverController<string>())
   const [current, setCurrent] = useState<string>()
-  const [direction, setDirection] = useState<Direction>('none')
-  const page = useRef<HTMLDivElement>(null)
   const cards = useMemo(() => new Map(book?.chapters.flatMap((chapter) => chapter.words.map((card) => [card.lemma, card] as const))), [book])
-  const order = useMemo(() => [...cards.keys()].filter((lemma) => words[lemma] !== 'known'), [cards, words])
-  const latest = useRef({ words, markWord, learn, order })
+  const latest = useRef({ words, markWord, learn })
   useLayoutEffect(() => {
-    latest.current = { words, markWord, learn, order }
+    latest.current = { words, markWord, learn }
   })
 
-  const read = useCallback((lemma: string | undefined) => {
-    const { words, markWord } = latest.current
-    if (lemma && !words[lemma]) markWord(lemma, 'seen')
-  }, [])
-
-  const show = useCallback(
-    (lemma: string | undefined, toward: Direction) => {
-      const chip = lemma ? chipFor(page.current, lemma) : undefined
-      if (!lemma || !chip) return void peek.close()
-      setDirection(toward)
-      chip.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-      void peek.open({ payload: lemma, anchor: chip })
-    },
-    [peek],
-  )
-
-  const step = useCallback(
-    (by: 1 | -1) => {
-      const lemma = peek.getPayload()
-      if (!lemma) return
-      read(lemma)
-      show(neighbour(latest.current.order, lemma, by), by > 0 ? 'forward' : 'back')
-    },
-    [peek, read, show],
-  )
+  const show = useCallback((lemma: string, chip: HTMLElement) => void peek.open({ payload: lemma, anchor: chip }), [peek])
 
   const know = useCallback(
-    (lemma: string) => {
-      const { order } = latest.current
-      const next = neighbour(order, lemma, 1) ?? neighbour(order, lemma, -1)
+    (lemma: string, chip: HTMLElement | undefined) => {
+      if (peek.getPayload() === lemma) peek.close()
       const before = latest.current.words[lemma]
-      leave(chipFor(page.current, lemma), () => {
+      leave(chip, () => {
         latest.current.markWord(lemma, 'known')
         toast(lemma, {
           description: 'Known. It won’t come up again.',
@@ -85,9 +57,8 @@ export default function BookPage({
           },
         })
       })
-      show(next, 'forward')
     },
-    [show],
+    [peek],
   )
 
   const learnChapter = useCallback((cards: Card[]) => latest.current.learn(cards, 'Enjoy the chapter'), [])
@@ -126,60 +97,31 @@ export default function BookPage({
           </AlertDialogContent>
         </AlertDialog>
       </aside>
-      <div className="chapters" ref={page}>
+      <div className="chapters">
         {book.chapters.map((chapter, index) => (
           <ChapterSection
             key={index}
             chapter={chapter}
             states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')}
             current={current && chapter.words.some((card) => card.lemma === current) ? current : undefined}
-            peek={peek}
+            know={know}
+            show={show}
             learn={learnChapter}
           />
         ))}
       </div>
       <Popover
         controller={peek}
-        onPayloadChange={(lemma, details) => {
-          if (details.reason === 'trigger-press') {
-            read(current)
-            setDirection('none')
-          }
-          setCurrent(lemma as string)
-        }}
+        onPayloadChange={(lemma) => setCurrent(lemma as string)}
         onOpenChange={(open) => {
           if (open) return
-          read(peek.getPayload())
+          const lemma = peek.getPayload()
+          if (lemma && !latest.current.words[lemma]) latest.current.markWord(lemma, 'seen')
           setCurrent(undefined)
         }}
       >
-        <PopoverContent<string>
-          className="peek"
-          side="bottom"
-          align="center"
-          sideOffset={10}
-          collisionPadding={16}
-          initialFocus="[data-next]"
-          finalFocus="none"
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowRight') step(1)
-            else if (event.key === 'ArrowLeft') step(-1)
-            else if (event.key.toLowerCase() === 'k' && !event.metaKey && !event.ctrlKey && card) know(card.lemma)
-            else return
-            event.preventDefault()
-          }}
-        >
-          {card && (
-            <WordPeek
-              key={card.lemma}
-              card={card}
-              direction={direction}
-              hasPrevious={!!neighbour(order, card.lemma, -1)}
-              hasNext={!!neighbour(order, card.lemma, 1)}
-              step={step}
-              know={know}
-            />
-          )}
+        <PopoverContent<string> className="peek" side="bottom" align="center" sideOffset={10} collisionPadding={16} initialFocus="none" finalFocus="none">
+          {card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />}
         </PopoverContent>
       </Popover>
       <Toaster />
@@ -191,13 +133,15 @@ const ChapterSection = memo(function ChapterSection({
   chapter,
   states,
   current,
-  peek,
+  know,
+  show,
   learn,
 }: {
   chapter: Chapter
   states: string
   current: string | undefined
-  peek: Peek
+  know: (lemma: string, chip: HTMLElement) => void
+  show: (lemma: string, chip: HTMLElement) => void
   learn: (cards: Card[]) => void
 }) {
   const items = chapter.words.map((card, i) => ({ card, seen: states[i] === 's' })).filter((_, i) => states[i] !== 'k')
@@ -220,16 +164,7 @@ const ChapterSection = memo(function ChapterSection({
       </div>
       <div className="chips">
         {items.map(({ card, seen }) => (
-          <PopoverTrigger
-            key={card.lemma}
-            controller={peek}
-            payload={card.lemma}
-            data-lemma={card.lemma}
-            data-current={card.lemma === current ? '' : undefined}
-            className={`chip${seen ? ' seen' : ''}${entering.has(card.lemma) ? ' entering' : ''}`}
-          >
-            {card.lemma}
-          </PopoverTrigger>
+          <Chip key={card.lemma} lemma={card.lemma} seen={seen} current={card.lemma === current} know={know} show={show} />
         ))}
         {remaining.length === 0 && <span className="all-known">All known</span>}
       </div>
@@ -237,23 +172,44 @@ const ChapterSection = memo(function ChapterSection({
   )
 })
 
-function WordPeek({
-  card,
-  direction,
-  hasPrevious,
-  hasNext,
-  step,
+function Chip({
+  lemma,
+  seen,
+  current,
   know,
+  show,
 }: {
-  card: Card
-  direction: Direction
-  hasPrevious: boolean
-  hasNext: boolean
-  step: (by: 1 | -1) => void
-  know: (lemma: string) => void
+  lemma: string
+  seen: boolean
+  current: boolean
+  know: (lemma: string, chip: HTMLElement) => void
+  show: (lemma: string, chip: HTMLElement) => void
 }) {
+  const press = useLongPress((chip) => show(lemma, chip))
   return (
-    <div className="peek-body" data-direction={direction}>
+    <button
+      data-lemma={lemma}
+      data-current={current ? '' : undefined}
+      className={`chip${seen ? ' seen' : ''}${entering.has(lemma) ? ' entering' : ''}`}
+      aria-label={`I know ${lemma}`}
+      {...press.handlers}
+      onClick={(event) => {
+        if (!press.consumeHold()) know(lemma, event.currentTarget)
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Enter' || !event.shiftKey) return
+        event.preventDefault()
+        show(lemma, event.currentTarget)
+      }}
+    >
+      {lemma}
+    </button>
+  )
+}
+
+function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void }) {
+  return (
+    <div className="peek-body">
       <div className="peek-head">
         <PopoverTitle className="peek-word">{card.lemma}</PopoverTitle>
         <button className="round small" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
@@ -263,25 +219,12 @@ function WordPeek({
       {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
       <PopoverDescription className="peek-meaning">{card.meaning}</PopoverDescription>
       {card.example && <p className="peek-example">{highlighted(card.example, card)}</p>}
-      <div className="peek-foot">
-        <button className="peek-known" onClick={() => know(card.lemma)}>
-          I know this one
-        </button>
-        <div className="peek-nav">
-          <button className="round small" aria-label="Previous word" disabled={!hasPrevious} onClick={() => step(-1)}>
-            <ChevronIcon left />
-          </button>
-          <button className="round small solid" aria-label="Next word" data-next="" disabled={!hasNext} onClick={() => step(1)}>
-            <ChevronIcon />
-          </button>
-        </div>
-      </div>
+      <button className="peek-known" onClick={() => know(card.lemma)}>
+        I know this one
+      </button>
     </div>
   )
 }
-
-type Direction = 'forward' | 'back' | 'none'
-type Peek = ReturnType<typeof createPopoverController<string>>
 
 const entering = new Set<string>()
 const stateLetter = { new: '-', seen: 's', known: 'k' } as const
@@ -298,43 +241,84 @@ function useBook(id: string): Book | undefined {
   return book?.id === id ? book : cachedBook(id)
 }
 
-function chipFor(page: HTMLElement | null, lemma: string): HTMLElement | undefined {
-  return [...(page?.querySelectorAll<HTMLElement>('.chip[data-lemma]:not([data-leaving])') ?? [])].find((chip) => chip.dataset.lemma === lemma)
+function useLongPress(hold: (chip: HTMLElement) => void) {
+  const timer = useRef<number>(undefined)
+  const held = useRef(false)
+  const origin = useRef({ x: 0, y: 0 })
+  const cancel = () => window.clearTimeout(timer.current)
+  const fire = (chip: HTMLElement) => {
+    held.current = true
+    hold(chip)
+  }
+  return {
+    handlers: {
+      onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
+        if (event.button !== 0) return
+        held.current = false
+        origin.current = { x: event.clientX, y: event.clientY }
+        const chip = event.currentTarget
+        cancel()
+        timer.current = window.setTimeout(() => fire(chip), holdDelay)
+      },
+      onPointerMove: (event: PointerEvent<HTMLButtonElement>) => {
+        if (Math.hypot(event.clientX - origin.current.x, event.clientY - origin.current.y) > 8) cancel()
+      },
+      onPointerUp: cancel,
+      onPointerLeave: cancel,
+      onPointerCancel: cancel,
+      onContextMenu: (event: MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault()
+        cancel()
+        if (!held.current) fire(event.currentTarget)
+      },
+    },
+    consumeHold: () => {
+      const was = held.current
+      held.current = false
+      return was
+    },
+  }
 }
 
-function neighbour(order: string[], lemma: string, by: 1 | -1): string | undefined {
-  const index = order.indexOf(lemma)
-  return index < 0 ? undefined : order[index + by]
+function chipFor(lemma: string): HTMLElement | undefined {
+  return document.querySelector<HTMLElement>(`.chip[data-lemma="${CSS.escape(lemma)}"]:not([data-leaving])`) ?? undefined
 }
 
 function leave(chip: HTMLElement | undefined, commit: () => void) {
-  if (!chip) return commit()
+  const container = chip?.parentElement
+  if (!chip || !container || prefersReducedMotion()) return commit()
   chip.dataset.leaving = 'true'
-  const container = chip.parentElement
-  const finish = () => {
-    const first = new Map([...(container?.children ?? [])].map((child) => [child, child.getBoundingClientRect()]))
-    flushSync(commit)
-    if (!container) return
-    for (const child of container.children) {
-      const before = first.get(child)
-      if (!before) continue
-      const after = child.getBoundingClientRect()
-      const dx = before.left - after.left
-      const dy = before.top - after.top
-      if (dx || dy)
-        child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' })
-    }
+  const siblings = [...container.children].filter((child): child is HTMLElement => child !== chip && child instanceof HTMLElement)
+  const first = new Map(siblings.map((child) => [child, child.getBoundingClientRect()]))
+  const box = container.getBoundingClientRect()
+  const rect = chip.getBoundingClientRect()
+  Object.assign(chip.style, {
+    position: 'absolute',
+    left: `${rect.left - box.left}px`,
+    top: `${rect.top - box.top}px`,
+    width: `${rect.width}px`,
+    pointerEvents: 'none',
+  })
+  for (const child of siblings) {
+    const before = first.get(child)!
+    const after = child.getBoundingClientRect()
+    const dx = before.left - after.left
+    const dy = before.top - after.top
+    if (dx || dy) child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 460, easing: glide })
   }
-  if (prefersReducedMotion()) return finish()
   chip.animate(
     [
       { transform: 'scale(1)', opacity: 1, filter: 'blur(0)' },
-      { transform: 'scale(0.6)', opacity: 0, filter: 'blur(6px)' },
+      { transform: 'scale(0.92)', opacity: 0, filter: 'blur(3px)', offset: 0.4 },
+      { transform: 'scale(0.85)', opacity: 0, filter: 'blur(4px)' },
     ],
-    { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
-  ).onfinish = finish
+    { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' },
+  ).onfinish = () => flushSync(commit)
 }
 
 function prefersReducedMotion(): boolean {
   return matchMedia('(prefers-reduced-motion: reduce)').matches
 }
+
+const holdDelay = 420
+const glide = 'cubic-bezier(0.32, 0.72, 0, 1)'

@@ -37,27 +37,6 @@
   --ring: rgba(237, 230, 214, 0.6);
   --radius: 0.875rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --spring: linear(
-    0,
-    0.009,
-    0.035 2.1%,
-    0.141 4.4%,
-    0.723 12.9%,
-    0.938 16.7%,
-    1.017 19.4%,
-    1.077,
-    1.121 24.6%,
-    1.149 27.4%,
-    1.159 30.4%,
-    1.152,
-    1.13 36.5%,
-    1.008 49.6%,
-    0.976 55.2%,
-    0.97 59.5%,
-    0.987 70.7%,
-    1.001 79.4%,
-    1
-  );
   --soft-spring: linear(
     0,
     0.013 0.6%,
@@ -511,6 +490,7 @@ textarea::placeholder {
 }
 
 .chips {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -615,18 +595,9 @@ textarea::placeholder {
   animation: peek-in 0.32s var(--soft-spring);
 }
 
-.peek-body[data-direction='forward'] {
-  --from-x: 14px;
-}
-
-.peek-body[data-direction='back'] {
-  --from-x: -14px;
-}
-
 @keyframes peek-in {
   from {
     opacity: 0;
-    transform: translateX(var(--from-x, 0));
     filter: blur(3px);
   }
 }
@@ -674,15 +645,9 @@ textarea::placeholder {
   text-decoration-thickness: 1px;
 }
 
-.peek-foot {
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .peek-known {
+  align-self: flex-start;
+  margin-top: 6px;
   background: none;
   border: 0;
   padding: 10px 0;
@@ -693,11 +658,6 @@ textarea::placeholder {
 
 .peek-known:hover {
   color: var(--ink);
-}
-
-.peek-nav {
-  display: flex;
-  gap: 8px;
 }
 
 .round.small {
