@@ -949,6 +949,16 @@ textarea::placeholder {
     display: none;
   }
 
+  .search {
+    top: calc(env(safe-area-inset-top) + 12px) !important;
+    width: calc(100% - 24px) !important;
+    max-width: none !important;
+  }
+
+  .search-list {
+    max-height: 42svh;
+  }
+
   nav {
     gap: 4px;
   }
