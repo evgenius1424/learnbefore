@@ -6,18 +6,18 @@ Your words may one day be shared between learnbefore.com and the iPhone app, thr
 
 One record per collected word and book language.
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `key` | string | `language:lemma`, such as `en:trudge`. The identity of the record everywhere: IndexedDB key, CloudKit record name, server id. |
-| `lemma` | string | The lemma as the lexicon spells it. |
-| `language` | string | Book language code (`en`). |
-| `state` | `seen` \| `known` | Seen: the card was read. Known: swiped as known or "I know it now". There is no third state. |
-| `date` | time | When the word was last in a reading. |
-| `box` | int | Leitner box, 0 when never reviewed. |
-| `reviewedAt` | time, optional | Last review that counted. |
-| `updatedAt` | time | Last change to `state` or `deleted` on this device. |
-| `deleted` | bool, optional | Tombstone. A deleted word stays as a record so the removal reaches other devices. |
-| `partOfSpeech`, `gloss`, `meaning`, `example`, `core` | string, optional | The sense the word was learned with. Either app may fill missing ones from its lexicon. |
+| Field                                                 | Type              | Meaning                                                                                                                       |
+| ----------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `key`                                                 | string            | `language:lemma`, such as `en:trudge`. The identity of the record everywhere: IndexedDB key, CloudKit record name, server id. |
+| `lemma`                                               | string            | The lemma as the lexicon spells it.                                                                                           |
+| `language`                                            | string            | Book language code (`en`).                                                                                                    |
+| `state`                                               | `seen` \| `known` | Seen: the card was read. Known: swiped as known or "I know it now". There is no third state.                                  |
+| `date`                                                | time              | When the word was last in a reading.                                                                                          |
+| `box`                                                 | int               | Leitner box, 0 when never reviewed.                                                                                           |
+| `reviewedAt`                                          | time, optional    | Last review that counted.                                                                                                     |
+| `updatedAt`                                           | time              | Last change to `state` or `deleted` on this device.                                                                           |
+| `deleted`                                             | bool, optional    | Tombstone. A deleted word stays as a record so the removal reaches other devices.                                             |
+| `partOfSpeech`, `gloss`, `meaning`, `example`, `core` | string, optional  | The sense the word was learned with. Either app may fill missing ones from its lexicon.                                       |
 
 Times are UTC milliseconds since 1970 on the wire.
 
