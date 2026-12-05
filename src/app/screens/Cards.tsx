@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { Card } from '../../books/model'
 import type { WordState } from '../../words/record'
-import { ChevronIcon, CloseIcon, SpeakerIcon, highlighted, readable, speak } from '../parts'
+import { ChevronIcon, CloseIcon, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 export default function Cards({
   deck,
@@ -56,28 +56,15 @@ export default function Cards({
       </div>
       {card ? (
         <>
-          <article className="card">
-            <div className="word-line">
-              <h1>{card.lemma}</h1>
-              <button className="round" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
-                <SpeakerIcon />
-              </button>
-            </div>
-            {card.ipa && <span className="muted ipa">/{readable(card.ipa)}/</span>}
-            <p className="meaning">{card.meaning}</p>
-            {card.example && <p className="example">{highlighted(card.example, card)}</p>}
-            <div className="spacer" />
-            <button
-              className={words[card.lemma] === 'known' ? 'quiet known' : 'quiet'}
-              onClick={() => {
-                if (words[card.lemma] === 'known') return markWord(card.lemma, 'seen')
-                markWord(card.lemma, 'known')
-                if (!single) setTimeout(() => move(index + 1), 250)
-              }}
-            >
-              {words[card.lemma] === 'known' ? 'Known' : 'I know this one'}
-            </button>
-          </article>
+          <CardFace
+            card={card}
+            known={words[card.lemma] === 'known'}
+            toggleKnown={() => {
+              if (words[card.lemma] === 'known') return markWord(card.lemma, 'seen')
+              markWord(card.lemma, 'known')
+              if (!single) setTimeout(() => move(index + 1), 250)
+            }}
+          />
           {!single && (
             <div className="deck-nav">
               <button className="round large" aria-label="Previous word" onClick={() => advance(-1)} disabled={index === 0}>
@@ -98,5 +85,27 @@ export default function Cards({
         </div>
       )}
     </div>
+  )
+}
+
+function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; toggleKnown: () => void }) {
+  const [meaning, others, choose] = useMeaning(card)
+  return (
+    <article className="card">
+      <div className="word-line">
+        <h1>{card.lemma}</h1>
+        <button className="round" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
+          <SpeakerIcon />
+        </button>
+      </div>
+      {card.ipa && <span className="muted ipa">/{readable(card.ipa)}/</span>}
+      <p className="meaning">{meaning.meaning}</p>
+      {meaning.example && <p className="example">{highlighted(meaning.example, card)}</p>}
+      <OtherMeanings others={others} choose={choose} className="also" />
+      <div className="spacer" />
+      <button className={known ? 'quiet known' : 'quiet'} onClick={toggleKnown}>
+        {known ? 'Known' : 'I know this one'}
+      </button>
+    </article>
   )
 }

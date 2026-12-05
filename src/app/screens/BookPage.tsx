@@ -15,7 +15,7 @@ import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter } from '../../books/model'
 import type { WordState } from '../../words/record'
-import { Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
+import { Cover, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 export default function BookPage({
   id,
@@ -209,6 +209,7 @@ function Chip({
 }
 
 function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void }) {
+  const [meaning, others, choose] = useMeaning(card)
   return (
     <div className="peek-body">
       <div className="peek-head">
@@ -218,8 +219,9 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
         </button>
       </div>
       {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
-      <PopoverDescription className="peek-meaning">{card.meaning}</PopoverDescription>
-      {card.example && <p className="peek-example">{highlighted(card.example, card)}</p>}
+      <PopoverDescription className="peek-meaning">{meaning.meaning}</PopoverDescription>
+      {meaning.example && <p className="peek-example">{highlighted(meaning.example, card)}</p>}
+      <OtherMeanings others={others} choose={choose} className="peek-also" />
       <button className="peek-known" onClick={() => know(card.lemma)}>
         I know this one
       </button>
