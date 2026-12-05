@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import type { Card, WordState } from '../../books/model'
+import type { Card } from '../../books/model'
+import type { WordState } from '../../words/record'
 import { ChevronIcon, CloseIcon, SpeakerIcon, highlighted, readable, speak } from '../parts'
 
 export default function Cards({

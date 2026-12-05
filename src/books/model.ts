@@ -24,5 +24,3 @@ export interface BookInfo {
 export interface Book extends BookInfo {
   chapters: Chapter[]
 }
-
-export type WordState = 'seen' | 'known'
