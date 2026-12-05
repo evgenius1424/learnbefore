@@ -114,6 +114,15 @@ export function SpeakerIcon() {
   )
 }
 
+export function DictionaryLink({ lemma, className }: { lemma: string; className: string }) {
+  if (!onMac) return null
+  return (
+    <a className={className} href={`dict://${encodeURIComponent(lemma)}`} aria-label="Look up in Dictionary">
+      <BookIcon />
+    </a>
+  )
+}
+
 export function ChevronIcon({ left = false }: { left?: boolean }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -121,6 +130,16 @@ export function ChevronIcon({ left = false }: { left?: boolean }) {
     </svg>
   )
 }
+
+function BookIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M12 6.5C10.5 5.3 8.3 4.8 5 5v13c3.3-.2 5.5.3 7 1.5 1.5-1.2 3.7-1.7 7-1.5V5c-3.3-.2-5.5.3-7 1.5zM12 6.5v13" />
+    </svg>
+  )
+}
+
+const onMac = typeof navigator !== 'undefined' && /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0
 
 function escaped(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

@@ -660,6 +660,22 @@ textarea::placeholder {
   color: var(--ink);
 }
 
+.deck-track h1,
+.peek-word {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+a.round {
+  color: inherit;
+}
+
+.peek-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .round.small {
   width: 40px;
   height: 40px;
