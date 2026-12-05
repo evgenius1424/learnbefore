@@ -3,12 +3,14 @@ import type { ChapterText } from '../books/importing'
 import initSqlJs from 'sql.js'
 import wasm from 'sql.js/dist/sql-wasm.wasm?url'
 import { Lexicon } from './lexicon'
-import { pickWords, withLikeliestSense, type Level, type PickedWord } from './picker'
+import { pickWords, type Level, type PickedWord } from './picker'
 import { tokenize } from './tokens'
 
 export type PickRequest = { id: number; chapters: ChapterText[]; level: Level; known: string[] } | { id: number; warm: true }
 
 export type PickEvent = { id: number } & ({ type: 'chapter'; index: number; words: Card[] } | { type: 'done' } | { type: 'error'; message: string })
+
+const otherMeanings = 2
 
 let lexicon: Promise<Lexicon> | undefined
 
@@ -49,7 +51,7 @@ function post(event: PickEvent) {
 }
 
 function card(word: PickedWord): Card {
-  const sense = withLikeliestSense(word).sense
+  const [sense, ...others] = word.meanings
   return {
     lemma: word.lemma,
     surface: word.surface,
@@ -57,5 +59,6 @@ function card(word: PickedWord): Card {
     partOfSpeech: sense?.partOfSpeech ?? '',
     meaning: sense?.meaning ?? '',
     example: sense?.example ?? '',
+    also: others.slice(0, otherMeanings).map((other) => ({ partOfSpeech: other.partOfSpeech, meaning: other.meaning, example: other.example })),
   }
 }
