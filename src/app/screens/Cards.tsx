@@ -1,7 +1,10 @@
-import { useEffect } from 'react'
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselViewport } from '@ui-sdk/react/carousel'
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { flushSync } from 'react-dom'
 import type { Card, WordState } from '../../books/model'
 import { ChevronIcon, CloseIcon, SpeakerIcon, highlighted, readable, speak } from '../parts'
+
+const GAP = 24
+const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
 
 export default function Cards({
   deck,
@@ -22,11 +25,17 @@ export default function Cards({
 }) {
   const card = deck[index]
   const single = deck.length === 1
+  const track = useRef<HTMLDivElement>(null)
 
-  const go = (next: number) => {
+  const commit = (next: number) => {
     if (card && next > index && !words[card.lemma]) markWord(card.lemma, 'seen')
-    move(Math.max(0, Math.min(deck.length, next)))
+    move(next)
   }
+
+  const swipe = useSwipe(track, {
+    canGo: (step) => index + step >= 0 && index + step <= deck.length,
+    go: (step) => commit(index + step),
+  })
 
   const leave = () => {
     if (single && card && !words[card.lemma]) markWord(card.lemma, 'seen')
@@ -36,71 +45,71 @@ export default function Cards({
   const know = (lemma: string) => {
     if (words[lemma] === 'known') return markWord(lemma, 'seen')
     markWord(lemma, 'known')
-    if (!single) setTimeout(() => move(index + 1), 250)
+    if (!single) setTimeout(() => swipe.page(1), 250)
   }
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented) return
-      if (event.key === 'ArrowRight' && !single) go(index + 1)
-      if (event.key === 'ArrowLeft' && !single) go(index - 1)
+      if (event.key === 'ArrowRight' && !single) swipe.page(1)
+      if (event.key === 'ArrowLeft' && !single) swipe.page(-1)
       if (event.key === 'Escape') leave()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const head = (
-    <div className="deck-head">
-      <button className="round" aria-label="Close" onClick={leave}>
-        <CloseIcon />
-      </button>
+  const slides = single ? [0] : [-1, 0, 1].filter((offset) => index + offset >= 0 && index + offset <= deck.length)
+
+  return (
+    <div className="deck">
+      <div className="deck-head">
+        <button className="round" aria-label="Close" onClick={leave}>
+          <CloseIcon />
+        </button>
+        {!single && (
+          <div className="bar thin">
+            <div style={{ width: `${Math.round((index / deck.length) * 100)}%` }} />
+          </div>
+        )}
+      </div>
+      <div className="deck-window">
+        <div ref={track} className="deck-track" {...(single ? {} : swipe.handlers)}>
+          {slides.map((offset) => {
+            const item = deck[index + offset]
+            return (
+              <div
+                key={item?.lemma ?? 'finished'}
+                className="deck-slide"
+                aria-hidden={offset !== 0 || undefined}
+                inert={offset !== 0}
+                style={{ transform: `translateX(calc(${offset} * (100% + ${GAP}px)))` }}
+              >
+                {item ? (
+                  <CardFace card={item} state={words[item.lemma]} know={know} />
+                ) : (
+                  <div className="finished">
+                    <p>{ending}</p>
+                    <button className="primary large" onClick={close}>
+                      Back
+                    </button>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
       {!single && (
-        <div className="bar thin">
-          <div className="deck-progress" />
+        <div className="deck-nav" data-hidden={card ? undefined : ''}>
+          <button className="round large" aria-label="Previous word" onClick={() => swipe.page(-1)} disabled={index === 0}>
+            <ChevronIcon left />
+          </button>
+          <button className="round large solid" aria-label="Next word" onClick={() => swipe.page(1)}>
+            <ChevronIcon />
+          </button>
         </div>
       )}
     </div>
-  )
-
-  if (single && card) {
-    return (
-      <div className="deck">
-        {head}
-        <CardFace card={card} state={words[card.lemma]} know={know} />
-      </div>
-    )
-  }
-
-  return (
-    <Carousel aria-label="Words" className="deck" page={index + 1} onPageChange={(page) => go(page - 1)}>
-      {head}
-      <CarouselViewport>
-        <CarouselContent className="deck-slides">
-          {deck.map((item) => (
-            <CarouselItem key={item.lemma} className="deck-slide">
-              <CardFace card={item} state={words[item.lemma]} know={know} />
-            </CarouselItem>
-          ))}
-          <CarouselItem className="deck-slide">
-            <div className="finished">
-              <p>{ending}</p>
-              <button className="primary large" onClick={close}>
-                Back
-              </button>
-            </div>
-          </CarouselItem>
-        </CarouselContent>
-      </CarouselViewport>
-      <div className="deck-nav" data-hidden={card ? undefined : ''}>
-        <CarouselPrevious className="round large" aria-label="Previous word">
-          <ChevronIcon left />
-        </CarouselPrevious>
-        <CarouselNext className="round large solid" aria-label="Next word">
-          <ChevronIcon />
-        </CarouselNext>
-      </div>
-    </Carousel>
   )
 }
 
@@ -122,4 +131,96 @@ function CardFace({ card, state, know }: { card: Card; state: WordState | undefi
       </button>
     </article>
   )
+}
+
+function useSwipe(track: React.RefObject<HTMLDivElement | null>, { canGo, go }: { canGo: (step: number) => boolean; go: (step: number) => void }) {
+  const drag = useRef<Drag | null>(null)
+  const busy = useRef(false)
+  const suppressClick = useRef(false)
+
+  const span = () => (track.current?.offsetWidth ?? 0) + GAP
+
+  const finish = (step: number, from: number, velocity: number) => {
+    const el = track.current
+    if (!el) return
+    busy.current = true
+    const to = step === 0 ? 0 : -step * span()
+    const distance = Math.abs(to - from)
+    const speed = Math.abs(velocity)
+    const duration = step === 0 ? 380 : Math.max(220, Math.min(480, speed > 0.3 ? (distance / speed) * 1.6 : 420))
+    const animation = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], {
+      duration,
+      easing: settle,
+      fill: 'forwards',
+    })
+    animation.onfinish = () => {
+      if (step !== 0) flushSync(() => go(step))
+      el.style.transform = ''
+      animation.cancel()
+      busy.current = false
+    }
+  }
+
+  const page = (step: number) => {
+    if (busy.current || drag.current || !canGo(step)) return
+    finish(step, 0, 0)
+  }
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (busy.current || (event.pointerType === 'mouse' && event.button !== 0)) return
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, locked: undefined, samples: [] }
+  }
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const state = drag.current
+    if (!state || state.id !== event.pointerId) return
+    const dx = event.clientX - state.x
+    const dy = event.clientY - state.y
+    if (state.locked === undefined) {
+      if (Math.hypot(dx, dy) < 8) return
+      state.locked = Math.abs(dx) > Math.abs(dy)
+      if (!state.locked) return void (drag.current = null)
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+    const step = dx < 0 ? 1 : -1
+    state.dx = canGo(step) ? dx : dx * 0.25
+    state.samples.push({ x: event.clientX, t: event.timeStamp })
+    if (state.samples.length > 5) state.samples.shift()
+    event.currentTarget.style.transform = `translateX(${state.dx}px)`
+  }
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const state = drag.current
+    drag.current = null
+    if (!state?.locked || state.id !== event.pointerId) return
+    suppressClick.current = true
+    const first = state.samples[0]
+    const last = state.samples[state.samples.length - 1]
+    const velocity = first && last && last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0
+    const step = state.dx < 0 ? 1 : -1
+    const far = Math.abs(state.dx) > span() * 0.25
+    const flick = Math.abs(velocity) > 0.35 && Math.sign(velocity) === Math.sign(state.dx)
+    finish((far || flick) && canGo(step) ? step : 0, state.dx, velocity)
+  }
+
+  const onClickCapture = (event: React.MouseEvent) => {
+    if (!suppressClick.current) return
+    suppressClick.current = false
+    event.stopPropagation()
+    event.preventDefault()
+  }
+
+  return {
+    page,
+    handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture },
+  }
+}
+
+type Drag = {
+  id: number
+  x: number
+  y: number
+  dx: number
+  locked: boolean | undefined
+  samples: { x: number; t: number }[]
 }

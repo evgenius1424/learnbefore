@@ -817,34 +817,31 @@ textarea::placeholder {
   pointer-events: none;
 }
 
-.deck-nav [data-disabled] {
+.deck-nav button:disabled {
   opacity: 0.35;
 }
 
-.deck-progress {
-  width: calc(var(--carousel-progress, 0) * 100%);
+.deck-window {
+  overflow: clip;
+  overflow-clip-margin: 8px;
 }
 
-.bar > .deck-progress {
-  transition: none;
-}
-
-.deck-slides {
-  gap: 48px;
+.deck-track {
+  display: grid;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
 }
 
 .deck-slide {
-  flex: 0 0 100%;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  overflow: clip;
-  --away: max(var(--carousel-item-progress, 0), -1 * var(--carousel-item-progress, 0));
 }
 
 .deck-slide > * {
   flex: 1;
-  scale: calc(1 - var(--away) * 0.06);
-  opacity: calc(1 - var(--away) * 0.6);
 }
 
 .finished {
