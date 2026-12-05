@@ -1,5 +1,6 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, type MouseEvent, type PointerEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { createPopoverController, Popover, PopoverContent, PopoverDescription, PopoverTitle } from '@ui-sdk/react/popover'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,7 +14,7 @@ import {
 import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter, WordState } from '../../books/model'
-import { Cover } from '../parts'
+import { Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
 
 export default function BookPage({
   id,
@@ -29,29 +30,41 @@ export default function BookPage({
   remove: () => void
 }) {
   const book = useBook(id)
+  const [peek] = useState(() => createPopoverController<string>())
+  const [current, setCurrent] = useState<string>()
+  const cards = useMemo(() => new Map(book?.chapters.flatMap((chapter) => chapter.words.map((card) => [card.lemma, card] as const))), [book])
   const latest = useRef({ words, markWord, learn })
   useLayoutEffect(() => {
     latest.current = { words, markWord, learn }
   })
 
-  const know = useCallback((lemma: string) => {
-    const { words, markWord } = latest.current
-    const before = words[lemma]
-    markWord(lemma, 'known')
-    toast(lemma, {
-      description: 'Known. It won’t come up again.',
-      action: {
-        label: 'Undo',
-        onAction: () => {
-          entering.add(lemma)
-          latest.current.markWord(lemma, before)
-        },
-      },
-    })
-  }, [])
+  const show = useCallback((lemma: string, chip: HTMLElement) => void peek.open({ payload: lemma, anchor: chip }), [peek])
+
+  const know = useCallback(
+    (lemma: string, chip: HTMLElement | undefined) => {
+      if (peek.getPayload() === lemma) peek.close()
+      const before = latest.current.words[lemma]
+      leave(chip, () => {
+        latest.current.markWord(lemma, 'known')
+        toast(lemma, {
+          description: 'Known. It won’t come up again.',
+          action: {
+            label: 'Undo',
+            onAction: () => {
+              entering.add(lemma)
+              latest.current.markWord(lemma, before)
+            },
+          },
+        })
+      })
+    },
+    [peek],
+  )
+
   const learnChapter = useCallback((cards: Card[]) => latest.current.learn(cards, 'Enjoy the chapter'), [])
 
   if (!book) return null
+  const card = current ? cards.get(current) : undefined
   return (
     <div className="book-page">
       <aside>
@@ -85,17 +98,32 @@ export default function BookPage({
         </AlertDialog>
       </aside>
       <div className="chapters">
-        <p className="hint">Tap a word you already know</p>
         {book.chapters.map((chapter, index) => (
           <ChapterSection
             key={index}
             chapter={chapter}
             states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')}
+            current={current && chapter.words.some((card) => card.lemma === current) ? current : undefined}
             know={know}
+            show={show}
             learn={learnChapter}
           />
         ))}
       </div>
+      <Popover
+        controller={peek}
+        onPayloadChange={(lemma) => setCurrent(lemma as string)}
+        onOpenChange={(open) => {
+          if (open) return
+          const lemma = peek.getPayload()
+          if (lemma && !latest.current.words[lemma]) latest.current.markWord(lemma, 'seen')
+          setCurrent(undefined)
+        }}
+      >
+        <PopoverContent<string> className="peek" side="bottom" align="center" sideOffset={10} collisionPadding={16} initialFocus="none" finalFocus="none">
+          {card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />}
+        </PopoverContent>
+      </Popover>
       <Toaster />
     </div>
   )
@@ -104,15 +132,18 @@ export default function BookPage({
 const ChapterSection = memo(function ChapterSection({
   chapter,
   states,
+  current,
   know,
+  show,
   learn,
 }: {
   chapter: Chapter
   states: string
-  know: (lemma: string) => void
+  current: string | undefined
+  know: (lemma: string, chip: HTMLElement) => void
+  show: (lemma: string, chip: HTMLElement) => void
   learn: (cards: Card[]) => void
 }) {
-  const chips = useRef<HTMLDivElement>(null)
   const items = chapter.words.map((card, i) => ({ card, seen: states[i] === 's' })).filter((_, i) => states[i] !== 'k')
   const remaining = items.map((item) => item.card)
   const done = items.every((item) => item.seen)
@@ -120,34 +151,6 @@ const ChapterSection = memo(function ChapterSection({
   useEffect(() => {
     for (const card of chapter.words) entering.delete(card.lemma)
   }, [chapter, states])
-
-  const tap = (element: HTMLButtonElement, lemma: string) => {
-    if (element.dataset.leaving) return
-    element.dataset.leaving = 'true'
-    const finish = () => {
-      const container = chips.current
-      const first = new Map([...(container?.children ?? [])].map((child) => [child, child.getBoundingClientRect()]))
-      flushSync(() => know(lemma))
-      if (!container) return
-      for (const child of container.children) {
-        const before = first.get(child)
-        if (!before) continue
-        const after = child.getBoundingClientRect()
-        const dx = before.left - after.left
-        const dy = before.top - after.top
-        if (dx || dy)
-          child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)' })
-      }
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish()
-    element.animate(
-      [
-        { transform: 'scale(1)', opacity: 1, filter: 'blur(0)' },
-        { transform: 'scale(0.6)', opacity: 0, filter: 'blur(6px)' },
-      ],
-      { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
-    ).onfinish = finish
-  }
 
   return (
     <section>
@@ -159,22 +162,69 @@ const ChapterSection = memo(function ChapterSection({
           </button>
         )}
       </div>
-      <div className="chips" ref={chips}>
+      <div className="chips">
         {items.map(({ card, seen }) => (
-          <button
-            key={card.lemma}
-            className={`chip${seen ? ' seen' : ''}${entering.has(card.lemma) ? ' entering' : ''}`}
-            aria-label={`I know ${card.lemma}`}
-            onClick={(event) => tap(event.currentTarget, card.lemma)}
-          >
-            {card.lemma}
-          </button>
+          <Chip key={card.lemma} lemma={card.lemma} seen={seen} current={card.lemma === current} know={know} show={show} />
         ))}
         {remaining.length === 0 && <span className="all-known">All known</span>}
       </div>
     </section>
   )
 })
+
+function Chip({
+  lemma,
+  seen,
+  current,
+  know,
+  show,
+}: {
+  lemma: string
+  seen: boolean
+  current: boolean
+  know: (lemma: string, chip: HTMLElement) => void
+  show: (lemma: string, chip: HTMLElement) => void
+}) {
+  const press = useLongPress((chip) => show(lemma, chip))
+  return (
+    <button
+      data-lemma={lemma}
+      data-current={current ? '' : undefined}
+      className={`chip${seen ? ' seen' : ''}${entering.has(lemma) ? ' entering' : ''}`}
+      aria-label={`I know ${lemma}`}
+      {...press.handlers}
+      onClick={(event) => {
+        if (!press.consumeHold()) know(lemma, event.currentTarget)
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Enter' || !event.shiftKey) return
+        event.preventDefault()
+        show(lemma, event.currentTarget)
+      }}
+    >
+      {lemma}
+    </button>
+  )
+}
+
+function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void }) {
+  return (
+    <div className="peek-body">
+      <div className="peek-head">
+        <PopoverTitle className="peek-word">{card.lemma}</PopoverTitle>
+        <button className="round small" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
+          <SpeakerIcon />
+        </button>
+      </div>
+      {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
+      <PopoverDescription className="peek-meaning">{card.meaning}</PopoverDescription>
+      {card.example && <p className="peek-example">{highlighted(card.example, card)}</p>}
+      <button className="peek-known" onClick={() => know(card.lemma)}>
+        I know this one
+      </button>
+    </div>
+  )
+}
 
 const entering = new Set<string>()
 const stateLetter = { new: '-', seen: 's', known: 'k' } as const
@@ -190,3 +240,85 @@ function useBook(id: string): Book | undefined {
   }, [id])
   return book?.id === id ? book : cachedBook(id)
 }
+
+function useLongPress(hold: (chip: HTMLElement) => void) {
+  const timer = useRef<number>(undefined)
+  const held = useRef(false)
+  const origin = useRef({ x: 0, y: 0 })
+  const cancel = () => window.clearTimeout(timer.current)
+  const fire = (chip: HTMLElement) => {
+    held.current = true
+    hold(chip)
+  }
+  return {
+    handlers: {
+      onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
+        if (event.button !== 0) return
+        held.current = false
+        origin.current = { x: event.clientX, y: event.clientY }
+        const chip = event.currentTarget
+        cancel()
+        timer.current = window.setTimeout(() => fire(chip), holdDelay)
+      },
+      onPointerMove: (event: PointerEvent<HTMLButtonElement>) => {
+        if (Math.hypot(event.clientX - origin.current.x, event.clientY - origin.current.y) > 8) cancel()
+      },
+      onPointerUp: cancel,
+      onPointerLeave: cancel,
+      onPointerCancel: cancel,
+      onContextMenu: (event: MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault()
+        cancel()
+        if (!held.current) fire(event.currentTarget)
+      },
+    },
+    consumeHold: () => {
+      const was = held.current
+      held.current = false
+      return was
+    },
+  }
+}
+
+function chipFor(lemma: string): HTMLElement | undefined {
+  return document.querySelector<HTMLElement>(`.chip[data-lemma="${CSS.escape(lemma)}"]:not([data-leaving])`) ?? undefined
+}
+
+function leave(chip: HTMLElement | undefined, commit: () => void) {
+  const container = chip?.parentElement
+  if (!chip || !container || prefersReducedMotion()) return commit()
+  chip.dataset.leaving = 'true'
+  const siblings = [...container.children].filter((child): child is HTMLElement => child !== chip && child instanceof HTMLElement)
+  const first = new Map(siblings.map((child) => [child, child.getBoundingClientRect()]))
+  const box = container.getBoundingClientRect()
+  const rect = chip.getBoundingClientRect()
+  Object.assign(chip.style, {
+    position: 'absolute',
+    left: `${rect.left - box.left}px`,
+    top: `${rect.top - box.top}px`,
+    width: `${rect.width}px`,
+    pointerEvents: 'none',
+  })
+  for (const child of siblings) {
+    const before = first.get(child)!
+    const after = child.getBoundingClientRect()
+    const dx = before.left - after.left
+    const dy = before.top - after.top
+    if (dx || dy) child.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 460, easing: glide })
+  }
+  chip.animate(
+    [
+      { transform: 'scale(1)', opacity: 1, filter: 'blur(0)' },
+      { transform: 'scale(0.92)', opacity: 0, filter: 'blur(3px)', offset: 0.4 },
+      { transform: 'scale(0.85)', opacity: 0, filter: 'blur(4px)' },
+    ],
+    { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' },
+  ).onfinish = () => flushSync(commit)
+}
+
+function prefersReducedMotion(): boolean {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+const holdDelay = 420
+const glide = 'cubic-bezier(0.32, 0.72, 0, 1)'
