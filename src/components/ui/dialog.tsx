@@ -21,7 +21,7 @@ function DialogOverlay({ className, ...props }: React.ComponentProps<typeof Dial
   return (
     <DialogPrimitive.DialogBackdrop
       className={cn(
-        'fixed inset-0 z-50 bg-[rgba(8,10,11,0.72)] duration-150 supports-backdrop-filter:backdrop-blur-md data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards',
+        'fixed inset-x-0 -top-[50vh] -bottom-[50vh] z-50 touch-none bg-[rgba(8,10,11,0.72)] duration-150 supports-backdrop-filter:backdrop-blur-md data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards',
         className,
       )}
       {...props}

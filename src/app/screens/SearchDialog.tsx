@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import type { Book, BookInfo, Card, WordState } from '../../books/model'
 import { useAllBooks } from './Words'
@@ -20,6 +21,7 @@ export default function SearchDialog({
   goTo: (screen: 'add' | 'words') => void
 }) {
   const books = useAllBooks(shelf)
+  useLockedPage(open)
   const cards = uniqueCards(books)
 
   const run = (value: string) => {
@@ -93,4 +95,28 @@ function uniqueCards(books: Book[]): Map<string, Card> {
   const cards = new Map<string, Card>()
   for (const book of books) for (const chapter of book.chapters) for (const card of chapter.words) if (!cards.has(card.lemma)) cards.set(card.lemma, card)
   return cards
+}
+
+function useLockedPage(locked: boolean) {
+  useEffect(() => {
+    if (!locked) return
+    const root = document.documentElement
+    const viewport = window.visualViewport
+    const follow = () => {
+      root.style.setProperty('--visible-top', `${viewport?.offsetTop ?? 0}px`)
+      root.style.setProperty('--visible-height', `${viewport?.height ?? window.innerHeight}px`)
+    }
+    const hold = (event: TouchEvent) => {
+      if (!(event.target instanceof Element && event.target.closest('.search-list'))) event.preventDefault()
+    }
+    follow()
+    viewport?.addEventListener('resize', follow)
+    viewport?.addEventListener('scroll', follow)
+    document.addEventListener('touchmove', hold, { passive: false })
+    return () => {
+      viewport?.removeEventListener('resize', follow)
+      viewport?.removeEventListener('scroll', follow)
+      document.removeEventListener('touchmove', hold)
+    }
+  }, [locked])
 }
