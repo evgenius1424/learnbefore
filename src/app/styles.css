@@ -809,6 +809,42 @@ textarea::placeholder {
 .deck-nav {
   display: flex;
   justify-content: space-between;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.deck-nav[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deck-nav [data-disabled] {
+  opacity: 0.35;
+}
+
+.deck-progress {
+  width: calc(var(--carousel-progress, 0) * 100%);
+}
+
+.bar > .deck-progress {
+  transition: none;
+}
+
+.deck-slides {
+  gap: 48px;
+}
+
+.deck-slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  --away: max(var(--carousel-item-progress, 0), -1 * var(--carousel-item-progress, 0));
+}
+
+.deck-slide > * {
+  flex: 1;
+  scale: calc(1 - var(--away) * 0.06);
+  opacity: calc(1 - var(--away) * 0.6);
 }
 
 .finished {
