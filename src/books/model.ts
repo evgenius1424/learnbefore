@@ -1,12 +1,16 @@
 import type { Level } from '../picker/picker'
 
-export interface Card {
-  lemma: string
-  surface: string
-  ipa: string
+export interface Meaning {
   partOfSpeech: string
   meaning: string
   example: string
+}
+
+export interface Card extends Meaning {
+  lemma: string
+  surface: string
+  ipa: string
+  also?: Meaning[]
 }
 
 export interface Chapter {
@@ -24,5 +28,3 @@ export interface BookInfo {
 export interface Book extends BookInfo {
   chapters: Chapter[]
 }
-
-export type WordState = 'seen' | 'known'

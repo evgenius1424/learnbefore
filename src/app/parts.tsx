@@ -1,5 +1,11 @@
-import type { ReactNode } from 'react'
-import type { Card } from '../books/model'
+import { useState, type ReactNode } from 'react'
+import type { Card, Meaning } from '../books/model'
+
+const vowels = new Set('ɪəiɝɛæʊɑeaoɔu')
+const diphthongStarts = new Set('eaoɔ')
+const plainSymbols: Record<string, string> = { ɫ: 'l', ɹ: 'r', ɡ: 'g' }
+const stressedVowels: Record<string, string> = { i: 'iː', u: 'uː', ɑ: 'ɑː', ɔ: 'ɔː', ɝ: 'ɜːr', ə: 'ʌ' }
+const unstressedVowels: Record<string, string> = { ɝ: 'ər' }
 
 export function Cover({ title }: { title: string }) {
   return (
@@ -27,7 +33,44 @@ export function highlighted(example: string, card: Card): ReactNode {
 }
 
 export function readable(ipa: string): string {
-  return ipa.replaceAll('ɫ', 'l').replaceAll('ɹ', 'r').replaceAll('ɡ', 'g')
+  let text = ''
+  let stressed = false
+  const symbols = [...ipa]
+  for (let i = 0; i < symbols.length; i++) {
+    const symbol = symbols[i]
+    if (symbol === 'ˈ' || symbol === 'ˌ') stressed = true
+    if (!vowels.has(symbol)) {
+      text += plainSymbols[symbol] ?? symbol
+      continue
+    }
+    if (diphthongStarts.has(symbol) && (symbols[i + 1] === 'ɪ' || symbols[i + 1] === 'ʊ')) {
+      text += symbol + symbols[++i]
+    } else {
+      text += (stressed ? stressedVowels : unstressedVowels)[symbol] ?? symbol
+    }
+    stressed = false
+  }
+  return text
+}
+
+export function useMeaning(card: Card): [Meaning, Meaning[], (meaning: Meaning) => void] {
+  const [choice, setChoice] = useState({ lemma: card.lemma, index: 0 })
+  const meanings = [card, ...(card.also ?? [])]
+  const index = choice.lemma === card.lemma ? choice.index : 0
+  return [meanings[index], meanings.filter((_, i) => i !== index), (meaning) => setChoice({ lemma: card.lemma, index: meanings.indexOf(meaning) })]
+}
+
+export function OtherMeanings({ others, choose, className }: { others: Meaning[]; choose: (meaning: Meaning) => void; className: string }) {
+  if (others.length === 0) return null
+  return (
+    <div className={className}>
+      {others.map((other) => (
+        <button key={other.meaning} onClick={() => choose(other)}>
+          <span>or</span> {other.meaning}
+        </button>
+      ))}
+    </div>
+  )
 }
 
 export function speak(text: string) {

@@ -1069,3 +1069,45 @@ textarea::placeholder {
     @apply font-sans;
   }
 }
+
+.also,
+.peek-also {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.also button,
+.peek-also button {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-align: left;
+  color: var(--dim);
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.also button:hover,
+.peek-also button:hover {
+  color: var(--soft);
+}
+
+.also span,
+.peek-also span {
+  font-family: var(--serif);
+  font-style: italic;
+  margin-right: 4px;
+}
+
+.also {
+  margin-top: 10px;
+}
+
+.also button {
+  font-size: 17px;
+}
+
+.peek-also button {
+  font-size: 15px;
+}

@@ -31,6 +31,7 @@ export interface PickedWord {
   position: number
   sense?: WordSense
   senses: WordSense[]
+  meanings: WordSense[]
   sentences: string[]
 }
 
@@ -41,10 +42,6 @@ export const sentencesPerWord = 3
 
 export function pickWords(lexicon: Lexicon, text: Text, level: Level, options: { excluding?: Set<string>; limit?: number } = {}): PickedWord[] {
   return new Picker(lexicon, level).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
-}
-
-export function withLikeliestSense(word: PickedWord): PickedWord {
-  return word.sense || word.senses.length === 0 ? word : { ...word, sense: word.senses[0], senses: [], sentences: [] }
 }
 
 const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
@@ -262,6 +259,7 @@ class Picker {
       .filter((index) => this.senseScore(found.entry.senses[index], found.entry) !== undefined)
       .map((index) => wordSense(found.entry.senses[index]))
     const resolved = candidates.length === 1 ? senses[0] : undefined
+    const others = found.entry.senses.map((_, index) => index).filter((index) => !candidates.includes(index) && found.entry.senses[index].cefr >= this.minimum)
     return {
       lemma: found.entry.lemma,
       surface: found.surface,
@@ -269,6 +267,7 @@ class Picker {
       position: found.position,
       sense: resolved,
       senses: resolved ? [] : senses,
+      meanings: [...candidates, ...others].map((index) => wordSense(found.entry.senses[index])),
       sentences: resolved ? [] : found.sentences,
     }
   }

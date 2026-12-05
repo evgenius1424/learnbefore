@@ -8,10 +8,14 @@ export function tokenize(text: string): Text {
   const tokens: Token[] = []
   doc.sentences().each((sentence: ItemSentence) => {
     const index = sentences.push(sentence.out().trim()) - 1
+    const tagged: { surface: string; lemma: string; pos: string; isWord: boolean }[] = []
     sentence.tokens().each((token: ItemToken) => {
-      if (token.out(its.type) !== 'word') return
-      const pos = token.out(its.pos)
-      tokens.push({ surface: token.out(), lemma: token.out(its.lemma as ItsFunction<string>), pos: partsOfSpeech[pos], name: pos === 'PROPN', sentence: index })
+      tagged.push({ surface: token.out(), lemma: token.out(its.lemma as ItsFunction<string>), pos: token.out(its.pos), isWord: token.out(its.type) === 'word' })
+    })
+    tagged.forEach((token, position) => {
+      if (!token.isWord) return
+      const pos = isParticipleBeforeNoun(tagged, position) ? 'ADJ' : token.pos
+      tokens.push({ surface: token.surface, lemma: token.lemma, pos: partsOfSpeech[pos], name: pos === 'PROPN', sentence: index })
     })
   })
   return { sentences, tokens }
@@ -26,4 +30,16 @@ const partsOfSpeech: Record<string, string | undefined> = {
   AUX: 'verb',
   ADJ: 'adjective',
   ADV: 'adverb',
+}
+const modifierOpeners = new Set(['DET', 'NUM', 'ADJ', 'ADP', 'CCONJ', 'PUNCT'])
+
+function isParticipleBeforeNoun(tagged: { surface: string; pos: string }[], position: number): boolean {
+  const token = tagged[position]
+  const previous = tagged[position - 1]
+  return (
+    token.pos === 'VERB' &&
+    /(ed|en)$/i.test(token.surface) &&
+    tagged[position + 1]?.pos === 'NOUN' &&
+    (previous === undefined || modifierOpeners.has(previous.pos))
+  )
 }

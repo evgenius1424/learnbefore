@@ -13,8 +13,9 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
-import type { Book, Card, Chapter, WordState } from '../../books/model'
-import { Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
+import type { Book, Card, Chapter } from '../../books/model'
+import type { WordState } from '../../words/record'
+import { Cover, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 export default function BookPage({
   id,
@@ -64,7 +65,6 @@ export default function BookPage({
   const learnChapter = useCallback((cards: Card[]) => latest.current.learn(cards, 'Enjoy the chapter'), [])
 
   if (!book) return null
-  const card = current ? cards.get(current) : undefined
   return (
     <div className="book-page">
       <aside>
@@ -114,14 +114,17 @@ export default function BookPage({
         controller={peek}
         onPayloadChange={(lemma) => setCurrent(lemma as string)}
         onOpenChange={(open) => {
-          if (open) return
           const lemma = peek.getPayload()
+          if (open) return setCurrent(lemma)
           if (lemma && !latest.current.words[lemma]) latest.current.markWord(lemma, 'seen')
           setCurrent(undefined)
         }}
       >
         <PopoverContent<string> className="peek" side="bottom" align="center" sideOffset={10} collisionPadding={16} initialFocus="none" finalFocus="none">
-          {card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />}
+          {({ payload }) => {
+            const card = payload ? cards.get(payload) : undefined
+            return card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />
+          }}
         </PopoverContent>
       </Popover>
       <Toaster />
@@ -208,6 +211,7 @@ function Chip({
 }
 
 function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void }) {
+  const [meaning, others, choose] = useMeaning(card)
   return (
     <div className="peek-body">
       <div className="peek-head">
@@ -217,8 +221,9 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
         </button>
       </div>
       {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
-      <PopoverDescription className="peek-meaning">{card.meaning}</PopoverDescription>
-      {card.example && <p className="peek-example">{highlighted(card.example, card)}</p>}
+      <PopoverDescription className="peek-meaning">{meaning.meaning}</PopoverDescription>
+      {meaning.example && <p className="peek-example">{highlighted(meaning.example, card)}</p>}
+      <OtherMeanings others={others} choose={choose} className="peek-also" />
       <button className="peek-known" onClick={() => know(card.lemma)}>
         I know this one
       </button>
@@ -269,7 +274,7 @@ function useLongPress(hold: (chip: HTMLElement) => void) {
       onContextMenu: (event: MouseEvent<HTMLButtonElement>) => {
         event.preventDefault()
         cancel()
-        if (!held.current) fire(event.currentTarget)
+        if (!held.current) hold(event.currentTarget)
       },
     },
     consumeHold: () => {

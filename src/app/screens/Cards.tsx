@@ -1,7 +1,8 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
-import type { Card, WordState } from '../../books/model'
-import { ChevronIcon, CloseIcon, SpeakerIcon, highlighted, readable, speak } from '../parts'
+import type { Card } from '../../books/model'
+import type { WordState } from '../../words/record'
+import { ChevronIcon, CloseIcon, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 const GAP = 24
 const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
@@ -85,7 +86,7 @@ export default function Cards({
                 style={{ transform: `translateX(calc(${offset} * (100% + ${GAP}px)))` }}
               >
                 {item ? (
-                  <CardFace card={item} state={words[item.lemma]} know={know} />
+                  <CardFace card={item} known={words[item.lemma] === 'known'} toggleKnown={() => know(item.lemma)} />
                 ) : (
                   <div className="finished">
                     <p>{ending}</p>
@@ -113,7 +114,8 @@ export default function Cards({
   )
 }
 
-function CardFace({ card, state, know }: { card: Card; state: WordState | undefined; know: (lemma: string) => void }) {
+function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; toggleKnown: () => void }) {
+  const [meaning, others, choose] = useMeaning(card)
   return (
     <article className="card">
       <div className="word-line">
@@ -123,11 +125,12 @@ function CardFace({ card, state, know }: { card: Card; state: WordState | undefi
         </button>
       </div>
       {card.ipa && <span className="muted ipa">/{readable(card.ipa)}/</span>}
-      <p className="meaning">{card.meaning}</p>
-      {card.example && <p className="example">{highlighted(card.example, card)}</p>}
+      <p className="meaning">{meaning.meaning}</p>
+      {meaning.example && <p className="example">{highlighted(meaning.example, card)}</p>}
+      <OtherMeanings others={others} choose={choose} className="also" />
       <div className="spacer" />
-      <button className={state === 'known' ? 'quiet known' : 'quiet'} onClick={() => know(card.lemma)}>
-        {state === 'known' ? 'Known' : 'I know this one'}
+      <button className={known ? 'quiet known' : 'quiet'} onClick={toggleKnown}>
+        {known ? 'Known' : 'I know this one'}
       </button>
     </article>
   )
