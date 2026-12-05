@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
-import type { Book, BookInfo, Card, WordState } from '../../books/model'
+import type { Book, BookInfo, Card } from '../../books/model'
+import type { WordState } from '../../words/record'
 import { useAllBooks } from './Words'
 
 export default function SearchDialog({

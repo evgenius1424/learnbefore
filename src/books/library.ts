@@ -1,3 +1,4 @@
+import { database, request } from '../lib/database'
 import type { Book, BookInfo } from './model'
 
 export async function loadShelf(): Promise<BookInfo[]> {
@@ -60,29 +61,6 @@ export async function removeBook(id: string): Promise<void> {
 
 const books = new Map<string, Promise<Book | undefined>>()
 const settled = new Map<string, Book>()
-let opened: Promise<IDBDatabase> | undefined
-
-function database(): Promise<IDBDatabase> {
-  opened ??= new Promise((resolve, reject) => {
-    const open = indexedDB.open('learnbefore', 1)
-    open.onupgradeneeded = () => {
-      open.result.createObjectStore('shelf', { keyPath: 'id' })
-      open.result.createObjectStore('chapters', { keyPath: 'id' })
-    }
-    open.onsuccess = () => resolve(open.result)
-    open.onerror = () => reject(open.error)
-  })
-  return opened
-}
-
-async function request<T>(name: string, mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest): Promise<T> {
-  const db = await database()
-  return new Promise((resolve, reject) => {
-    const pending = run(db.transaction(name, mode).objectStore(name))
-    pending.onsuccess = () => resolve(pending.result as T)
-    pending.onerror = () => reject(pending.error)
-  })
-}
 
 async function migrateFromLocalStorage() {
   const legacy = localStorage.getItem('learnbefore.books')

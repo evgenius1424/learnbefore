@@ -1,10 +1,12 @@
-import { createElement, lazy, Suspense, useCallback, useEffect, useState, type ComponentType } from 'react'
+import { createElement, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { loadBook, loadShelf, removeBook, saveBook } from '../books/library'
-import type { BookInfo, Card, WordState } from '../books/model'
+import type { BookInfo, Card } from '../books/model'
 import { warmPicker } from '../books/picking'
 import type { Level } from '../picker/picker'
 import { Library } from './screens/Library'
 import { useStored } from './storage'
+import { bookLanguage, statesByLemma, withState, wordKey, type WordRecord, type WordState } from '../words/record'
+import { localWords } from '../words/store'
 
 type Screen =
   | { name: 'library' }
@@ -16,12 +18,23 @@ type Screen =
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'library' })
   const [shelf, setShelf] = useState<BookInfo[]>()
-  const [words, setWords] = useStored<Record<string, WordState>>('words', {})
+  const [records, setRecords] = useState<Map<string, WordRecord>>()
+  const latestRecords = useRef(records)
+  const words = useMemo(() => statesByLemma(records?.values() ?? []), [records])
   const [level, setLevel] = useStored<Level>('level', 'comfortable')
   const [searching, setSearching] = useState<boolean>()
 
+  const showRecords = (next: Map<string, WordRecord>) => {
+    latestRecords.current = next
+    setRecords(next)
+  }
+
   useEffect(() => {
     loadShelf().then(setShelf, () => setShelf([]))
+    localWords.all().then(
+      (list) => showRecords(new Map(list.map((record) => [record.key, record]))),
+      () => showRecords(new Map()),
+    )
     whenIdle(() => {
       for (const load of screens) void load()
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
@@ -35,23 +48,22 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const markWord = useCallback(
-    (lemma: string, state: WordState | undefined) =>
-      setWords((current) => {
-        const next = { ...current }
-        if (state) next[lemma] = state
-        else delete next[lemma]
-        return next
-      }),
-    [setWords],
-  )
+  const markWord = useCallback((lemma: string, state: WordState | undefined) => {
+    const current = latestRecords.current ?? new Map<string, WordRecord>()
+    const key = wordKey(bookLanguage, lemma)
+    const saved = current.get(key)
+    if (!state && (!saved || saved.deleted)) return
+    const record = withState(saved, lemma, state)
+    showRecords(new Map(current).set(key, record))
+    void localWords.put([record])
+  }, [])
   const learn = (deck: Card[], ending: string, back: Screen) => deck.length && setScreen({ name: 'cards', deck, index: 0, ending, back })
   const openBook = (id: string) => {
     void loadBook(id)
     setScreen({ name: 'book', id })
   }
 
-  if (!shelf) return null
+  if (!shelf || !records) return null
   return (
     <div className="app">
       <header className="top">

@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
-import type { Book, Card, Chapter, WordState } from '../../books/model'
+import type { Book, Card, Chapter } from '../../books/model'
+import type { WordState } from '../../words/record'
 import { Cover, SpeakerIcon, highlighted, readable, speak } from '../parts'
 
 export default function BookPage({

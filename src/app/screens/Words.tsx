@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { loadAllBooks } from '../../books/library'
-import type { Book, BookInfo, Card, WordState } from '../../books/model'
+import type { Book, BookInfo, Card } from '../../books/model'
+import type { WordState } from '../../words/record'
 
 export default function Words({ shelf, words, review }: { shelf: BookInfo[]; words: Record<string, WordState>; review: (deck: Card[]) => void }) {
   const books = useAllBooks(shelf)
