@@ -15,7 +15,7 @@ import { Toaster, toast } from '@/components/ui/toast'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter } from '../../books/model'
 import type { WordState } from '../../words/record'
-import { Cover, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { Cover, DictionaryLink, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 export default function BookPage({
   id,
@@ -216,9 +216,12 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
     <div className="peek-body">
       <div className="peek-head">
         <PopoverTitle className="peek-word">{card.lemma}</PopoverTitle>
-        <button className="round small" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
-          <SpeakerIcon />
-        </button>
+        <div className="peek-actions">
+          <DictionaryLink lemma={card.lemma} className="round small" />
+          <button className="round small" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
+            <SpeakerIcon />
+          </button>
+        </div>
       </div>
       {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
       <PopoverDescription className="peek-meaning">{meaning.meaning}</PopoverDescription>

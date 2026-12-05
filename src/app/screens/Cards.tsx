@@ -2,7 +2,7 @@ import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react
 import { flushSync } from 'react-dom'
 import type { Card } from '../../books/model'
 import type { WordState } from '../../words/record'
-import { ChevronIcon, CloseIcon, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { ChevronIcon, CloseIcon, DictionaryLink, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 const GAP = 24
 const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
@@ -123,6 +123,7 @@ function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; to
         <button className="round" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
           <SpeakerIcon />
         </button>
+        <DictionaryLink lemma={card.lemma} className="round" />
       </div>
       {card.ipa && <span className="muted ipa">/{readable(card.ipa)}/</span>}
       <p className="meaning">{meaning.meaning}</p>
