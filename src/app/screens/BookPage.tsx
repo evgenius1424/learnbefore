@@ -65,7 +65,6 @@ export default function BookPage({
   const learnChapter = useCallback((cards: Card[]) => latest.current.learn(cards, 'Enjoy the chapter'), [])
 
   if (!book) return null
-  const card = current ? cards.get(current) : undefined
   return (
     <div className="book-page">
       <aside>
@@ -115,14 +114,17 @@ export default function BookPage({
         controller={peek}
         onPayloadChange={(lemma) => setCurrent(lemma as string)}
         onOpenChange={(open) => {
-          if (open) return
           const lemma = peek.getPayload()
+          if (open) return setCurrent(lemma)
           if (lemma && !latest.current.words[lemma]) latest.current.markWord(lemma, 'seen')
           setCurrent(undefined)
         }}
       >
         <PopoverContent<string> className="peek" side="bottom" align="center" sideOffset={10} collisionPadding={16} initialFocus="none" finalFocus="none">
-          {card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />}
+          {({ payload }) => {
+            const card = payload ? cards.get(payload) : undefined
+            return card && <WordPeek key={card.lemma} card={card} know={(lemma) => know(lemma, chipFor(lemma))} />
+          }}
         </PopoverContent>
       </Popover>
       <Toaster />
@@ -270,7 +272,7 @@ function useLongPress(hold: (chip: HTMLElement) => void) {
       onContextMenu: (event: MouseEvent<HTMLButtonElement>) => {
         event.preventDefault()
         cancel()
-        if (!held.current) fire(event.currentTarget)
+        if (!held.current) hold(event.currentTarget)
       },
     },
     consumeHold: () => {
