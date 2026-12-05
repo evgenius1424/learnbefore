@@ -36,6 +36,45 @@
   --input: rgba(237, 230, 214, 0.16);
   --ring: rgba(237, 230, 214, 0.6);
   --radius: 0.875rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19.4%,
+    1.077,
+    1.121 24.6%,
+    1.149 27.4%,
+    1.159 30.4%,
+    1.152,
+    1.13 36.5%,
+    1.008 49.6%,
+    0.976 55.2%,
+    0.97 59.5%,
+    0.987 70.7%,
+    1.001 79.4%,
+    1
+  );
+  --soft-spring: linear(
+    0,
+    0.013 0.6%,
+    0.05 1.2%,
+    0.2 2.8%,
+    0.416 4.9%,
+    0.62 7.3%,
+    0.783 9.9%,
+    0.902 12.8%,
+    0.979 16%,
+    1.022 19.6%,
+    1.039 23.8%,
+    1.036 29.3%,
+    1.011 41.2%,
+    1.002 51.9%,
+    1
+  );
 }
 
 * {
@@ -486,11 +525,16 @@ textarea::placeholder {
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--wash);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease,
-    transform 0.12s ease;
+    transform 0.16s var(--ease-out);
 }
 
 .chip:hover,
@@ -512,7 +556,13 @@ textarea::placeholder {
 }
 
 .chip:active {
-  transform: scale(0.94);
+  transform: scale(0.96);
+}
+
+.chip[data-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
 }
 
 .chip.seen {
@@ -521,6 +571,163 @@ textarea::placeholder {
 
 .chip.seen:hover {
   color: var(--ink);
+}
+
+.peek {
+  width: min(380px, calc(100vw - 32px));
+  max-height: var(--available-height);
+  overflow: auto;
+  padding: 22px 22px 16px;
+  border-radius: 24px;
+  background: var(--popover);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 0 rgba(237, 230, 214, 0.06) inset,
+    0 24px 60px -12px rgba(0, 0, 0, 0.6),
+    0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.2s var(--ease-out),
+    scale 0.32s var(--soft-spring),
+    translate 0.32s var(--soft-spring);
+}
+
+.peek:focus-visible {
+  outline: none;
+}
+
+.peek[data-starting-style] {
+  opacity: 0;
+  scale: 0.96;
+}
+
+.peek[data-ending-style] {
+  opacity: 0;
+  scale: 0.98;
+  transition-duration: 0.14s;
+  transition-timing-function: ease-in;
+}
+
+.peek-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: peek-in 0.32s var(--soft-spring);
+}
+
+.peek-body[data-direction='forward'] {
+  --from-x: 14px;
+}
+
+.peek-body[data-direction='back'] {
+  --from-x: -14px;
+}
+
+@keyframes peek-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from-x, 0));
+    filter: blur(3px);
+  }
+}
+
+.peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.peek-word {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.peek-ipa {
+  margin-top: -6px;
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.peek-meaning {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.peek-example {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.peek-example u {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.peek-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.peek-known {
+  background: none;
+  border: 0;
+  padding: 10px 0;
+  color: var(--dim);
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.peek-known:hover {
+  color: var(--ink);
+}
+
+.peek-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.round.small {
+  width: 40px;
+  height: 40px;
+}
+
+.round,
+.primary,
+.ghost,
+.peek-known {
+  transition:
+    transform 0.16s var(--ease-out),
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.round:active:not(:disabled),
+.primary:active,
+.ghost:active,
+.peek-known:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek,
+  .peek-body {
+    transition: opacity 0.15s ease;
+    animation: none;
+  }
 }
 
 .all-known {
