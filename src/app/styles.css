@@ -809,6 +809,39 @@ textarea::placeholder {
 .deck-nav {
   display: flex;
   justify-content: space-between;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.deck-nav[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deck-nav button:disabled {
+  opacity: 0.35;
+}
+
+.deck-window {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.deck-track {
+  display: grid;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.deck-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-slide > * {
+  flex: 1;
 }
 
 .finished {
