@@ -1,4 +1,4 @@
-import { bookWordLimit, otherMeanings, withMeanings, type WireChapter } from '../books/cards'
+import { otherMeanings, withMeanings, type WireChapter } from '../books/cards'
 import type { Card, Chapter } from '../books/model'
 import type { ChapterText } from '../books/importing'
 import initSqlJs from 'sql.js'
@@ -35,7 +35,7 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
     }
     const excluding = new Set(data.known)
     data.chapters.forEach((chapter, index) => {
-      const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding, limit: bookWordLimit }).map(card)
+      const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding, plainWords: true }).map(card)
       words.forEach((word) => excluding.add(word.lemma))
       post({ id: data.id, type: 'chapter', index, words })
     })

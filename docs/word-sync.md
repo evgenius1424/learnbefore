@@ -45,7 +45,7 @@ One record per book, `kind` `book`, `key` the book's id (a lowercase UUID).
 }
 ```
 
-- A book keeps the words it got when it was added, so both apps show the same lists. Each app picks at most 20 words per chapter.
+- A book keeps the words it got when it was added, so both apps show the same lists. Both pickers leave phrases and words with many meanings out when they score close to the line. iOS picks at most 20 words per chapter; the web keeps every word and learns 20 at a time.
 - Meanings never sync. Each device fills a card from its own lexicon: the first sense with the card's `partOfSpeech` (any sense if none matches) is the meaning, and the next two of the remaining senses of that part of speech, then senses of other parts of speech at or above the book level, are the quiet "or" lines. A word missing from the lexicon is dropped. Cards that arrive with a `meaning` (from older apps) are kept as they are.
 - The later `updatedAt` wins the whole book. Removing a book sends it with `deleted` and no chapters, and every device removes it.
 - A book still being picked is not sent until its last chapter is done.

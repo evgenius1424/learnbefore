@@ -2,7 +2,7 @@ import type { Lexicon, Sense } from '../picker/lexicon'
 import { minimumCEFR, type Level } from '../picker/picker'
 import type { Card, Chapter, Meaning } from './model'
 
-export const bookWordLimit = 20
+export const sessionSize = 20
 export const otherMeanings = 2
 
 export interface WireCard {
@@ -18,6 +18,10 @@ export interface WireChapter {
 
 export function toWire(chapters: Chapter[]): WireChapter[] {
   return chapters.map(({ name, words }) => ({ name, words: words.map(({ lemma, surface, partOfSpeech }) => ({ lemma, surface, partOfSpeech })) }))
+}
+
+export function nextSession(open: Card[], isSeen: (lemma: string) => boolean): Card[] {
+  return [...open.filter((card) => !isSeen(card.lemma)), ...open.filter((card) => isSeen(card.lemma))].slice(0, sessionSize)
 }
 
 export function needsMeanings(chapters: WireChapter[]): boolean {
