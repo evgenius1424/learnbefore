@@ -1076,8 +1076,37 @@ a.round {
     font-size: 36px;
   }
 
+  .deck {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    max-width: none;
+    margin: 0;
+    padding: 16px 24px 24px;
+    background: var(--ground);
+    gap: 24px;
+  }
+
+  .deck-window {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .deck-track {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .deck-slide {
+    min-height: 0;
+  }
+
   .card {
     padding: 36px 24px 24px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .word-line h1 {
