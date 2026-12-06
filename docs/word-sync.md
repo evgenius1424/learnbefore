@@ -6,18 +6,17 @@ Your words may one day be shared between learnbefore.com and the iPhone app, thr
 
 One record per collected word and book language.
 
-| Field                                                 | Type              | Meaning                                                                                                                       |
-| ----------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `key`                                                 | string            | `language:lemma`, such as `en:trudge`. The identity of the record everywhere: IndexedDB key, CloudKit record name, server id. |
-| `lemma`                                               | string            | The lemma as the lexicon spells it.                                                                                           |
-| `language`                                            | string            | Book language code (`en`).                                                                                                    |
-| `state`                                               | `seen` \| `known` | Seen: the card was read. Known: swiped as known or "I know it now". There is no third state.                                  |
-| `date`                                                | time              | When the word was last in a reading.                                                                                          |
-| `box`                                                 | int               | Leitner box, 0 when never reviewed.                                                                                           |
-| `reviewedAt`                                          | time, optional    | Last review that counted.                                                                                                     |
-| `updatedAt`                                           | time              | Last change to `state` or `deleted` on this device.                                                                           |
-| `deleted`                                             | bool, optional    | Tombstone. A deleted word stays as a record so the removal reaches other devices.                                             |
-| `partOfSpeech`, `gloss`, `meaning`, `example`, `core` | string, optional  | The sense the word was learned with. Either app may fill missing ones from its lexicon.                                       |
+| Field        | Type              | Meaning                                                                                                                       |
+| ------------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `key`        | string            | `language:lemma`, such as `en:trudge`. The identity of the record everywhere: IndexedDB key, CloudKit record name, server id. |
+| `lemma`      | string            | The lemma as the lexicon spells it.                                                                                           |
+| `language`   | string            | Book language code (`en`).                                                                                                    |
+| `state`      | `seen` \| `known` | Seen: the card was read. Known: swiped as known or "I know it now". There is no third state.                                  |
+| `date`       | time              | When the word was last in a reading.                                                                                          |
+| `box`        | int               | Leitner box, 0 when never reviewed.                                                                                           |
+| `reviewedAt` | time, optional    | Last review that counted.                                                                                                     |
+| `updatedAt`  | time              | Last change to `state` or `deleted` on this device.                                                                           |
+| `deleted`    | bool, optional    | Tombstone. A deleted word stays as a record so the removal reaches other devices.                                             |
 
 Times are UTC milliseconds since 1970 on the wire.
 
@@ -34,9 +33,9 @@ A copy with no `updatedAt` counts as 0, so records from today's iOS app merge by
 
 ## In this app
 
-Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). Removing a word writes a tombstone. Senses are not stored yet; they come from the books.
+Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). Removing a word writes a tombstone. Meanings never sync: each device looks them up in its own lexicon, and the web drops any it receives.
 
-Every local write to words, books (`shelf` and `chapters`, where removing a book leaves a tombstone on the shelf) and settings (`settings`, such as `level`) adds `kind:key` to the `outbox` store in the same transaction. When a reader is signed in, `src/sync/engine.ts` pushes the outbox about 2 s after the last write and whenever the tab is hidden or shown or comes back online, then pulls everything past its cursor. `src/sync/local.ts` merges what comes back: words with `merge(server, local)`, every other kind by later `updatedAt`, where a tie keeps the server copy. Kinds this app doesn't know are kept untouched in `extras`. Nothing in a tap waits on the network.
+Every local write to words, books (`shelf` and `chapters`, where removing a book leaves a tombstone on the shelf) and settings (`settings`, such as `level`) adds `kind:key` to the `outbox` store in the same transaction. When a reader is signed in, `src/sync/engine.ts` pushes the outbox about 2 s after the last write and whenever the tab is hidden or shown or comes back online, and every 30 s while the tab is visible, then pulls everything past its cursor. `src/sync/local.ts` merges what comes back: words with `merge(server, local)`, every other kind by later `updatedAt`, where a tie keeps the server copy. Kinds this app doesn't know are kept untouched in `extras`. Nothing in a tap waits on the network.
 
 ## Server
 

@@ -78,6 +78,9 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
   const onQueued = () => schedule(delay)
   const onVisibility = () => schedule(0)
   const onOnline = () => schedule(0)
+  const ticker = setInterval(() => {
+    if (document.visibilityState === 'visible') schedule(0)
+  }, refreshEvery)
   changes.addEventListener('queued', onQueued)
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('online', onOnline)
@@ -89,6 +92,7 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
     stop() {
       stopped = true
       clearTimeout(timer)
+      clearInterval(ticker)
       changes.removeEventListener('queued', onQueued)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('online', onOnline)
@@ -101,5 +105,6 @@ export async function signedOut(account: string): Promise<void> {
   await clearOutbox()
 }
 
+const refreshEvery = 30_000
 const batchSize = 200
 const pageSize = 500
