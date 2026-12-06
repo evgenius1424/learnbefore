@@ -1,4 +1,4 @@
-import { database, request } from '../lib/database'
+import { request, write } from '../lib/database'
 import { withState, type WordRecord, type WordState } from './record'
 
 export interface WordStore {
@@ -11,15 +11,14 @@ export const localWords: WordStore = {
     await migrateFromLocalStorage()
     return request<WordRecord[]>('words', 'readonly', (store) => store.getAll())
   },
-  async put(records) {
-    const db = await database()
-    await new Promise<void>((resolve, reject) => {
-      const transaction = db.transaction('words', 'readwrite')
-      const store = transaction.objectStore('words')
-      for (const record of records) store.put(record)
-      transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
-    })
+  put(records) {
+    return write(
+      ['words'],
+      (transaction) => {
+        for (const record of records) transaction.objectStore('words').put(record)
+      },
+      records.map((record) => `word:${record.key}`),
+    )
   },
 }
 

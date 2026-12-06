@@ -4,7 +4,8 @@ import type { BookInfo, Card } from '../books/model'
 import { warmPicker } from '../books/picking'
 import type { Level } from '../picker/picker'
 import { Library } from './screens/Library'
-import { useStored } from './storage'
+import { loadSettings, saveSetting } from './settings'
+import { changes } from '../lib/database'
 import { bookLanguage, statesByLemma, withState, wordKey, type WordRecord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
 
@@ -21,7 +22,7 @@ export function App() {
   const [records, setRecords] = useState<Map<string, WordRecord>>()
   const latestRecords = useRef(records)
   const words = useMemo(() => statesByLemma(records?.values() ?? []), [records])
-  const [level, setLevel] = useStored<Level>('level', 'comfortable')
+  const [level, showLevel] = useState<Level>()
   const [searching, setSearching] = useState<boolean>()
 
   const showRecords = (next: Map<string, WordRecord>) => {
@@ -29,12 +30,25 @@ export function App() {
     setRecords(next)
   }
 
+  const setLevel = useCallback((next: Level) => {
+    showLevel(next)
+    void saveSetting('level', next)
+  }, [])
+
   useEffect(() => {
-    loadShelf().then(setShelf, () => setShelf([]))
-    localWords.all().then(
-      (list) => showRecords(new Map(list.map((record) => [record.key, record]))),
-      () => showRecords(new Map()),
-    )
+    const loadAll = () => {
+      loadShelf().then(setShelf, () => setShelf([]))
+      localWords.all().then(
+        (list) => showRecords(new Map(list.map((record) => [record.key, record]))),
+        () => showRecords(new Map()),
+      )
+      loadSettings().then(
+        (settings) => showLevel((settings.get('level')?.value as Level | undefined) ?? 'comfortable'),
+        () => showLevel('comfortable'),
+      )
+    }
+    loadAll()
+    changes.addEventListener('synced', loadAll)
     whenIdle(() => {
       for (const load of screens) void load()
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
@@ -45,7 +59,10 @@ export function App() {
       setSearching((current) => !current)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      changes.removeEventListener('synced', loadAll)
+    }
   }, [])
 
   const markWord = useCallback((lemma: string, state: WordState | undefined) => {
@@ -63,7 +80,7 @@ export function App() {
     setScreen({ name: 'book', id })
   }
 
-  if (!shelf || !records) return null
+  if (!shelf || !records || !level) return null
   return (
     <div className="app">
       <header className="top">

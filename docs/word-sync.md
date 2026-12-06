@@ -34,7 +34,9 @@ A copy with no `updatedAt` counts as 0, so records from today's iOS app merge by
 
 ## In this app
 
-Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). A sync adapter wraps it: pull remote records, `merge` them (`src/words/record.ts`), put the winners, push local changes. Removing a word writes a tombstone. Senses are not stored yet; they come from the books.
+Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). Removing a word writes a tombstone. Senses are not stored yet; they come from the books.
+
+Every local write to words, books (`shelf` and `chapters`, where removing a book leaves a tombstone on the shelf) and settings (`settings`, such as `level`) adds `kind:key` to the `outbox` store in the same transaction. When a reader is signed in, `src/sync/engine.ts` pushes the outbox about 2 s after the last write and whenever the tab is hidden or shown or comes back online, then pulls everything past its cursor. `src/sync/local.ts` merges what comes back: words with `merge(server, local)`, every other kind by later `updatedAt`, where a tie keeps the server copy. Kinds this app doesn't know are kept untouched in `extras`. Nothing in a tap waits on the network.
 
 ## Server
 

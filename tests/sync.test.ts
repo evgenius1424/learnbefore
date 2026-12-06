@@ -1,0 +1,182 @@
+// @vitest-environment happy-dom
+import 'fake-indexeddb/auto'
+import { IDBFactory } from 'fake-indexeddb'
+import { afterEach, expect, test, vi } from 'vite-plus/test'
+import type { Remote, Stamped, Sync } from '../src/sync/engine'
+import type { SyncRecord } from '../src/sync/local'
+import { merge, type WordRecord } from '../src/words/record'
+
+test('changes made offline wait in the outbox and go out once online', async () => {
+  const server = fakeServer()
+  const phone = await device()
+  server.online = false
+  phone.startSync(server.remote, 'phone', { delay: 5 })
+  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+
+  await vi.waitFor(async () => expect(await phone.queued()).toHaveLength(1))
+  server.online = true
+  window.dispatchEvent(new Event('online'))
+
+  await vi.waitFor(async () => expect(await phone.queued()).toHaveLength(0))
+  expect(server.rows.get('word:en:trudge')?.data).toMatchObject({ state: 'known' })
+})
+
+test('two devices editing the same word settle on the later change', async () => {
+  const server = fakeServer()
+  const phone = await device()
+  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+  const laptop = await device()
+  await laptop.words.put([phone.withState(undefined, 'trudge', 'seen', 200)])
+
+  const phoneSync = phone.startSync(server.remote, 'phone', { delay: 5 })
+  await vi.waitFor(async () => expect(await phone.queued()).toHaveLength(0))
+  laptop.startSync(server.remote, 'laptop', { delay: 5 })
+  await vi.waitFor(async () => expect(await laptop.queued()).toHaveLength(0))
+  phoneSync.now()
+
+  await vi.waitFor(async () => expect((await phone.words.all())[0].state).toBe('seen'))
+  expect((await laptop.words.all())[0].state).toBe('seen')
+})
+
+test('the first sign-in merges what is on this device with the account', async () => {
+  const server = fakeServer()
+  const laptop = await device()
+  await laptop.words.put([laptop.withState(undefined, 'linger', 'seen', 100)])
+  laptop.startSync(server.remote, 'laptop', { delay: 5 })
+  await vi.waitFor(() => expect(server.rows.has('word:en:linger')).toBe(true))
+
+  const phone = await device()
+  await phone.words.put([phone.withState(undefined, 'wary', 'known', 100)])
+  await phone.saveBook(book('b1'))
+  await phone.saveSetting('level', 'almostFluent')
+  await phone.clearOutbox()
+  phone.startSync(server.remote, 'phone', { delay: 5, firstSignIn: true })
+
+  await vi.waitFor(async () => expect((await phone.words.all()).map((word) => word.lemma).sort()).toEqual(['linger', 'wary']))
+  await vi.waitFor(() => expect([...server.rows.keys()].sort()).toEqual(['book:b1', 'setting:level', 'word:en:linger', 'word:en:wary']))
+})
+
+test('books and their removal reach the other device', async () => {
+  const server = fakeServer()
+  const phone = await device()
+  const laptop = await device()
+  const phoneSync = phone.startSync(server.remote, 'phone', { delay: 5 })
+  await laptop.saveBook(book('b1'))
+  laptop.startSync(server.remote, 'laptop', { delay: 5 })
+  await vi.waitFor(() => expect(server.rows.has('book:b1')).toBe(true))
+
+  phoneSync.now()
+  await vi.waitFor(async () => expect((await phone.loadShelf()).map((info) => info.title)).toEqual(['Persuasion']))
+  expect((await phone.loadBook('b1'))?.chapters[0].words[0].lemma).toBe('trudge')
+
+  await laptop.removeBook('b1')
+  await vi.waitFor(() => expect(server.rows.get('book:b1')?.deleted).toBe(true))
+  phoneSync.now()
+  await vi.waitFor(async () => expect(await phone.loadShelf()).toEqual([]))
+})
+
+test('signing out keeps local data and forgets the outbox and cursor', async () => {
+  const server = fakeServer()
+  const phone = await device()
+  server.online = false
+  const sync = phone.startSync(server.remote, 'phone', { delay: 5 })
+  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+  localStorage.setItem('learnbefore.sync.phone', '7')
+
+  sync.stop()
+  await phone.signedOut('phone')
+
+  expect(await phone.queued()).toEqual([])
+  expect(localStorage.getItem('learnbefore.sync.phone')).toBeNull()
+  expect(await phone.words.all()).toHaveLength(1)
+})
+
+afterEach(() => {
+  for (const sync of running.splice(0)) sync.stop()
+  localStorage.clear()
+})
+
+const running: Sync[] = []
+
+async function device() {
+  vi.resetModules()
+  globalThis.indexedDB = new IDBFactory()
+  const [engine, local, store, record, library, settings] = await Promise.all([
+    import('../src/sync/engine'),
+    import('../src/sync/local'),
+    import('../src/words/store'),
+    import('../src/words/record'),
+    import('../src/books/library'),
+    import('../src/app/settings'),
+  ])
+  return {
+    startSync: (...args: Parameters<typeof engine.startSync>) => {
+      const sync = engine.startSync(...args)
+      running.push(sync)
+      return sync
+    },
+    signedOut: engine.signedOut,
+    queued: local.queued,
+    clearOutbox: local.clearOutbox,
+    words: store.localWords,
+    withState: record.withState,
+    saveBook: library.saveBook,
+    removeBook: library.removeBook,
+    loadShelf: library.loadShelf,
+    loadBook: library.loadBook,
+    saveSetting: settings.saveSetting,
+  }
+}
+
+function fakeServer() {
+  const rows = new Map<string, Stamped>()
+  let seq = 0
+  const server = {
+    rows,
+    online: true,
+    remote: {
+      async push(records: SyncRecord[]) {
+        if (!server.online) throw new Error('offline')
+        return records.map((incoming) => {
+          const id = `${incoming.kind}:${incoming.key}`
+          const stored = rows.get(id)
+          const merged = !stored
+            ? incoming
+            : incoming.kind === 'word'
+              ? mergeWords(stored, incoming)
+              : incoming.updatedAt > stored.updatedAt
+                ? incoming
+                : stored
+          const row = { ...merged, seq: ++seq }
+          rows.set(id, row)
+          return row
+        })
+      },
+      async pull(after: number, max: number) {
+        if (!server.online) throw new Error('offline')
+        return [...rows.values()]
+          .filter((row) => row.seq > after)
+          .sort((a, b) => a.seq - b.seq)
+          .slice(0, max)
+      },
+    } satisfies Remote,
+  }
+  return server
+}
+
+function mergeWords(stored: SyncRecord, incoming: SyncRecord): SyncRecord {
+  const word = (record: SyncRecord) =>
+    ({ ...(record.data as object), key: record.key, updatedAt: record.updatedAt, ...(record.deleted ? { deleted: true } : {}) }) as WordRecord
+  const { key, updatedAt, deleted, ...data } = merge(word(stored), word(incoming))
+  return { kind: 'word', key, data, updatedAt, deleted: Boolean(deleted) }
+}
+
+function book(id: string) {
+  return {
+    id,
+    title: 'Persuasion',
+    level: 'comfortable' as const,
+    added: 1,
+    chapters: [{ name: 'one', words: [{ lemma: 'trudge', surface: 'trudged', ipa: '', partOfSpeech: 'verb', meaning: 'walk slowly', example: '' }] }],
+  }
+}
