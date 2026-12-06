@@ -167,6 +167,7 @@ function useSwipe(track: React.RefObject<HTMLDivElement | null>, { canGo, go }: 
 
   const page = (step: number) => {
     if (busy.current || drag.current || !canGo(step)) return
+    clearSelection()
     finish(step, 0, 0)
   }
 
@@ -184,6 +185,8 @@ function useSwipe(track: React.RefObject<HTMLDivElement | null>, { canGo, go }: 
       if (Math.hypot(dx, dy) < 8) return
       state.locked = Math.abs(dx) > Math.abs(dy)
       if (!state.locked) return void (drag.current = null)
+      clearSelection()
+      event.currentTarget.dataset.dragging = ''
       event.currentTarget.setPointerCapture(event.pointerId)
     }
     const step = dx < 0 ? 1 : -1
@@ -197,6 +200,7 @@ function useSwipe(track: React.RefObject<HTMLDivElement | null>, { canGo, go }: 
     const state = drag.current
     drag.current = null
     if (!state?.locked || state.id !== event.pointerId) return
+    delete event.currentTarget.dataset.dragging
     suppressClick.current = true
     const first = state.samples[0]
     const last = state.samples[state.samples.length - 1]
@@ -218,6 +222,10 @@ function useSwipe(track: React.RefObject<HTMLDivElement | null>, { canGo, go }: 
     page,
     handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture },
   }
+}
+
+function clearSelection() {
+  window.getSelection()?.removeAllRanges()
 }
 
 type Drag = {

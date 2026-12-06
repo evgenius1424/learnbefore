@@ -671,6 +671,11 @@ textarea::placeholder {
   -webkit-touch-callout: default;
 }
 
+.deck-track[data-dragging] h1 {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 a.round {
   color: inherit;
 }
