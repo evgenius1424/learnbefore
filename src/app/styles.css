@@ -921,6 +921,11 @@ a.round {
 .search-trigger svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
+}
+
+.search-label {
+  display: none;
 }
 
 .search-trigger kbd {
@@ -1002,6 +1007,18 @@ a.round {
     display: none;
   }
 
+  .search-trigger {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 14px;
+    margin-right: 4px;
+  }
+
+  .search-label {
+    display: inline;
+    overflow: hidden;
+  }
+
   .search {
     top: calc(var(--visible-top, 0px) + env(safe-area-inset-top) + 12px) !important;
     width: calc(100% - 24px) !important;
@@ -1018,7 +1035,7 @@ a.round {
   }
 
   .tab {
-    padding: 10px 10px;
+    padding: 10px 8px;
   }
 
   .top > .primary {
@@ -1030,6 +1047,7 @@ a.round {
   nav {
     order: 2;
     width: 100%;
+    flex-wrap: nowrap;
   }
 
   .shelf {
