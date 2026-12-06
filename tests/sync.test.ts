@@ -56,6 +56,25 @@ test('the first sign-in merges what is on this device with the account', async (
   await vi.waitFor(() => expect([...server.rows.keys()].sort()).toEqual(['book:b1', 'setting:level', 'word:en:linger', 'word:en:wary']))
 })
 
+test('a word from the iPhone arrives without its meaning', async () => {
+  const server = fakeServer()
+  await server.remote.push([
+    {
+      kind: 'word',
+      key: 'en:trudge',
+      data: { lemma: 'trudge', language: 'en', state: 'seen', date: 1, box: 0, gloss: 'walk', meaning: 'walk slowly' },
+      updatedAt: 1,
+      deleted: false,
+    },
+  ])
+  const laptop = await device()
+  laptop.startSync(server.remote, 'laptop', { delay: 5 })
+
+  await vi.waitFor(async () =>
+    expect(await laptop.words.all()).toEqual([{ key: 'en:trudge', lemma: 'trudge', language: 'en', state: 'seen', date: 1, box: 0, updatedAt: 1 }]),
+  )
+})
+
 test('books and their removal reach the other device', async () => {
   const server = fakeServer()
   const phone = await device()

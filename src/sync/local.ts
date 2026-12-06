@@ -88,15 +88,12 @@ async function read(id: string): Promise<SyncRecord | undefined> {
 
 async function apply(remote: SyncRecord): Promise<boolean> {
   if (remote.kind === 'word') {
-    const incoming = {
-      ...(remote.data as Omit<WordRecord, 'key' | 'updatedAt'>),
-      key: remote.key,
-      updatedAt: remote.updatedAt,
-      deleted: remote.deleted || undefined,
-    }
-    if (!incoming.deleted) delete incoming.deleted
+    const { lemma, language, state, date, box, reviewedAt } = remote.data as WordRecord
+    const incoming: WordRecord = { key: remote.key, lemma, language, state, date, box, updatedAt: remote.updatedAt }
+    if (reviewedAt !== undefined) incoming.reviewedAt = reviewedAt
+    if (remote.deleted) incoming.deleted = true
     const local = await request<WordRecord | undefined>('words', 'readonly', (store) => store.get(remote.key))
-    const merged = local ? merge(incoming as WordRecord, local) : (incoming as WordRecord)
+    const merged = local ? merge(incoming, local) : incoming
     if (local && JSON.stringify(merged) === JSON.stringify(local)) return false
     await write(['words'], (transaction) => transaction.objectStore('words').put(merged))
     return true
