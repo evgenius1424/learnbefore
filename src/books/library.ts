@@ -1,10 +1,10 @@
-import { database, request } from '../lib/database'
+import { request, write } from '../lib/database'
 import type { Book, BookInfo } from './model'
 
 export async function loadShelf(): Promise<BookInfo[]> {
   await migrateFromLocalStorage()
   const shelf = await request<BookInfo[]>('shelf', 'readonly', (store) => store.getAll())
-  return shelf.sort((a, b) => b.added - a.added)
+  return shelf.filter((book) => !book.deleted).sort((a, b) => b.added - a.added)
 }
 
 export function loadBook(id: string): Promise<Book | undefined> {
@@ -14,7 +14,7 @@ export function loadBook(id: string): Promise<Book | undefined> {
     request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id)),
     request<{ id: string; chapters: Book['chapters'] } | undefined>('chapters', 'readonly', (store) => store.get(id)),
   ]).then(([info, contents]) => {
-    if (!info || !contents) return undefined
+    if (!info || info.deleted || !contents) return undefined
     const book = { ...info, chapters: contents.chapters }
     settled.set(id, book)
     return book
@@ -34,29 +34,40 @@ export async function loadAllBooks(shelf: BookInfo[]): Promise<Book[]> {
 
 export async function saveBook(book: Book): Promise<void> {
   const { chapters, ...info } = book
-  books.set(book.id, Promise.resolve(book))
-  settled.set(book.id, book)
-  const db = await database()
-  await new Promise<void>((resolve, reject) => {
-    const transaction = db.transaction(['shelf', 'chapters'], 'readwrite')
-    transaction.objectStore('shelf').put(info)
-    transaction.objectStore('chapters').put({ id: book.id, chapters })
-    transaction.oncomplete = () => resolve()
-    transaction.onerror = () => reject(transaction.error)
-  })
+  const stamped = { ...info, updatedAt: Date.now() }
+  remember({ ...stamped, chapters })
+  await write(
+    ['shelf', 'chapters'],
+    (transaction) => {
+      transaction.objectStore('shelf').put(stamped)
+      transaction.objectStore('chapters').put({ id: book.id, chapters })
+    },
+    [`book:${book.id}`],
+  )
 }
 
 export async function removeBook(id: string): Promise<void> {
+  const info = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id))
+  forget(id)
+  if (!info) return
+  await write(
+    ['shelf', 'chapters'],
+    (transaction) => {
+      transaction.objectStore('shelf').put({ ...info, updatedAt: Date.now(), deleted: true })
+      transaction.objectStore('chapters').delete(id)
+    },
+    [`book:${id}`],
+  )
+}
+
+export function remember(book: Book) {
+  books.set(book.id, Promise.resolve(book))
+  settled.set(book.id, book)
+}
+
+export function forget(id: string) {
   books.delete(id)
   settled.delete(id)
-  const db = await database()
-  await new Promise<void>((resolve, reject) => {
-    const transaction = db.transaction(['shelf', 'chapters'], 'readwrite')
-    transaction.objectStore('shelf').delete(id)
-    transaction.objectStore('chapters').delete(id)
-    transaction.oncomplete = () => resolve()
-    transaction.onerror = () => reject(transaction.error)
-  })
 }
 
 const books = new Map<string, Promise<Book | undefined>>()

@@ -23,6 +23,8 @@ export interface BookInfo {
   title: string
   level: Level
   added: number
+  updatedAt?: number
+  deleted?: true
 }
 
 export interface Book extends BookInfo {
