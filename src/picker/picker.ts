@@ -36,6 +36,7 @@ export interface PickedWord {
 }
 
 export const iosWordLimit = 15
+export const chapterWordLimit = 50
 export const minimumValue = 2
 export const phraseGap = 3
 export const sentencesPerWord = 3
@@ -57,6 +58,9 @@ const anchorDiscount = 0.5
 const stopThreshold = 30
 const expressiveStopThreshold = 26
 const commonRank = 10_000
+const everydayRank: Record<Level, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
+const plainRank: Record<Level, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
+const familiarRank: Record<Level, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
 const phrasePenalty = 8
 const extraMeaningPenalty = 2
 const maximumMeaningPenalty = 8
@@ -73,6 +77,7 @@ interface Found {
 interface Scored {
   found: Found
   score: number
+  preference: number
   isDiscounted: boolean
 }
 
@@ -117,7 +122,7 @@ class Picker {
     for (const candidate of found.values()) {
       if (excluding.has(candidate.entry.lemma)) continue
       const score = this.scoreFound(candidate)
-      if (score !== undefined) scored.push({ found: candidate, score: score - this.plainPenalty(candidate.entry), isDiscounted: false })
+      if (score !== undefined) scored.push({ found: candidate, score, preference: -this.plainPenalty(candidate.entry), isDiscounted: false })
     }
     return this.selected(scored, limit)
       .sort((a, b) => a.found.position - b.found.position)
@@ -218,7 +223,7 @@ class Picker {
   }
 
   private senseScore(sense: Sense, entry: Entry): number | undefined {
-    if (sense.value < minimumValue || sense.cefr < this.minimum) return undefined
+    if (sense.value < minimumValue || sense.cefr < this.minimum || this.isFamiliar(sense, entry)) return undefined
     let score = sense.value * 10 + (sense.cefr - this.minimum) * 2
     if (sense.role === 'expressive' && this.coreLevel(sense) <= this.minimum) {
       score += expressiveBonus[this.level]
@@ -252,7 +257,15 @@ class Picker {
     const first = entry.senses[0]
     if (!first) return false
     const isCommon = entry.rank !== null && entry.rank <= commonRank
-    return first.cefr < this.minimum || (isCommon && first.value < minimumValue)
+    const isEveryday = entry.rank !== null && entry.rank <= everydayRank[this.level]
+    return first.cefr < this.minimum || (isCommon && first.value < minimumValue) || isEveryday
+  }
+
+  private isFamiliar(sense: Sense, entry: Entry): boolean {
+    if (entry.rank === null) return false
+    const isPlain = sense.role !== 'expressive' && entry.rank <= plainRank[this.level]
+    const isMild = sense.value === minimumValue && sense.cefr === this.minimum && entry.rank <= familiarRank[this.level]
+    return isPlain || isMild
   }
 
   private hasKnownSense(entry: Entry, senses: number[]): boolean {
@@ -303,7 +316,9 @@ function matchedPositions(pattern: PhrasePattern, position: number, words: strin
 }
 
 function ranksBelow(lhs: Scored, rhs: Scored): boolean {
-  return lhs.score !== rhs.score ? lhs.score < rhs.score : lhs.found.position > rhs.found.position
+  const left = lhs.score + lhs.preference
+  const right = rhs.score + rhs.preference
+  return left !== right ? left < right : lhs.found.position > rhs.found.position
 }
 
 function stopThresholdFor(entry: Entry): number {

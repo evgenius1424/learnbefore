@@ -26,7 +26,7 @@ export function chapters(text: string): ChapterText[] {
         .join('\n')
         .trim(),
     }))
-    return found.filter((chapter) => wordCount(chapter.text) >= minimumChapterWords)
+    return found.filter((chapter) => wordCount(chapter.text) >= minimumChapterWords).flatMap(inParts)
   }
   const words = text.split(/\s+/).filter(Boolean)
   if (words.length <= wordsPerPart * 1.5) return [{ name: 'the text', text }]
@@ -55,7 +55,7 @@ export function chaptersFromBlocks(blocks: Block[]): ChapterText[] {
   }
   if (current) found.push(current)
   const kept = found.filter((chapter) => wordCount(chapter.text) >= minimumChapterWords && !frontMatter.test(chapter.name))
-  return kept.map((chapter, i) => ({ name: chapter.name || `part ${i + 1}`, text: chapter.text }))
+  return kept.map((chapter, i) => ({ name: chapter.name || `part ${i + 1}`, text: chapter.text })).flatMap(inParts)
 }
 
 export function blocksFromHtml(root: Element): Block[] {
@@ -65,6 +65,14 @@ export function blocksFromHtml(root: Element): Block[] {
     .map((el) => ({ heading: /^H[1-3]$/.test(el.tagName.toUpperCase()), text: clean(el.textContent ?? '') }))
     .filter((block) => block.text)
     .map((block) => (block.heading && block.text.length > 80 ? { heading: false, text: block.text } : block))
+}
+
+export function inParts(chapter: ChapterText): ChapterText[] {
+  const words = chapter.text.split(/\s+/).filter(Boolean)
+  if (words.length <= wordsPerPart * 1.5) return [chapter]
+  const count = Math.round(words.length / wordsPerPart)
+  const size = Math.ceil(words.length / count)
+  return Array.from({ length: count }, (_, i) => ({ name: `${chapter.name}, part ${i + 1}`, text: words.slice(i * size, (i + 1) * size).join(' ') }))
 }
 
 export function subtitles(text: string): string {

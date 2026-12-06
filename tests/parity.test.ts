@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vite-plus/test'
-import { iosWordLimit, pickWords, type PickedWord } from '../src/picker/picker'
+import { chapterWordLimit, iosWordLimit, pickWords, type PickedWord } from '../src/picker/picker'
 import { goldens, levels, lexicon, type GoldenPick } from './fixtures'
 
 describe('picks the same words as the iOS LexiconPicker from the same tokens', () => {
@@ -9,6 +9,7 @@ describe('picks the same words as the iOS LexiconPicker from the same tokens', (
         const text = { sentences: golden.sentences, tokens: golden.tokens }
         expect(pickWords(lexicon, text, level, { limit: iosWordLimit }).map(shape)).toEqual(golden.picks[level].limited)
         expect(pickWords(lexicon, text, level).map(shape)).toEqual(golden.picks[level].all)
+        expect(pickWords(lexicon, text, level, { limit: chapterWordLimit, plainWords: true }).map(shape)).toEqual(golden.picks[level].book)
       })
     }
   }

@@ -2,6 +2,7 @@ import Foundation
 import NaturalLanguage
 
 nonisolated(unsafe) var harnessLimit = 15
+let bookLimit = 50
 
 enum BookLanguage: String, Sendable {
     case english = "en"
@@ -101,12 +102,14 @@ for path in try FileManager.default.contentsOfDirectory(atPath: Array(arguments)
     let tokens = PageTokens.tokens(in: [page], language: .english)
     var picks: [String: [String: [Dump.Pick]]] = [:]
     for level in ComfortLevel.allCases {
-        let picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: .english, level: level)
+        var picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: .english, level: level)
         harnessLimit = 15
         let limited = picker.pick(in: [page]).map(pick)
         harnessLimit = 10_000
         let all = picker.pick(in: [page]).map(pick)
-        picks[level.rawValue] = ["limited": limited, "all": all]
+        picker.prefersPlainWords = true
+        let book = picker.pick(in: [page], limit: bookLimit).map(pick)
+        picks[level.rawValue] = ["limited": limited, "all": all, "book": book]
     }
     let dump = Dump(
         sentences: page.sentences,
