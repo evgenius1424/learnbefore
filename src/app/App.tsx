@@ -24,6 +24,8 @@ export function App() {
   const words = useMemo(() => statesByLemma(records?.values() ?? []), [records])
   const [level, showLevel] = useState<Level>()
   const [searching, setSearching] = useState<boolean>()
+  const [syncing, setSyncing] = useState<boolean>()
+  const [account, setAccount] = useState<string>()
 
   const showRecords = (next: Map<string, WordRecord>) => {
     latestRecords.current = next
@@ -49,6 +51,7 @@ export function App() {
     }
     loadAll()
     changes.addEventListener('synced', loadAll)
+    if (syncAvailable && signedInBefore()) void connectAccount(setAccount)
     whenIdle(() => {
       for (const load of screens) void load()
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
@@ -98,6 +101,19 @@ export function App() {
           <button className={screen.name === 'words' ? 'tab active' : 'tab'} onClick={() => setScreen({ name: 'words' })} onPointerEnter={loadWords}>
             Your words
           </button>
+          {syncAvailable && (
+            <button
+              className={account === undefined ? 'tab sync-trigger' : 'tab sync-trigger active'}
+              aria-label="Sync"
+              onClick={() => {
+                void connectAccount(setAccount)
+                setSyncing(true)
+              }}
+              onPointerEnter={loadSync}
+            >
+              <CloudIcon />
+            </button>
+          )}
           <button className="primary" onClick={() => setScreen({ name: 'add' })} onPointerEnter={loadAddBook}>
             Add a book
           </button>
@@ -159,9 +175,27 @@ export function App() {
             />
           </Suspense>
         )}
+        {syncing !== undefined && (
+          <Suspense fallback={null}>
+            <SyncDialog open={syncing} setOpen={setSyncing} email={account} />
+          </Suspense>
+        )}
       </main>
     </div>
   )
+}
+
+const syncAvailable = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
+let connecting: Promise<unknown> | undefined
+
+function connectAccount(show: (email: string | undefined) => void) {
+  connecting ??= import('../sync/account').then((account) => account.connect(show))
+  return connecting
+}
+
+function signedInBefore() {
+  if (new URLSearchParams(location.search).has('code')) return true
+  return Object.keys(localStorage).some((key) => key.startsWith('sb-') && key.endsWith('-auth-token'))
 }
 
 const [AddBook, loadAddBook] = preloadable(() => import('./screens/AddBook'))
@@ -169,6 +203,7 @@ const [BookPage, loadBookPage] = preloadable(() => import('./screens/BookPage'))
 const [Cards, loadCards] = preloadable(() => import('./screens/Cards'))
 const [Words, loadWords] = preloadable(() => import('./screens/Words'))
 const [SearchDialog, loadSearch] = preloadable(() => import('./screens/SearchDialog'))
+const [SyncDialog, loadSync] = preloadable(() => import('./screens/SyncDialog'))
 const screens = [loadBookPage, loadAddBook, loadCards, loadWords, loadSearch]
 
 function preloadable<P extends object>(load: () => Promise<{ default: ComponentType<P> }>): [ComponentType<P>, () => Promise<unknown>] {
@@ -183,6 +218,24 @@ function preloadable<P extends object>(load: () => Promise<{ default: ComponentT
 function whenIdle(run: () => void) {
   if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2500 })
   else setTimeout(run, 1200)
+}
+
+function CloudIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.5 4.75 4.75 0 0 0 6.75 19Z" />
+    </svg>
+  )
 }
 
 function SearchIcon() {
