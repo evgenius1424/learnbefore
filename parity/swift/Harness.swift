@@ -59,6 +59,7 @@ struct Dump: Encodable {
         let surface: String
         let lemma: String?
         let pos: String?
+        let tag: String?
         let name: Bool
         let sentence: Int
     }
@@ -113,7 +114,7 @@ for path in try FileManager.default.contentsOfDirectory(atPath: Array(arguments)
     }
     let dump = Dump(
         sentences: page.sentences,
-        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), name: $0.isName, sentence: $0.sentenceIndex) },
+        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), tag: $0.lexicalClass?.rawValue, name: $0.isName, sentence: $0.sentenceIndex) },
         picks: picks
     )
     let encoder = JSONEncoder()

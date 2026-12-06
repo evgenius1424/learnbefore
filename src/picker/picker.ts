@@ -7,6 +7,7 @@ export interface Token {
   surface: string
   lemma?: string | null
   pos?: string | null
+  tag?: string | null
   name: boolean
   sentence: number
 }
@@ -49,6 +50,14 @@ export function pickWords(
 ): PickedWord[] {
   return new Picker(lexicon, level, options.plainWords ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
+
+const nounPhraseTags = new Set(['Noun', 'Pronoun', 'Determiner', 'Adjective', 'Number'])
+const verbs = ['verb', 'phrasal verb']
+const inflectionEndings: { suffix: string; partsOfSpeech: string[] }[] = [
+  { suffix: 'ing', partsOfSpeech: verbs },
+  { suffix: 'ed', partsOfSpeech: verbs },
+  { suffix: 's', partsOfSpeech: [...verbs, 'noun'] },
+]
 
 export const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
 const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
@@ -142,6 +151,11 @@ class Picker {
   }
 
   private entryFor(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
+    const entry = this.lookedUpEntry(word, tagged, partOfSpeech)
+    return entry && canInflect(entry, americanSpelling(word) ?? word) ? entry : undefined
+  }
+
+  private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
     const entry = this.lexicon.entry(word)
     if (entry) return (partOfSpeech ?? 'verb') === 'verb' ? (this.irregularVerb(word, entry) ?? entry) : entry
     const american = americanSpelling(word)
@@ -182,7 +196,7 @@ class Picker {
     const matches: { entry: Entry; positions: number[] }[] = []
     for (const pattern of this.lexicon.phrases(words[position])) {
       const positions = matchedPositions(pattern, position, words, sentenceEnd)
-      const entry = positions && this.lexicon.entryById(pattern.entryId)
+      const entry = positions && hasNounPhraseGaps(positions, tokens, sentenceEnd) && this.lexicon.entryById(pattern.entryId)
       if (positions && entry) matches.push({ entry, positions })
     }
     return matches.sort((a, b) => b.positions.length - a.positions.length)
@@ -313,6 +327,28 @@ function matchedPositions(pattern: PhrasePattern, position: number, words: strin
     index++
   }
   return positions
+}
+
+function hasNounPhraseGaps(positions: number[], tokens: Token[], sentenceEnd: number): boolean {
+  const gaps = positions.slice(1).flatMap((end, i) => Array.from({ length: end - positions[i] - 1 }, (_, k) => positions[i] + 1 + k))
+  if (gaps.length === 0) return true
+  if (gaps.some((gap) => isTaggedOutside(tokens[gap]))) return false
+  const last = positions.at(-1)!
+  const isFollowedByNounPhrase = last + 1 < sentenceEnd && nounPhraseTags.has(tokens[last + 1].tag ?? '')
+  return !(tokens[last].tag === 'Preposition' && isFollowedByNounPhrase)
+}
+
+function isTaggedOutside(token: Token): boolean {
+  const tag = token.tag
+  if (!tag || tag === 'OtherWord') return false
+  return !nounPhraseTags.has(tag)
+}
+
+function canInflect(entry: Entry, word: string): boolean {
+  if (entry.lemma === word || word.endsWith('ss')) return true
+  const ending = inflectionEndings.find((candidate) => word.endsWith(candidate.suffix))
+  if (!ending) return true
+  return entry.senses.some((sense) => ending.partsOfSpeech.includes(sense.partOfSpeech))
 }
 
 function ranksBelow(lhs: Scored, rhs: Scored): boolean {
