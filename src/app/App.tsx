@@ -161,7 +161,7 @@ export function App() {
               close={() => setScreen(screen.back)}
             />
           )}
-          {screen.name === 'words' && <Words shelf={shelf} words={words} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />}
+          {screen.name === 'words' && <Words shelf={shelf} words={words} level={level} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />}
         </Suspense>
         {searching !== undefined && (
           <Suspense fallback={null}>
