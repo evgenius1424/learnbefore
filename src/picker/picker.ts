@@ -40,11 +40,16 @@ export const minimumValue = 2
 export const phraseGap = 3
 export const sentencesPerWord = 3
 
-export function pickWords(lexicon: Lexicon, text: Text, level: Level, options: { excluding?: Set<string>; limit?: number } = {}): PickedWord[] {
-  return new Picker(lexicon, level).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
+export function pickWords(
+  lexicon: Lexicon,
+  text: Text,
+  level: Level,
+  options: { excluding?: Set<string>; limit?: number; plainWords?: boolean } = {},
+): PickedWord[] {
+  return new Picker(lexicon, level, options.plainWords ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
 
-const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
+export const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
 const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
 const modifierBonus = 2
 const flagPenalty = 8
@@ -52,6 +57,9 @@ const anchorDiscount = 0.5
 const stopThreshold = 30
 const expressiveStopThreshold = 26
 const commonRank = 10_000
+const phrasePenalty = 8
+const extraMeaningPenalty = 2
+const maximumMeaningPenalty = 8
 
 interface Found {
   entry: Entry
@@ -74,6 +82,7 @@ class Picker {
   constructor(
     private readonly lexicon: Lexicon,
     private readonly level: Level,
+    private readonly plainWords = false,
   ) {
     this.minimum = minimumCEFR[level]
   }
@@ -108,7 +117,7 @@ class Picker {
     for (const candidate of found.values()) {
       if (excluding.has(candidate.entry.lemma)) continue
       const score = this.scoreFound(candidate)
-      if (score !== undefined) scored.push({ found: candidate, score, isDiscounted: false })
+      if (score !== undefined) scored.push({ found: candidate, score: score - this.plainPenalty(candidate.entry), isDiscounted: false })
     }
     return this.selected(scored, limit)
       .sort((a, b) => a.found.position - b.found.position)
@@ -195,6 +204,13 @@ class Picker {
       occurrences: 1,
       partsOfSpeech: new Set(partOfSpeech ? [partOfSpeech] : []),
     })
+  }
+
+  private plainPenalty(entry: Entry): number {
+    if (!this.plainWords) return 0
+    const phrase = entry.isPhrase || entry.senses.some((sense) => sense.partOfSpeech === 'phrasal verb') ? phrasePenalty : 0
+    const meanings = new Set(entry.senses.map((sense) => sense.meaning)).size
+    return phrase + Math.min(Math.max(meanings - 1, 0) * extraMeaningPenalty, maximumMeaningPenalty)
   }
 
   private scoreFound(found: Found): number | undefined {

@@ -12,6 +12,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
+import { nextSession } from '../../books/cards'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter } from '../../books/model'
 import type { WordState } from '../../words/record'
@@ -75,12 +76,15 @@ export default function BookPage({
           className="primary"
           onClick={() =>
             learn(
-              book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'),
+              nextSession(
+                book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'),
+                (lemma) => words[lemma] === 'seen',
+              ),
               'Enjoy the book',
             )
           }
         >
-          Learn the whole book
+          Learn the next words
         </button>
         <AlertDialog>
           <AlertDialogTrigger className="quiet">Remove</AlertDialogTrigger>
@@ -149,6 +153,7 @@ const ChapterSection = memo(function ChapterSection({
 }) {
   const items = chapter.words.map((card, i) => ({ card, seen: states[i] === 's' })).filter((_, i) => states[i] !== 'k')
   const remaining = items.map((item) => item.card)
+  const seenLemmas = new Set(items.filter((item) => item.seen).map((item) => item.card.lemma))
   const done = items.every((item) => item.seen)
 
   useEffect(() => {
@@ -160,7 +165,7 @@ const ChapterSection = memo(function ChapterSection({
       <div className="chapter-head">
         <h2>Before {chapter.name}</h2>
         {remaining.length > 0 && (
-          <button className="ghost" onClick={() => learn(remaining)}>
+          <button className="ghost" onClick={() => learn(nextSession(remaining, (lemma) => seenLemmas.has(lemma)))}>
             {done ? 'Again' : 'Learn'}
           </button>
         )}

@@ -31,6 +31,25 @@ Merging two copies of the same key:
 
 A copy with no `updatedAt` counts as 0, so records from today's iOS app merge by the tie rule.
 
+## Book record
+
+One record per book, `kind` `book`, `key` the book's id (a lowercase UUID).
+
+```json
+{
+  "title": "Persuasion",
+  "level": "comfortable",
+  "language": "en",
+  "added": 1765000000000,
+  "chapters": [{ "name": "Chapter 1", "words": [{ "lemma": "trudge", "surface": "trudged", "partOfSpeech": "verb" }] }]
+}
+```
+
+- A book keeps the words it got when it was added, so both apps show the same lists. Both pickers leave phrases and words with many meanings out when they score close to the line. iOS picks at most 20 words per chapter; the web keeps every word and learns 20 at a time.
+- Meanings never sync. Each device fills a card from its own lexicon: the first sense with the card's `partOfSpeech` (any sense if none matches) is the meaning, and the next two of the remaining senses of that part of speech, then senses of other parts of speech at or above the book level, are the quiet "or" lines. A word missing from the lexicon is dropped. Cards that arrive with a `meaning` (from older apps) are kept as they are.
+- The later `updatedAt` wins the whole book. Removing a book sends it with `deleted` and no chapters, and every device removes it.
+- A book still being picked is not sent until its last chapter is done.
+
 ## In this app
 
 Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). Removing a word writes a tombstone. Meanings never sync: each device looks them up in its own lexicon, and the web drops any it receives.

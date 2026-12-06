@@ -1,6 +1,8 @@
 import type { Setting } from '../app/settings'
+import { needsMeanings, toWire, type WireChapter } from '../books/cards'
 import { forget } from '../books/library'
 import type { BookInfo, Chapter } from '../books/model'
+import { fillMeanings } from '../books/picking'
 import { changes, database, request, write } from '../lib/database'
 import { merge, type WordRecord } from '../words/record'
 
@@ -74,7 +76,7 @@ async function read(id: string): Promise<SyncRecord | undefined> {
     if (!info) return undefined
     const contents = info.deleted ? undefined : await request<{ chapters: Chapter[] } | undefined>('chapters', 'readonly', (store) => store.get(key))
     const { id: _id, updatedAt, deleted, ...rest } = info
-    return { kind, key, data: { ...rest, chapters: contents?.chapters ?? [] }, updatedAt: updatedAt ?? info.added, deleted: Boolean(deleted) }
+    return { kind, key, data: { ...rest, chapters: toWire(contents?.chapters ?? []) }, updatedAt: updatedAt ?? info.added, deleted: Boolean(deleted) }
   }
   if (kind === 'setting') {
     const setting = await request<Setting | undefined>('settings', 'readonly', (store) => store.get(key))
@@ -101,7 +103,8 @@ async function apply(remote: SyncRecord): Promise<boolean> {
   if (remote.kind === 'book') {
     const local = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(remote.key))
     if (local && (local.updatedAt ?? local.added) > remote.updatedAt) return false
-    const { chapters, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: Chapter[] }
+    const { chapters: wire, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: WireChapter[] }
+    const chapters = remote.deleted ? [] : needsMeanings(wire) ? await fillMeanings(wire, rest.level) : (wire as Chapter[])
     const info: BookInfo = { ...rest, id: remote.key, updatedAt: remote.updatedAt, ...(remote.deleted ? { deleted: true as const } : {}) }
     forget(remote.key)
     await write(['shelf', 'chapters'], (transaction) => {

@@ -2,9 +2,16 @@
 import 'fake-indexeddb/auto'
 import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, expect, test, vi } from 'vite-plus/test'
+import type { WireChapter } from '../src/books/cards'
+import type { Level } from '../src/picker/picker'
 import type { Remote, Stamped, Sync } from '../src/sync/engine'
 import type { SyncRecord } from '../src/sync/local'
 import { merge, type WordRecord } from '../src/words/record'
+
+vi.mock('../src/books/picking', async () => {
+  const [{ withMeanings }, { lexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
+  return { fillMeanings: async (chapters: WireChapter[], level: Level) => withMeanings(lexicon, level, chapters) }
+})
 
 test('changes made offline wait in the outbox and go out once online', async () => {
   const server = fakeServer()
@@ -83,10 +90,15 @@ test('books and their removal reach the other device', async () => {
   await laptop.saveBook(book('b1'))
   laptop.startSync(server.remote, 'laptop', { delay: 5 })
   await vi.waitFor(() => expect(server.rows.has('book:b1')).toBe(true))
+  expect(server.rows.get('book:b1')?.data).toMatchObject({
+    chapters: [{ name: 'one', words: [{ lemma: 'trudge', surface: 'trudged', partOfSpeech: 'verb' }] }],
+  })
+  expect(JSON.stringify(server.rows.get('book:b1')?.data)).not.toContain('walk slowly')
 
   phoneSync.now()
   await vi.waitFor(async () => expect((await phone.loadShelf()).map((info) => info.title)).toEqual(['Persuasion']))
-  expect((await phone.loadBook('b1'))?.chapters[0].words[0].lemma).toBe('trudge')
+  expect((await phone.loadBook('b1'))?.chapters[0].words[0]).toMatchObject({ lemma: 'trudge', surface: 'trudged', partOfSpeech: 'verb' })
+  expect((await phone.loadBook('b1'))?.chapters[0].words[0].meaning).not.toBe('')
 
   await laptop.removeBook('b1')
   await vi.waitFor(() => expect(server.rows.get('book:b1')?.deleted).toBe(true))
@@ -100,13 +112,13 @@ test('signing out keeps local data and forgets the outbox and cursor', async () 
   server.online = false
   const sync = phone.startSync(server.remote, 'phone', { delay: 5 })
   await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
-  localStorage.setItem('learnbefore.sync.phone', '7')
+  localStorage.setItem('learnbefore.sync.v2.phone', '7')
 
   sync.stop()
   await phone.signedOut('phone')
 
   expect(await phone.queued()).toEqual([])
-  expect(localStorage.getItem('learnbefore.sync.phone')).toBeNull()
+  expect(localStorage.getItem('learnbefore.sync.v2.phone')).toBeNull()
   expect(await phone.words.all()).toHaveLength(1)
 })
 
