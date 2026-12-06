@@ -108,7 +108,6 @@ main {
   flex-wrap: wrap;
   gap: 16px;
   align-items: center;
-  justify-content: space-between;
 }
 
 main {
@@ -121,6 +120,11 @@ nav {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  margin-left: auto;
+}
+
+.top > .primary {
+  margin-left: -8px;
 }
 
 .logo {
@@ -1017,13 +1021,37 @@ a.round {
     padding: 10px 10px;
   }
 
-  nav .primary {
-    padding: 10px 14px;
+  .top > .primary {
+    order: 1;
     margin-left: auto;
+    padding: 10px 16px;
   }
 
   nav {
+    order: 2;
     width: 100%;
+  }
+
+  .shelf {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .book {
+    min-height: 88px;
+    border-radius: 16px;
+  }
+
+  .cover {
+    align-items: center;
+    padding: 20px 22px;
+    font-size: 22px;
+  }
+
+  .book.add {
+    min-height: 72px;
+    flex-direction: row;
+    gap: 10px;
   }
 
   .title {
