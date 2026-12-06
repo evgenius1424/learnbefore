@@ -114,10 +114,10 @@ export function App() {
               <CloudIcon />
             </button>
           )}
-          <button className="primary" onClick={() => setScreen({ name: 'add' })} onPointerEnter={loadAddBook}>
-            Add a book
-          </button>
         </nav>
+        <button className="primary" onClick={() => setScreen({ name: 'add' })} onPointerEnter={loadAddBook}>
+          Add a book
+        </button>
       </header>
       <main>
         <Suspense fallback={null}>
