@@ -35,3 +35,7 @@ A copy with no `updatedAt` counts as 0, so records from today's iOS app merge by
 ## In this app
 
 Records live in the IndexedDB store `words`, keyed by `key`, behind the `WordStore` interface in `src/words/store.ts` (`all()` and `put(records)`). A sync adapter wraps it: pull remote records, `merge` them (`src/words/record.ts`), put the winners, push local changes. Removing a word writes a tombstone. Senses are not stored yet; they come from the books.
+
+## Server
+
+Spec: evgenius1424/learnbefore-ios#135. `supabase/migrations` holds one generic table, `records(user_id, kind, key, data, updated_at, deleted, seq)`, for words, books and settings. Clients read it only through `pull_records(after, max_rows)`, which pages by `seq`, and write it only through `push_records(records)`, which merges each record (`word` by the rules above, any other kind by later `updatedAt`, a tie keeps the stored copy) and returns the stored result. On the wire a record is `{ kind, key, data, updatedAt, deleted }`. `delete_account()` removes the reader and their records. `supabase/tests/run.sh` runs the SQL tests against a throwaway local Postgres; run it as a non-root user.
