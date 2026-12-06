@@ -1127,3 +1127,56 @@ a.round {
 .peek-also button {
   font-size: 15px;
 }
+
+.sync-dialog {
+  gap: 20px;
+  padding: 28px 24px 24px;
+  background: var(--raised);
+}
+
+.sync-title {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.sync-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-stack .ghost,
+.sync-stack .primary {
+  width: 100%;
+  padding: 12px 20px;
+}
+
+.sync-input {
+  background: var(--ground);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.sync-input.code {
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-input:focus {
+  outline: none;
+  border-color: rgba(237, 230, 214, 0.4);
+}
+
+.sync-error {
+  color: var(--soft);
+}
+
+.sync-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 12px;
+}
