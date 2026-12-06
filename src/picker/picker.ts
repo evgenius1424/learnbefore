@@ -44,7 +44,7 @@ export function pickWords(lexicon: Lexicon, text: Text, level: Level, options: {
   return new Picker(lexicon, level).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
 
-const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
+export const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
 const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
 const modifierBonus = 2
 const flagPenalty = 8

@@ -1,0 +1,60 @@
+import type { Lexicon, Sense } from '../picker/lexicon'
+import { minimumCEFR, type Level } from '../picker/picker'
+import type { Card, Chapter, Meaning } from './model'
+
+export const bookWordLimit = 20
+export const otherMeanings = 2
+
+export interface WireCard {
+  lemma: string
+  surface: string
+  partOfSpeech: string
+}
+
+export interface WireChapter {
+  name: string
+  words: (WireCard | Card)[]
+}
+
+export function toWire(chapters: Chapter[]): WireChapter[] {
+  return chapters.map(({ name, words }) => ({ name, words: words.map(({ lemma, surface, partOfSpeech }) => ({ lemma, surface, partOfSpeech })) }))
+}
+
+export function needsMeanings(chapters: WireChapter[]): boolean {
+  return chapters.some((chapter) => chapter.words.some((word) => !isCard(word)))
+}
+
+export function withMeanings(lexicon: Lexicon, level: Level, chapters: WireChapter[]): Chapter[] {
+  return chapters.map(({ name, words }) => ({
+    name,
+    words: words.flatMap((word) => {
+      if (isCard(word)) return [word]
+      const card = cardFor(lexicon, level, word)
+      return card ? [card] : []
+    }),
+  }))
+}
+
+function isCard(word: WireCard | Card): word is Card {
+  return typeof (word as Card).meaning === 'string'
+}
+
+function cardFor(lexicon: Lexicon, level: Level, word: WireCard): Card | undefined {
+  const entry = lexicon.entry(word.lemma)
+  if (!entry?.senses.length) return undefined
+  const matching = entry.senses.filter((sense) => sense.partOfSpeech === word.partOfSpeech)
+  const candidates = matching.length ? matching : entry.senses
+  const others = entry.senses.filter((sense) => !candidates.includes(sense) && sense.cefr >= minimumCEFR[level])
+  const [first, ...rest] = [...candidates, ...others]
+  return {
+    lemma: word.lemma,
+    surface: word.surface,
+    ipa: entry.ipa,
+    ...meaning(first),
+    also: rest.slice(0, otherMeanings).map(meaning),
+  }
+}
+
+function meaning(sense: Sense): Meaning {
+  return { partOfSpeech: sense.partOfSpeech, meaning: sense.meaning, example: sense.example }
+}

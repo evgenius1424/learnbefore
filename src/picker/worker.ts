@@ -1,4 +1,5 @@
-import type { Card } from '../books/model'
+import { bookWordLimit, otherMeanings, withMeanings, type WireChapter } from '../books/cards'
+import type { Card, Chapter } from '../books/model'
 import type { ChapterText } from '../books/importing'
 import initSqlJs from 'sql.js'
 import wasm from 'sql.js/dist/sql-wasm.wasm?url'
@@ -6,11 +7,17 @@ import { Lexicon } from './lexicon'
 import { pickWords, type Level, type PickedWord } from './picker'
 import { tokenize } from './tokens'
 
-export type PickRequest = { id: number; chapters: ChapterText[]; level: Level; known: string[] } | { id: number; warm: true }
+export type PickRequest =
+  | { id: number; chapters: ChapterText[]; level: Level; known: string[] }
+  | { id: number; warm: true }
+  | { id: number; fill: WireChapter[]; level: Level }
 
-export type PickEvent = { id: number } & ({ type: 'chapter'; index: number; words: Card[] } | { type: 'done' } | { type: 'error'; message: string })
-
-const otherMeanings = 2
+export type PickEvent = { id: number } & (
+  | { type: 'chapter'; index: number; words: Card[] }
+  | { type: 'filled'; chapters: Chapter[] }
+  | { type: 'done' }
+  | { type: 'error'; message: string }
+)
 
 let lexicon: Promise<Lexicon> | undefined
 
@@ -22,9 +29,13 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
       tokenize('Warm up.')
       return post({ id: data.id, type: 'done' })
     }
+    if ('fill' in data) {
+      post({ id: data.id, type: 'filled', chapters: withMeanings(loaded, data.level, data.fill) })
+      return post({ id: data.id, type: 'done' })
+    }
     const excluding = new Set(data.known)
     data.chapters.forEach((chapter, index) => {
-      const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding }).map(card)
+      const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding, limit: bookWordLimit }).map(card)
       words.forEach((word) => excluding.add(word.lemma))
       post({ id: data.id, type: 'chapter', index, words })
     })

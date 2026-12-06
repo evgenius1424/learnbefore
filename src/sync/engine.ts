@@ -16,7 +16,7 @@ export interface Sync {
 }
 
 export function startSync(remote: Remote, account: string, options: { firstSignIn?: boolean; delay?: number } = {}): Sync {
-  const cursorKey = `learnbefore.sync.${account}`
+  const cursor = cursorKey(account)
   const delay = options.delay ?? 2000
   let timer: ReturnType<typeof setTimeout> | undefined
   let running = false
@@ -64,13 +64,13 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
   }
 
   const pull = async () => {
-    let after = Number(localStorage.getItem(cursorKey) ?? 0)
+    let after = Number(localStorage.getItem(cursor) ?? 0)
     for (;;) {
       const rows = await remote.pull(after, pageSize)
       if (!rows.length) return
       await receive(rows)
       after = rows.at(-1)!.seq
-      localStorage.setItem(cursorKey, String(after))
+      localStorage.setItem(cursor, String(after))
       if (rows.length < pageSize) return
     }
   }
@@ -100,8 +100,12 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
   }
 }
 
+export function cursorKey(account: string): string {
+  return `learnbefore.sync.v2.${account}`
+}
+
 export async function signedOut(account: string): Promise<void> {
-  localStorage.removeItem(`learnbefore.sync.${account}`)
+  localStorage.removeItem(cursorKey(account))
   await clearOutbox()
 }
 

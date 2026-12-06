@@ -1,3 +1,4 @@
+import type { WireChapter } from './cards'
 import type { BookText } from './importing'
 import type { Chapter } from './model'
 import type { Level } from '../picker/picker'
@@ -18,6 +19,14 @@ export async function pickChapters(book: BookText, level: Level, known: string[]
   return chapters.filter((chapter) => chapter.words.length > 0)
 }
 
+export async function fillMeanings(chapters: WireChapter[], level: Level): Promise<Chapter[]> {
+  let filled: Chapter[] = []
+  await send({ fill: chapters, level }, (event) => {
+    if (event.type === 'filled') filled = event.chapters
+  })
+  return filled
+}
+
 let worker: Worker | undefined
 let warming: Promise<void> | undefined
 let nextId = 1
@@ -28,7 +37,7 @@ function send(request: Omit<PickRequest, 'id'> & Partial<PickRequest>, onEvent: 
   return new Promise((resolve, reject) => {
     listeners.set(id, (event) => {
       onEvent(event)
-      if (event.type === 'chapter') return
+      if (event.type === 'chapter' || event.type === 'filled') return
       listeners.delete(id)
       if (event.type === 'done') resolve()
       else {
