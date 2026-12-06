@@ -23,15 +23,14 @@ test('full cards from older apps are kept as they are and unknown words are drop
   expect(withMeanings(lexicon, 'comfortable', chapters)[0].words).toEqual([full])
 })
 
-test('books leave out phrases and words with many meanings that score close to the line', () => {
+test('books keep every word worth a card but rank plain single words first when a chapter has too many', () => {
+  let phrases = 0
+  let plainPhrases = 0
   for (const golden of goldens) {
     const text = { sentences: golden.sentences, tokens: golden.tokens }
-    const all = pickWords(lexicon, text, 'comfortable').map((word) => word.lemma)
-    const plain = pickWords(lexicon, text, 'comfortable', { plainWords: true }).map((word) => word.lemma)
-    expect(plain.length).toBeLessThanOrEqual(all.length)
+    expect(pickWords(lexicon, text, 'comfortable', { plainWords: true }).length).toBe(pickWords(lexicon, text, 'comfortable').length)
+    phrases += pickWords(lexicon, text, 'comfortable', { limit: 5 }).filter((word) => word.lemma.includes(' ')).length
+    plainPhrases += pickWords(lexicon, text, 'comfortable', { limit: 5, plainWords: true }).filter((word) => word.lemma.includes(' ')).length
   }
-  const alice = goldens.find((golden) => golden.name === 'alice')!
-  expect(pickWords(lexicon, { sentences: alice.sentences, tokens: alice.tokens }, 'comfortable', { plainWords: true }).map((word) => word.lemma)).not.toContain(
-    'take in',
-  )
+  expect(plainPhrases).toBeLessThan(phrases)
 })

@@ -2,6 +2,7 @@ import Foundation
 import NaturalLanguage
 
 nonisolated(unsafe) var harnessLimit = 15
+let bookLimit = 50
 
 enum BookLanguage: String, Sendable {
     case english = "en"
@@ -58,6 +59,7 @@ struct Dump: Encodable {
         let surface: String
         let lemma: String?
         let pos: String?
+        let tag: String?
         let name: Bool
         let sentence: Int
     }
@@ -101,16 +103,18 @@ for path in try FileManager.default.contentsOfDirectory(atPath: Array(arguments)
     let tokens = PageTokens.tokens(in: [page], language: .english)
     var picks: [String: [String: [Dump.Pick]]] = [:]
     for level in ComfortLevel.allCases {
-        let picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: .english, level: level)
+        var picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: .english, level: level)
         harnessLimit = 15
         let limited = picker.pick(in: [page]).map(pick)
         harnessLimit = 10_000
         let all = picker.pick(in: [page]).map(pick)
-        picks[level.rawValue] = ["limited": limited, "all": all]
+        picker.prefersPlainWords = true
+        let book = picker.pick(in: [page], limit: bookLimit).map(pick)
+        picks[level.rawValue] = ["limited": limited, "all": all, "book": book]
     }
     let dump = Dump(
         sentences: page.sentences,
-        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), name: $0.isName, sentence: $0.sentenceIndex) },
+        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), tag: $0.lexicalClass?.rawValue, name: $0.isName, sentence: $0.sentenceIndex) },
         picks: picks
     )
     let encoder = JSONEncoder()

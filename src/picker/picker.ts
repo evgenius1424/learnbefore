@@ -7,6 +7,7 @@ export interface Token {
   surface: string
   lemma?: string | null
   pos?: string | null
+  tag?: string | null
   name: boolean
   sentence: number
 }
@@ -36,6 +37,7 @@ export interface PickedWord {
 }
 
 export const iosWordLimit = 15
+export const chapterWordLimit = 50
 export const minimumValue = 2
 export const phraseGap = 3
 export const sentencesPerWord = 3
@@ -49,6 +51,14 @@ export function pickWords(
   return new Picker(lexicon, level, options.plainWords ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
 
+const nounPhraseTags = new Set(['Noun', 'Pronoun', 'Determiner', 'Adjective', 'Number'])
+const verbs = ['verb', 'phrasal verb']
+const inflectionEndings: { suffix: string; partsOfSpeech: string[] }[] = [
+  { suffix: 'ing', partsOfSpeech: verbs },
+  { suffix: 'ed', partsOfSpeech: verbs },
+  { suffix: 's', partsOfSpeech: [...verbs, 'noun'] },
+]
+
 export const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
 const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
 const modifierBonus = 2
@@ -57,6 +67,9 @@ const anchorDiscount = 0.5
 const stopThreshold = 30
 const expressiveStopThreshold = 26
 const commonRank = 10_000
+const everydayRank: Record<Level, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
+const plainRank: Record<Level, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
+const familiarRank: Record<Level, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
 const phrasePenalty = 8
 const extraMeaningPenalty = 2
 const maximumMeaningPenalty = 8
@@ -73,6 +86,7 @@ interface Found {
 interface Scored {
   found: Found
   score: number
+  preference: number
   isDiscounted: boolean
 }
 
@@ -117,7 +131,7 @@ class Picker {
     for (const candidate of found.values()) {
       if (excluding.has(candidate.entry.lemma)) continue
       const score = this.scoreFound(candidate)
-      if (score !== undefined) scored.push({ found: candidate, score: score - this.plainPenalty(candidate.entry), isDiscounted: false })
+      if (score !== undefined) scored.push({ found: candidate, score, preference: -this.plainPenalty(candidate.entry), isDiscounted: false })
     }
     return this.selected(scored, limit)
       .sort((a, b) => a.found.position - b.found.position)
@@ -137,6 +151,11 @@ class Picker {
   }
 
   private entryFor(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
+    const entry = this.lookedUpEntry(word, tagged, partOfSpeech)
+    return entry && canInflect(entry, americanSpelling(word) ?? word) ? entry : undefined
+  }
+
+  private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
     const entry = this.lexicon.entry(word)
     if (entry) return (partOfSpeech ?? 'verb') === 'verb' ? (this.irregularVerb(word, entry) ?? entry) : entry
     const american = americanSpelling(word)
@@ -177,7 +196,7 @@ class Picker {
     const matches: { entry: Entry; positions: number[] }[] = []
     for (const pattern of this.lexicon.phrases(words[position])) {
       const positions = matchedPositions(pattern, position, words, sentenceEnd)
-      const entry = positions && this.lexicon.entryById(pattern.entryId)
+      const entry = positions && hasNounPhraseGaps(positions, tokens, sentenceEnd) && this.lexicon.entryById(pattern.entryId)
       if (positions && entry) matches.push({ entry, positions })
     }
     return matches.sort((a, b) => b.positions.length - a.positions.length)
@@ -218,7 +237,7 @@ class Picker {
   }
 
   private senseScore(sense: Sense, entry: Entry): number | undefined {
-    if (sense.value < minimumValue || sense.cefr < this.minimum) return undefined
+    if (sense.value < minimumValue || sense.cefr < this.minimum || this.isFamiliar(sense, entry)) return undefined
     let score = sense.value * 10 + (sense.cefr - this.minimum) * 2
     if (sense.role === 'expressive' && this.coreLevel(sense) <= this.minimum) {
       score += expressiveBonus[this.level]
@@ -252,7 +271,15 @@ class Picker {
     const first = entry.senses[0]
     if (!first) return false
     const isCommon = entry.rank !== null && entry.rank <= commonRank
-    return first.cefr < this.minimum || (isCommon && first.value < minimumValue)
+    const isEveryday = entry.rank !== null && entry.rank <= everydayRank[this.level]
+    return first.cefr < this.minimum || (isCommon && first.value < minimumValue) || isEveryday
+  }
+
+  private isFamiliar(sense: Sense, entry: Entry): boolean {
+    if (entry.rank === null) return false
+    const isPlain = sense.role !== 'expressive' && entry.rank <= plainRank[this.level]
+    const isMild = sense.value === minimumValue && sense.cefr === this.minimum && entry.rank <= familiarRank[this.level]
+    return isPlain || isMild
   }
 
   private hasKnownSense(entry: Entry, senses: number[]): boolean {
@@ -302,8 +329,32 @@ function matchedPositions(pattern: PhrasePattern, position: number, words: strin
   return positions
 }
 
+function hasNounPhraseGaps(positions: number[], tokens: Token[], sentenceEnd: number): boolean {
+  const gaps = positions.slice(1).flatMap((end, i) => Array.from({ length: end - positions[i] - 1 }, (_, k) => positions[i] + 1 + k))
+  if (gaps.length === 0) return true
+  if (gaps.some((gap) => isTaggedOutside(tokens[gap]))) return false
+  const last = positions.at(-1)!
+  const isFollowedByNounPhrase = last + 1 < sentenceEnd && nounPhraseTags.has(tokens[last + 1].tag ?? '')
+  return !(tokens[last].tag === 'Preposition' && isFollowedByNounPhrase)
+}
+
+function isTaggedOutside(token: Token): boolean {
+  const tag = token.tag
+  if (!tag || tag === 'OtherWord') return false
+  return !nounPhraseTags.has(tag)
+}
+
+function canInflect(entry: Entry, word: string): boolean {
+  if (entry.lemma === word || word.endsWith('ss')) return true
+  const ending = inflectionEndings.find((candidate) => word.endsWith(candidate.suffix))
+  if (!ending) return true
+  return entry.senses.some((sense) => ending.partsOfSpeech.includes(sense.partOfSpeech))
+}
+
 function ranksBelow(lhs: Scored, rhs: Scored): boolean {
-  return lhs.score !== rhs.score ? lhs.score < rhs.score : lhs.found.position > rhs.found.position
+  const left = lhs.score + lhs.preference
+  const right = rhs.score + rhs.preference
+  return left !== right ? left < right : lhs.found.position > rhs.found.position
 }
 
 function stopThresholdFor(entry: Entry): number {

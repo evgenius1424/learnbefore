@@ -15,7 +15,7 @@ export interface Golden {
   text: string
   sentences: string[]
   tokens: Token[]
-  picks: Record<Level, { limited: GoldenPick[]; all: GoldenPick[] }>
+  picks: Record<Level, { limited: GoldenPick[]; all: GoldenPick[]; book: GoldenPick[] }>
 }
 
 export const levels: Level[] = ['gettingBy', 'comfortable', 'almostFluent']

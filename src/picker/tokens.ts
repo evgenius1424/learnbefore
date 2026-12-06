@@ -15,7 +15,14 @@ export function tokenize(text: string): Text {
     tagged.forEach((token, position) => {
       if (!token.isWord) return
       const pos = isParticipleBeforeNoun(tagged, position) ? 'ADJ' : token.pos
-      tokens.push({ surface: token.surface, lemma: token.lemma, pos: partsOfSpeech[pos], name: pos === 'PROPN', sentence: index })
+      tokens.push({
+        surface: token.surface,
+        lemma: token.lemma,
+        pos: partsOfSpeech[pos],
+        tag: lexicalClasses[pos] ?? 'OtherWord',
+        name: pos === 'PROPN',
+        sentence: index,
+      })
     })
   })
   return { sentences, tokens }
@@ -30,6 +37,22 @@ const partsOfSpeech: Record<string, string | undefined> = {
   AUX: 'verb',
   ADJ: 'adjective',
   ADV: 'adverb',
+}
+const lexicalClasses: Record<string, string | undefined> = {
+  NOUN: 'Noun',
+  PROPN: 'Noun',
+  PRON: 'Pronoun',
+  DET: 'Determiner',
+  ADJ: 'Adjective',
+  NUM: 'Number',
+  ADP: 'Preposition',
+  VERB: 'Verb',
+  AUX: 'Verb',
+  ADV: 'Adverb',
+  CCONJ: 'Conjunction',
+  SCONJ: 'Conjunction',
+  PART: 'Particle',
+  INTJ: 'Interjection',
 }
 const modifierOpeners = new Set(['DET', 'NUM', 'ADJ', 'ADP', 'CCONJ', 'PUNCT'])
 
