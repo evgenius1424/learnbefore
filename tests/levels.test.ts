@@ -10,3 +10,9 @@ test('mid-level readers get no familiar words', () => {
   expect(lemmas(text, 'comfortable')).toEqual(['squint'])
   expect(lemmas(text, 'gettingBy')).toContain('heir')
 })
+
+test('phrases and phrasal verbs never get a card', () => {
+  const text = 'He barged in without knocking. Her life was at stake.'
+  expect(lemmas(text, 'comfortable').filter((lemma) => lemma.includes(' '))).toEqual([])
+  expect(pickWords(lexicon, tokenize(text), 'comfortable', { phrases: true }).map((word) => word.lemma)).toContain('barge in')
+})
