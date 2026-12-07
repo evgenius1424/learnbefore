@@ -9,7 +9,7 @@ test('picks mostly the same English words as iOS from raw text', () => {
 })
 
 test('picks mostly the same German words as iOS from raw text', () => {
-  expect(sharedPicks(germanGoldens, germanLexicon, 'de')).toBeGreaterThan(germanGoldens.length ? 0.9 : -1)
+  expect(sharedPicks(germanGoldens, germanLexicon, 'de')).toBeGreaterThan(0.93)
 })
 
 function sharedPicks(all: Golden[], lexicon: Lexicon, language: Language): number {
