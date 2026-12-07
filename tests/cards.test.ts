@@ -29,8 +29,8 @@ test('books keep every word worth a card but rank plain single words first when 
   for (const golden of goldens) {
     const text = { sentences: golden.sentences, tokens: golden.tokens }
     expect(pickWords(lexicon, text, 'comfortable', { plainWords: true }).length).toBe(pickWords(lexicon, text, 'comfortable').length)
-    phrases += pickWords(lexicon, text, 'comfortable', { limit: 5 }).filter((word) => word.lemma.includes(' ')).length
-    plainPhrases += pickWords(lexicon, text, 'comfortable', { limit: 5, plainWords: true }).filter((word) => word.lemma.includes(' ')).length
+    phrases += pickWords(lexicon, text, 'comfortable', { limit: 5, phrases: true }).filter((word) => word.lemma.includes(' ')).length
+    plainPhrases += pickWords(lexicon, text, 'comfortable', { limit: 5, plainWords: true, phrases: true }).filter((word) => word.lemma.includes(' ')).length
   }
   expect(plainPhrases).toBeLessThan(phrases)
 })

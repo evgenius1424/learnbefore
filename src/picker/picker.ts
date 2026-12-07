@@ -46,9 +46,9 @@ export function pickWords(
   lexicon: Lexicon,
   text: Text,
   level: Level,
-  options: { excluding?: Set<string>; limit?: number; plainWords?: boolean } = {},
+  options: { excluding?: Set<string>; limit?: number; plainWords?: boolean; phrases?: boolean } = {},
 ): PickedWord[] {
-  return new Picker(lexicon, level, options.plainWords ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
+  return new Picker(lexicon, level, options.plainWords ?? false, options.phrases ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
 
 const nounPhraseTags = new Set(['Noun', 'Pronoun', 'Determiner', 'Adjective', 'Number'])
@@ -97,6 +97,7 @@ class Picker {
     private readonly lexicon: Lexicon,
     private readonly level: Level,
     private readonly plainWords = false,
+    private readonly phrases = false,
   ) {
     this.minimum = minimumCEFR[level]
   }
@@ -129,7 +130,7 @@ class Picker {
     })
     const scored: Scored[] = []
     for (const candidate of found.values()) {
-      if (excluding.has(candidate.entry.lemma)) continue
+      if (excluding.has(candidate.entry.lemma) || (candidate.entry.isPhrase && !this.phrases)) continue
       const score = this.scoreFound(candidate)
       if (score !== undefined) scored.push({ found: candidate, score, preference: -this.plainPenalty(candidate.entry), isDiscounted: false })
     }
