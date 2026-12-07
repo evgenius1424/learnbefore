@@ -1,6 +1,7 @@
 import type { SqlJsStatic } from 'sql.js'
 
 export type Role = 'expressive' | 'essential' | 'technical' | 'everyday'
+export type Language = 'en' | 'de'
 
 export interface Sense {
   partOfSpeech: string
@@ -21,6 +22,7 @@ export interface Entry {
   rank: number | null
   flags: number
   ipa: string
+  article?: string
   senses: Sense[]
 }
 
@@ -31,14 +33,17 @@ export interface PhrasePattern {
 }
 
 export interface LexiconFiles {
+  language: Language
   database: Uint8Array
   stopWords: string
   pronunciations: string
+  frequency?: string
 }
 
 export const internationalFlag = 1 << 10
 
 export class Lexicon {
+  readonly language: Language
   readonly version: string
   private readonly byId = new Map<number, Entry>()
   private readonly byLemma = new Map<string, Entry>()
@@ -46,21 +51,26 @@ export class Lexicon {
   private readonly phrasesByFirstWord = new Map<string, PhrasePattern[]>()
   private readonly skips: Set<string>
   private readonly stopWords: Set<string>
+  private readonly frequentWords: Set<string>
 
   constructor(sql: SqlJsStatic, files: LexiconFiles) {
+    this.language = files.language
     const db = new sql.Database(files.database)
     const ipa = pronunciations(files.pronunciations)
     const rows = (query: string) => db.exec(query)[0]?.values ?? []
     this.version = String(rows("SELECT value FROM meta WHERE key = 'version'")[0]?.[0] ?? 'unknown')
     const separable = new Map<number, boolean>()
-    for (const [id, lemma, phrase, isSeparable, rank, flags] of rows('SELECT id, lemma, phrase, separable, rank, flags FROM entries ORDER BY id')) {
+    for (const [id, lemma, phrase, isSeparable, rank, flags, gender] of rows(
+      'SELECT id, lemma, phrase, separable, rank, flags, gender FROM entries ORDER BY id',
+    )) {
       const entry: Entry = {
         id: Number(id),
         lemma: String(lemma),
         isPhrase: phrase !== 0,
         rank: rank === null ? null : Number(rank),
         flags: Number(flags),
-        ipa: ipa.get(String(lemma)) ?? '',
+        ipa: ipa.get(String(lemma).toLowerCase()) ?? ipa.get(String(lemma).toLowerCase().replaceAll('’', "'")) ?? '',
+        article: articles[String(gender)],
         senses: [],
       }
       this.byId.set(entry.id, entry)
@@ -93,6 +103,7 @@ export class Lexicon {
     }
     this.skips = new Set(rows('SELECT word FROM skips').map(([word]) => String(word)))
     this.stopWords = new Set(lines(files.stopWords))
+    this.frequentWords = new Set(lines(files.frequency ?? ''))
     db.close()
     for (const entry of this.byId.values()) {
       if (!entry.isPhrase) continue
@@ -127,10 +138,16 @@ export class Lexicon {
     return this.stopWords.has(word)
   }
 
+  isFrequent(word: string): boolean {
+    return this.frequentWords.has(word)
+  }
+
   phrases(firstWord: string): PhrasePattern[] {
     return this.phrasesByFirstWord.get(firstWord) ?? []
   }
 }
+
+const articles: Record<string, string | undefined> = { m: 'der', f: 'die', n: 'das' }
 
 function roleOf(role: string): Role {
   return role === 'expressive' || role === 'essential' || role === 'technical' ? role : 'everyday'

@@ -1,8 +1,14 @@
 import winkNLP, { type ItemSentence, type ItemToken, type ItsFunction } from 'wink-nlp'
 import model from 'wink-eng-lite-web-model'
+import { germanTokens } from './german'
+import type { Language } from './lexicon'
 import type { Text, Token } from './picker'
 
-export function tokenize(text: string): Text {
+export function tokenize(text: string, language: Language = 'en'): Text {
+  return language === 'de' ? germanTokens(text) : englishTokens(text)
+}
+
+function englishTokens(text: string): Text {
   const doc = nlp.readDoc(text.replace(/\s+/g, ' '))
   const sentences: string[] = []
   const tokens: Token[] = []

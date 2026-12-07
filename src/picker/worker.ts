@@ -3,14 +3,14 @@ import type { Card, Chapter } from '../books/model'
 import type { ChapterText } from '../books/importing'
 import initSqlJs from 'sql.js'
 import wasm from 'sql.js/dist/sql-wasm.wasm?url'
-import { Lexicon } from './lexicon'
+import { Lexicon, type Language } from './lexicon'
 import { chapterWordLimit, pickWords, type Level, type PickedWord } from './picker'
 import { tokenize } from './tokens'
 
 export type PickRequest =
-  | { id: number; chapters: ChapterText[]; level: Level; known: string[] }
+  | { id: number; chapters: ChapterText[]; language: Language; level: Level; known: string[] }
   | { id: number; warm: true }
-  | { id: number; fill: WireChapter[]; level: Level }
+  | { id: number; fill: WireChapter[]; language: Language; level: Level }
 
 export type PickEvent = { id: number } & (
   | { type: 'chapter'; index: number; words: Card[] }
@@ -19,12 +19,12 @@ export type PickEvent = { id: number } & (
   | { type: 'error'; message: string }
 )
 
-let lexicon: Promise<Lexicon> | undefined
+const lexicons = new Map<Language, Promise<Lexicon>>()
 
 self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
+  const language = 'warm' in data ? 'en' : data.language
   try {
-    lexicon ??= openLexicon()
-    const loaded = await lexicon
+    const loaded = await lexicon(language)
     if ('warm' in data) {
       tokenize('Warm up.')
       return post({ id: data.id, type: 'done' })
@@ -35,38 +35,48 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
     }
     const excluding = new Set(data.known)
     data.chapters.forEach((chapter, index) => {
-      const words = pickWords(loaded, tokenize(chapter.text), data.level, { excluding, limit: chapterWordLimit, plainWords: true }).map(card)
+      const text = tokenize(chapter.text, language)
+      const words = pickWords(loaded, text, data.level, { excluding, limit: chapterWordLimit, plainWords: true }).map((word) => card(word, language))
       words.forEach((word) => excluding.add(word.lemma))
       post({ id: data.id, type: 'chapter', index, words })
     })
     post({ id: data.id, type: 'done' })
   } catch (error) {
-    lexicon = undefined
+    lexicons.delete(language)
     post({ id: data.id, type: 'error', message: String(error) })
   }
 }
 
-async function openLexicon(): Promise<Lexicon> {
+function lexicon(language: Language): Promise<Lexicon> {
+  const loading = lexicons.get(language) ?? openLexicon(language)
+  lexicons.set(language, loading)
+  return loading
+}
+
+async function openLexicon(language: Language): Promise<Lexicon> {
   const file = (name: string) => fetch(import.meta.env.BASE_URL + name)
-  const [sql, database, stopWords, pronunciations] = await Promise.all([
+  const [sql, database, stopWords, pronunciations, frequency] = await Promise.all([
     initSqlJs({ locateFile: () => wasm }),
-    file('lexicon-en.sqlite').then((r) => r.arrayBuffer()),
-    file('stopwords-en.txt').then((r) => r.text()),
-    file('pronunciations-en.txt').then((r) => r.text()),
+    file(`lexicon-${language}.sqlite`).then((r) => r.arrayBuffer()),
+    file(`stopwords-${language}.txt`).then((r) => r.text()),
+    file(`pronunciations-${language}.txt`).then((r) => r.text()),
+    language === 'de' ? file('frequency-de.txt').then((r) => r.text()) : undefined,
   ])
-  return new Lexicon(sql, { database: new Uint8Array(database), stopWords, pronunciations })
+  return new Lexicon(sql, { language, database: new Uint8Array(database), stopWords, pronunciations, frequency })
 }
 
 function post(event: PickEvent) {
   self.postMessage(event)
 }
 
-function card(word: PickedWord): Card {
+function card(word: PickedWord, language: Language): Card {
   const [sense, ...others] = word.meanings
   return {
     lemma: word.lemma,
+    language,
     surface: word.surface,
     ipa: word.ipa,
+    ...(word.article ? { article: word.article } : {}),
     partOfSpeech: sense?.partOfSpeech ?? '',
     meaning: sense?.meaning ?? '',
     example: sense?.example ?? '',

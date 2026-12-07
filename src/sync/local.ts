@@ -1,5 +1,5 @@
 import type { Setting } from '../app/settings'
-import { needsMeanings, toWire, type WireChapter } from '../books/cards'
+import { bookLanguage, needsMeanings, toWire, type WireChapter } from '../books/cards'
 import { forget } from '../books/library'
 import type { BookInfo, Chapter } from '../books/model'
 import { fillMeanings } from '../books/picking'
@@ -104,7 +104,7 @@ async function apply(remote: SyncRecord): Promise<boolean> {
     const local = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(remote.key))
     if (local && (local.updatedAt ?? local.added) > remote.updatedAt) return false
     const { chapters: wire, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: WireChapter[] }
-    const chapters = remote.deleted ? [] : needsMeanings(wire) ? await fillMeanings(wire, rest.level) : (wire as Chapter[])
+    const chapters = remote.deleted ? [] : needsMeanings(wire) ? await fillMeanings(wire, bookLanguage(rest), rest.level) : (wire as Chapter[])
     const info: BookInfo = { ...rest, id: remote.key, updatedAt: remote.updatedAt, ...(remote.deleted ? { deleted: true as const } : {}) }
     forget(remote.key)
     await write(['shelf', 'chapters'], (transaction) => {

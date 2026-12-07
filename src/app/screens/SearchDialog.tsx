@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import type { Book, BookInfo, Card } from '../../books/model'
-import type { WordState } from '../../words/record'
+import { keyOf, type WordState } from '../../words/record'
+import { Headword } from '../parts'
 import { useAllBooks } from './Words'
 
 export default function SearchDialog({
@@ -56,15 +57,17 @@ export default function SearchDialog({
               <CommandGroup heading="Words">
                 {[...cards.values()].map((card) => (
                   <CommandItem
-                    key={card.lemma}
-                    value={`word:${card.lemma}`}
+                    key={keyOf(card)}
+                    value={`word:${keyOf(card)}`}
                     label={card.lemma}
                     keywords={[card.surface]}
                     className="search-item data-highlighted:bg-accent"
                   >
-                    <span className="serif-item">{card.lemma}</span>
+                    <span className="serif-item">
+                      <Headword card={card} />
+                    </span>
                     <span className="search-meaning">{card.meaning}</span>
-                    {words[card.lemma] === 'known' && <span className="search-state">Known</span>}
+                    {words[keyOf(card)] === 'known' && <span className="search-state">Known</span>}
                   </CommandItem>
                 ))}
               </CommandGroup>
@@ -94,7 +97,7 @@ function matches(item: { label: string; keywords?: readonly string[] }, query: s
 
 function uniqueCards(books: Book[]): Map<string, Card> {
   const cards = new Map<string, Card>()
-  for (const book of books) for (const chapter of book.chapters) for (const card of chapter.words) if (!cards.has(card.lemma)) cards.set(card.lemma, card)
+  for (const book of books) for (const chapter of book.chapters) for (const card of chapter.words) if (!cards.has(keyOf(card))) cards.set(keyOf(card), card)
   return cards
 }
 

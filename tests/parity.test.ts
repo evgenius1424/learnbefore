@@ -1,9 +1,13 @@
 import { describe, expect, test } from 'vite-plus/test'
 import { chapterWordLimit, iosWordLimit, pickWords, type PickedWord } from '../src/picker/picker'
-import { goldens, levels, lexicon, type GoldenPick } from './fixtures'
+import type { Lexicon } from '../src/picker/lexicon'
+import { germanGoldens, germanLexicon, goldens, levels, lexicon, type Golden, type GoldenPick } from './fixtures'
 
-describe('picks the same words as the iOS LexiconPicker from the same tokens', () => {
-  for (const golden of goldens) {
+describe('picks the same English words as the iOS LexiconPicker from the same tokens', () => matchesIos(goldens, lexicon))
+describe('picks the same German words as the iOS LexiconPicker from the same tokens', () => matchesIos(germanGoldens, germanLexicon))
+
+function matchesIos(all: Golden[], lexicon: Lexicon) {
+  for (const golden of all) {
     for (const level of levels) {
       test(`${golden.name} ${level}`, () => {
         const text = { sentences: golden.sentences, tokens: golden.tokens }
@@ -13,13 +17,15 @@ describe('picks the same words as the iOS LexiconPicker from the same tokens', (
       })
     }
   }
-})
+}
 
 function shape(word: PickedWord): GoldenPick {
+  const senses = word.sense ? [word.sense] : word.senses
   return {
     lemma: word.lemma,
     surface: word.surface,
-    senses: word.sense ? [word.sense.gloss] : word.senses.map((sense) => sense.gloss),
+    senses: senses.map((sense) => sense.gloss),
     sentences: word.sentences.length,
+    ...(word.article && senses.length ? { article: word.article } : {}),
   }
 }

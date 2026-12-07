@@ -1,8 +1,8 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import type { Card } from '../../books/model'
-import type { WordState } from '../../words/record'
-import { ChevronIcon, CloseIcon, DictionaryLink, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { keyOf, type WordState } from '../../words/record'
+import { ChevronIcon, CloseIcon, DictionaryLink, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 const GAP = 24
 const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
@@ -20,7 +20,7 @@ export default function Cards({
   index: number
   ending: string
   words: Record<string, WordState>
-  markWord: (lemma: string, state: WordState | undefined) => void
+  markWord: (key: string, state: WordState | undefined) => void
   move: (index: number) => void
   close: () => void
 }) {
@@ -29,7 +29,7 @@ export default function Cards({
   const track = useRef<HTMLDivElement>(null)
 
   const commit = (next: number) => {
-    if (card && next > index && !words[card.lemma]) markWord(card.lemma, 'seen')
+    if (card && next > index && !words[keyOf(card)]) markWord(keyOf(card), 'seen')
     move(next)
   }
 
@@ -39,13 +39,13 @@ export default function Cards({
   })
 
   const leave = () => {
-    if (single && card && !words[card.lemma]) markWord(card.lemma, 'seen')
+    if (single && card && !words[keyOf(card)]) markWord(keyOf(card), 'seen')
     close()
   }
 
-  const know = (lemma: string) => {
-    if (words[lemma] === 'known') return markWord(lemma, 'seen')
-    markWord(lemma, 'known')
+  const know = (key: string) => {
+    if (words[key] === 'known') return markWord(key, 'seen')
+    markWord(key, 'known')
     if (!single) setTimeout(() => swipe.page(1), 250)
   }
 
@@ -79,14 +79,14 @@ export default function Cards({
             const item = deck[index + offset]
             return (
               <div
-                key={item?.lemma ?? 'finished'}
+                key={item ? keyOf(item) : 'finished'}
                 className="deck-slide"
                 aria-hidden={offset !== 0 || undefined}
                 inert={offset !== 0}
                 style={{ transform: `translateX(calc(${offset} * (100% + ${GAP}px)))` }}
               >
                 {item ? (
-                  <CardFace card={item} known={words[item.lemma] === 'known'} toggleKnown={() => know(item.lemma)} />
+                  <CardFace card={item} known={words[keyOf(item)] === 'known'} toggleKnown={() => know(keyOf(item))} />
                 ) : (
                   <div className="finished">
                     <p>{ending}</p>
@@ -119,8 +119,10 @@ function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; to
   return (
     <article className="card">
       <div className="word-line">
-        <h1>{card.lemma}</h1>
-        <button className="round" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
+        <h1>
+          <Headword card={card} />
+        </h1>
+        <button className="round" aria-label="Pronounce" onClick={() => speak(card)}>
           <SpeakerIcon />
         </button>
         <DictionaryLink lemma={card.lemma} className="round" />

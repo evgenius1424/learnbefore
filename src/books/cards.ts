@@ -1,4 +1,4 @@
-import type { Lexicon, Sense } from '../picker/lexicon'
+import type { Language, Lexicon, Sense } from '../picker/lexicon'
 import { minimumCEFR, type Level } from '../picker/picker'
 import type { Card, Chapter, Meaning } from './model'
 
@@ -28,6 +28,10 @@ export function needsMeanings(chapters: WireChapter[]): boolean {
   return chapters.some((chapter) => chapter.words.some((word) => !isCard(word)))
 }
 
+export function bookLanguage(book: { language?: Language }): Language {
+  return book.language ?? 'en'
+}
+
 export function withMeanings(lexicon: Lexicon, level: Level, chapters: WireChapter[]): Chapter[] {
   return chapters.map(({ name, words }) => ({
     name,
@@ -52,8 +56,10 @@ function cardFor(lexicon: Lexicon, level: Level, word: WireCard): Card | undefin
   const [first, ...rest] = [...candidates, ...others]
   return {
     lemma: word.lemma,
+    language: lexicon.language,
     surface: word.surface,
     ipa: entry.ipa,
+    ...(entry.article ? { article: entry.article } : {}),
     ...meaning(first),
     also: rest.slice(0, otherMeanings).map(meaning),
   }

@@ -1,5 +1,5 @@
 import { request, write } from '../lib/database'
-import { withState, type WordRecord, type WordState } from './record'
+import { withState, wordKey, type WordRecord, type WordState } from './record'
 
 export interface WordStore {
   all(): Promise<WordRecord[]>
@@ -27,7 +27,7 @@ async function migrateFromLocalStorage() {
   if (!legacy) return
   const states = JSON.parse(legacy) as Record<string, WordState>
   const now = Date.now()
-  await localWords.put(Object.entries(states).map(([lemma, state]) => withState(undefined, lemma, state, now)))
+  await localWords.put(Object.entries(states).map(([lemma, state]) => withState(undefined, wordKey('en', lemma), state, now)))
   localStorage.removeItem(legacyKey)
 }
 

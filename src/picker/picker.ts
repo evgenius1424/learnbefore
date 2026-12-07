@@ -9,6 +9,7 @@ export interface Token {
   pos?: string | null
   tag?: string | null
   name: boolean
+  endsClause?: boolean
   sentence: number
 }
 
@@ -29,6 +30,7 @@ export interface PickedWord {
   lemma: string
   surface: string
   ipa: string
+  article?: string
   position: number
   sense?: WordSense
   senses: WordSense[]
@@ -68,6 +70,8 @@ const stopThreshold = 30
 const expressiveStopThreshold = 26
 const commonRank = 10_000
 const everydayRank: Record<Level, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
+const germanEverydayRank: Record<Level, number> = { gettingBy: 1_500, comfortable: 3_000, almostFluent: 5_000 }
+const coordinators = new Set(['und', 'oder', 'aber', 'sondern', 'denn'])
 const plainRank: Record<Level, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
 const familiarRank: Record<Level, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
 const phrasePenalty = 8
@@ -92,6 +96,7 @@ interface Scored {
 
 class Picker {
   private readonly minimum: number
+  private readonly capitalizesNouns: boolean
 
   constructor(
     private readonly lexicon: Lexicon,
@@ -100,6 +105,7 @@ class Picker {
     private readonly phrases = false,
   ) {
     this.minimum = minimumCEFR[level]
+    this.capitalizesNouns = lexicon.language === 'de'
   }
 
   pick({ sentences, tokens }: Text, excluding: Set<string>, limit: number): PickedWord[] {
@@ -120,12 +126,21 @@ class Picker {
       }
       if (inPhrase.has(position)) return
       const word = lowered[position]
-      const tag = partOfSpeech(token.pos)
       const opensSentence = position === 0 || tokens[position - 1].sentence !== token.sentence
+      const capitalized = isCapitalized(token.surface)
+      const tag = this.capitalizesNouns && capitalized && !opensSentence ? 'noun' : partOfSpeech(token.pos)
+      const verb = this.capitalizesNouns && tag !== 'noun' ? this.separableVerb(position, lowered, tokens) : undefined
+      if (verb) {
+        this.record(verb.entry, sentences[token.sentence], token.surface, 'verb', position, found)
+        inPhrase.add(verb.particle)
+        return
+      }
       if (token.name && !lowercaseWords.has(word)) return
-      if (isCapitalized(token.surface) && !opensSentence && !lowercaseWords.has(word)) return
+      if (!this.capitalizesNouns && capitalized && !opensSentence && !lowercaseWords.has(word)) return
       if (!isWord(word) || this.lexicon.isStopWord(word)) return
-      const entry = this.entryFor(word, token.lemma ?? undefined, tag)
+      const entry = this.capitalizesNouns
+        ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
+        : this.entryFor(word, token.lemma ?? undefined, tag)
       if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
     })
     const scored: Scored[] = []
@@ -154,6 +169,39 @@ class Picker {
   private entryFor(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
     const entry = this.lookedUpEntry(word, tagged, partOfSpeech)
     return entry && canInflect(entry, americanSpelling(word) ?? word) ? entry : undefined
+  }
+
+  private entryKeepingCase(word: string, tagged: string | undefined, partOfSpeech: string | undefined, capitalized: boolean | undefined): Entry | undefined {
+    const forms = this.lexicon.entries(word)
+    const candidates = forms.length || tagged === undefined ? forms : this.lexicon.entries(normalized(tagged))
+    const cased = candidates.filter((entry) => capitalized === undefined || isCapitalized(entry.lemma) === capitalized)
+    if (!cased.length && this.lexicon.isSkipped(word)) return undefined
+    if (!candidates.length && capitalized === true) return this.compoundHead(word)
+    const exact = cased.find((entry) => entry.lemma.toLowerCase() === word)
+    if (exact || partOfSpeech === undefined) return exact ?? cased[0]
+    return cased.find((entry) => entry.senses.some((sense) => sense.partOfSpeech === partOfSpeech)) ?? cased[0]
+  }
+
+  private compoundHead(word: string): Entry | undefined {
+    const letters = [...word]
+    for (let start = 3; start <= letters.length - 5 && letters.length >= 8; start++) {
+      const head = letters.slice(start).join('')
+      const noun = this.lexicon.entries(head).find((entry) => isCapitalized(entry.lemma))
+      if (noun) return noun
+      if (this.lexicon.isSkipped(head) || this.lexicon.isFrequent(head)) return undefined
+    }
+    return undefined
+  }
+
+  private separableVerb(position: number, words: string[], tokens: Token[]): { entry: Entry; particle: number } | undefined {
+    const sentence = tokens[position].sentence
+    if (tokens[position].endsClause) return undefined
+    let last = position + 1
+    while (last < tokens.length && !tokens[last].endsClause && tokens[last].sentence === sentence) last++
+    if (last >= tokens.length || tokens[last].sentence !== sentence) return undefined
+    if (words.slice(position + 1, last).some((word) => coordinators.has(word))) return undefined
+    const entry = this.lexicon.entries(`${words[position]} ${words[last]}`).find((entry) => entry.senses.some((sense) => sense.partOfSpeech === 'verb'))
+    return entry && { entry, particle: last }
   }
 
   private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
@@ -272,7 +320,7 @@ class Picker {
     const first = entry.senses[0]
     if (!first) return false
     const isCommon = entry.rank !== null && entry.rank <= commonRank
-    const isEveryday = entry.rank !== null && entry.rank <= everydayRank[this.level]
+    const isEveryday = entry.rank !== null && entry.rank <= (this.capitalizesNouns ? germanEverydayRank : everydayRank)[this.level]
     return first.cefr < this.minimum || (isCommon && first.value < minimumValue) || isEveryday
   }
 
@@ -308,6 +356,7 @@ class Picker {
       lemma: found.entry.lemma,
       surface: found.surface,
       ipa: found.entry.ipa,
+      article: found.entry.article,
       position: found.position,
       sense: resolved,
       senses: resolved ? [] : senses,
