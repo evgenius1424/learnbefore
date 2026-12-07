@@ -18,7 +18,7 @@ test('changes made offline wait in the outbox and go out once online', async () 
   const phone = await device()
   server.online = false
   phone.startSync(server.remote, 'phone', { delay: 5 })
-  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+  await phone.words.put([phone.withState(undefined, 'en:trudge', 'known', 100)])
 
   await vi.waitFor(async () => expect(await phone.queued()).toHaveLength(1))
   server.online = true
@@ -31,9 +31,9 @@ test('changes made offline wait in the outbox and go out once online', async () 
 test('two devices editing the same word settle on the later change', async () => {
   const server = fakeServer()
   const phone = await device()
-  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+  await phone.words.put([phone.withState(undefined, 'en:trudge', 'known', 100)])
   const laptop = await device()
-  await laptop.words.put([phone.withState(undefined, 'trudge', 'seen', 200)])
+  await laptop.words.put([phone.withState(undefined, 'en:trudge', 'seen', 200)])
 
   const phoneSync = phone.startSync(server.remote, 'phone', { delay: 5 })
   await vi.waitFor(async () => expect(await phone.queued()).toHaveLength(0))
@@ -48,12 +48,12 @@ test('two devices editing the same word settle on the later change', async () =>
 test('the first sign-in merges what is on this device with the account', async () => {
   const server = fakeServer()
   const laptop = await device()
-  await laptop.words.put([laptop.withState(undefined, 'linger', 'seen', 100)])
+  await laptop.words.put([laptop.withState(undefined, 'en:linger', 'seen', 100)])
   laptop.startSync(server.remote, 'laptop', { delay: 5 })
   await vi.waitFor(() => expect(server.rows.has('word:en:linger')).toBe(true))
 
   const phone = await device()
-  await phone.words.put([phone.withState(undefined, 'wary', 'known', 100)])
+  await phone.words.put([phone.withState(undefined, 'en:wary', 'known', 100)])
   await phone.saveBook(book('b1'))
   await phone.saveSetting('level', 'almostFluent')
   await phone.clearOutbox()
@@ -111,7 +111,7 @@ test('signing out keeps local data and forgets the outbox and cursor', async () 
   const phone = await device()
   server.online = false
   const sync = phone.startSync(server.remote, 'phone', { delay: 5 })
-  await phone.words.put([phone.withState(undefined, 'trudge', 'known', 100)])
+  await phone.words.put([phone.withState(undefined, 'en:trudge', 'known', 100)])
   localStorage.setItem('learnbefore.sync.v2.phone', '7')
 
   sync.stop()

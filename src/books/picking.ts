@@ -1,6 +1,7 @@
 import type { WireChapter } from './cards'
 import type { BookText } from './importing'
 import type { Chapter } from './model'
+import type { Language } from '../picker/lexicon'
 import type { Level } from '../picker/picker'
 import type { PickEvent, PickRequest } from '../picker/worker'
 
@@ -9,9 +10,9 @@ export function warmPicker(): Promise<void> {
   return warming
 }
 
-export async function pickChapters(book: BookText, level: Level, known: string[], onChapter: (index: number) => void): Promise<Chapter[]> {
+export async function pickChapters(book: BookText, language: Language, level: Level, known: string[], onChapter: (index: number) => void): Promise<Chapter[]> {
   const chapters: Chapter[] = book.chapters.map((chapter) => ({ name: chapter.name, words: [] }))
-  await send({ chapters: book.chapters, level, known }, (event) => {
+  await send({ chapters: book.chapters, language, level, known }, (event) => {
     if (event.type !== 'chapter') return
     chapters[event.index].words = event.words
     onChapter(event.index)
@@ -19,9 +20,9 @@ export async function pickChapters(book: BookText, level: Level, known: string[]
   return chapters.filter((chapter) => chapter.words.length > 0)
 }
 
-export async function fillMeanings(chapters: WireChapter[], level: Level): Promise<Chapter[]> {
+export async function fillMeanings(chapters: WireChapter[], language: Language, level: Level): Promise<Chapter[]> {
   let filled: Chapter[] = []
-  await send({ fill: chapters, level }, (event) => {
+  await send({ fill: chapters, language, level }, (event) => {
     if (event.type === 'filled') filled = event.chapters
   })
   return filled

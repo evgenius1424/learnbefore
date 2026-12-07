@@ -6,7 +6,7 @@ import type { Level } from '../picker/picker'
 import { Library } from './screens/Library'
 import { loadSettings, saveSetting } from './settings'
 import { changes } from '../lib/database'
-import { bookLanguage, statesByLemma, withState, wordKey, type WordRecord, type WordState } from '../words/record'
+import { statesByKey, statesIn, withState, type WordRecord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
 
 type Screen =
@@ -21,7 +21,7 @@ export function App() {
   const [shelf, setShelf] = useState<BookInfo[]>()
   const [records, setRecords] = useState<Map<string, WordRecord>>()
   const latestRecords = useRef(records)
-  const words = useMemo(() => statesByLemma(records?.values() ?? []), [records])
+  const words = useMemo(() => statesByKey(records?.values() ?? []), [records])
   const [level, showLevel] = useState<Level>()
   const [searching, setSearching] = useState<boolean>()
   const [syncing, setSyncing] = useState<boolean>()
@@ -68,12 +68,11 @@ export function App() {
     }
   }, [])
 
-  const markWord = useCallback((lemma: string, state: WordState | undefined) => {
+  const markWord = useCallback((key: string, state: WordState | undefined) => {
     const current = latestRecords.current ?? new Map<string, WordRecord>()
-    const key = wordKey(bookLanguage, lemma)
     const saved = current.get(key)
     if (!state && (!saved || saved.deleted)) return
-    const record = withState(saved, lemma, state)
+    const record = withState(saved, key, state)
     showRecords(new Map(current).set(key, record))
     void localWords.put([record])
   }, [])
@@ -129,7 +128,10 @@ export function App() {
             <AddBook
               level={level}
               setLevel={setLevel}
-              known={() => Object.keys(words).filter((lemma) => words[lemma] === 'known')}
+              known={(language) => {
+                const states = statesIn(words, language)
+                return Object.keys(states).filter((lemma) => states[lemma] === 'known')
+              }}
               added={async (book) => {
                 await saveBook(book)
                 setShelf((current) => [book, ...(current ?? [])])

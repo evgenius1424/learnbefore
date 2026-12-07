@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { loadAllBooks } from '../../books/library'
 import { fillMeanings } from '../../books/picking'
 import type { Book, BookInfo, Card } from '../../books/model'
+import type { Language } from '../../picker/lexicon'
 import type { Level } from '../../picker/picker'
-import type { WordState } from '../../words/record'
+import { keyOf, type WordState } from '../../words/record'
+import { Headword } from '../parts'
 
 export default function Words({
   shelf,
@@ -19,11 +21,15 @@ export default function Words({
   const books = useAllBooks(shelf)
   const cards = new Map<string, Card>()
   for (const book of books)
-    for (const chapter of book.chapters) for (const card of chapter.words) if (words[card.lemma] && !cards.has(card.lemma)) cards.set(card.lemma, card)
-  const missing = Object.keys(words).filter((lemma) => !cards.has(lemma))
+    for (const chapter of book.chapters)
+      for (const card of chapter.words) {
+        const key = keyOf(card)
+        if (words[key] && !cards.has(key)) cards.set(key, card)
+      }
+  const missing = Object.keys(words).filter((key) => !cards.has(key))
   const filled = useDictionaryCards(books.length > 0 || shelf.length === 0 ? missing : [], level)
-  const list = [...cards.values(), ...missing.flatMap((lemma) => filled.get(lemma) ?? [])]
-  const unsure = list.filter((card) => words[card.lemma] === 'seen')
+  const list = [...cards.values(), ...missing.flatMap((key) => filled.get(key) ?? [])]
+  const unsure = list.filter((card) => words[keyOf(card)] === 'seen')
   return (
     <>
       <div className="words-head">
@@ -36,10 +42,12 @@ export default function Words({
       </div>
       <div className="word-list">
         {list.map((card) => (
-          <div key={card.lemma} className="word-row">
+          <div key={keyOf(card)} className="word-row">
             <div>
-              <span className="serif">{card.lemma}</span>
-              {words[card.lemma] === 'known' && <span className="muted small">Known</span>}
+              <span className="serif">
+                <Headword card={card} />
+              </span>
+              {words[keyOf(card)] === 'known' && <span className="muted small">Known</span>}
             </div>
             <span className="soft">{card.meaning}</span>
           </div>
@@ -61,20 +69,28 @@ export function useAllBooks(shelf: BookInfo[]): Book[] {
   return books
 }
 
-function useDictionaryCards(lemmas: string[], level: Level): Map<string, Card> {
+function useDictionaryCards(keys: string[], level: Level): Map<string, Card> {
   const [cards, setCards] = useState(new Map<string, Card>())
-  const key = lemmas.join(' ')
+  const joined = keys.join('\n')
   useEffect(() => {
-    if (!key) return
+    if (!joined) return
     let current = true
-    const words = key.split(' ').map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' }))
-    void fillMeanings([{ name: '', words }], level).then(([chapter]) => {
-      if (current) setCards(new Map((chapter?.words ?? []).map((card) => [card.lemma, card])))
+    const byLanguage = new Map<Language, string[]>()
+    for (const key of joined.split('\n')) {
+      const split = key.indexOf(':')
+      const language = key.slice(0, split) as Language
+      byLanguage.set(language, [...(byLanguage.get(language) ?? []), key.slice(split + 1)])
+    }
+    const filling = [...byLanguage].map(([language, lemmas]) =>
+      fillMeanings([{ name: '', words: lemmas.map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' })) }], language, level),
+    )
+    void Promise.all(filling).then((results) => {
+      if (current) setCards(new Map(results.flatMap(([chapter]) => chapter?.words ?? []).map((card) => [keyOf(card), card])))
     })
     return () => {
       current = false
     }
-  }, [key, level])
+  }, [joined, level])
   return cards
 }
 

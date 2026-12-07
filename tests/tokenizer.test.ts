@@ -1,14 +1,23 @@
 import { expect, test } from 'vite-plus/test'
+import type { Language, Lexicon } from '../src/picker/lexicon'
 import { iosWordLimit, pickWords } from '../src/picker/picker'
 import { tokenize } from '../src/picker/tokens'
-import { goldens, levels, lexicon } from './fixtures'
+import { germanGoldens, germanLexicon, goldens, levels, lexicon, type Golden } from './fixtures'
 
-test('picks mostly the same words as iOS from raw text', () => {
+test('picks mostly the same English words as iOS from raw text', () => {
+  expect(sharedPicks(goldens, lexicon, 'en')).toBeGreaterThan(0.95)
+})
+
+test('picks mostly the same German words as iOS from raw text', () => {
+  expect(sharedPicks(germanGoldens, germanLexicon, 'de')).toBeGreaterThan(0.93)
+})
+
+function sharedPicks(all: Golden[], lexicon: Lexicon, language: Language): number {
   let shared = 0
   let total = 0
   const rows: string[] = []
-  for (const golden of goldens) {
-    const text = tokenize(golden.text)
+  for (const golden of all) {
+    const text = tokenize(golden.text, language)
     for (const level of levels) {
       const ios = golden.picks[level].limited.map((pick) => pick.lemma)
       const web = new Set(pickWords(lexicon, text, level, { limit: iosWordLimit }).map((pick) => pick.lemma))
@@ -21,6 +30,6 @@ test('picks mostly the same words as iOS from raw text', () => {
         )
     }
   }
-  console.log(rows.join('\n') + `\noverall ${shared}/${total} = ${((shared / total) * 100).toFixed(1)}%`)
-  expect(shared / total).toBeGreaterThan(0.95)
-})
+  console.log(rows.join('\n') + `\n${language} overall ${shared}/${total} = ${((shared / total) * 100).toFixed(1)}%`)
+  return total ? shared / total : 1
+}

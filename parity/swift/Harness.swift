@@ -10,6 +10,8 @@ enum BookLanguage: String, Sendable {
     case french = "fr"
     case german = "de"
 
+    var capitalizesNouns: Bool { self == .german }
+
     var naturalLanguage: NLLanguage { NLLanguage(rawValue) }
 }
 
@@ -44,6 +46,7 @@ struct WordSense: Sendable, Hashable {
     let meaning: String
     var example: String? = nil
     var core: String? = nil
+    var article: String? = nil
 }
 
 enum PartOfSpeech: String {
@@ -61,6 +64,7 @@ struct Dump: Encodable {
         let pos: String?
         let tag: String?
         let name: Bool
+        let endsClause: Bool
         let sentence: Int
     }
 
@@ -69,6 +73,7 @@ struct Dump: Encodable {
         let surface: String
         let senses: [String]
         let sentences: Int
+        let article: String?
     }
 
     let sentences: [String]
@@ -88,22 +93,29 @@ func pos(_ tag: NLTag?) -> String? {
 
 func pick(_ word: SessionWord) -> Dump.Pick {
     let senses = word.sense.map { [$0.gloss] } ?? word.senses.map(\.gloss)
-    return Dump.Pick(lemma: word.lemma, surface: word.surfaceForm, senses: senses, sentences: word.sentences.count)
+    let article = (word.sense ?? word.senses.first)?.article
+    return Dump.Pick(lemma: word.lemma, surface: word.surfaceForm, senses: senses, sentences: word.sentences.count, article: article)
 }
 
-let arguments = CommandLine.arguments.dropFirst()
-let lexicon = try Lexicon(path: arguments.first!)
-let stopWords = Set(try String(contentsOfFile: Array(arguments)[1], encoding: .utf8).split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces).lowercased() })
-let wordList = WordList(rankedWords: [], stopWords: stopWords)
-let output = URL(fileURLWithPath: Array(arguments)[3])
+func lines(_ path: String) throws -> [String] {
+    try String(contentsOfFile: path, encoding: .utf8).split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces).lowercased() }.filter { !$0.isEmpty }
+}
 
-for path in try FileManager.default.contentsOfDirectory(atPath: Array(arguments)[2]).filter({ $0.hasSuffix(".txt") }).sorted() {
-    let text = try String(contentsOfFile: Array(arguments)[2] + "/" + path, encoding: .utf8)
-    let page = PageText(index: 0, text: text, language: .english)
-    let tokens = PageTokens.tokens(in: [page], language: .english)
+let arguments = Array(CommandLine.arguments.dropFirst())
+let language = BookLanguage(rawValue: arguments[0])!
+let resources = arguments[1]
+let excerpts = arguments[2]
+let output = URL(fileURLWithPath: arguments[3])
+let lexicon = try Lexicon(path: "\(resources)/lexicon-\(language.rawValue).sqlite")
+let wordList = WordList(rankedWords: language == .german ? try lines("\(resources)/frequency-de.txt") : [], stopWords: Set(try lines("\(resources)/stopwords-\(language.rawValue).txt")))
+
+for path in try FileManager.default.contentsOfDirectory(atPath: excerpts).filter({ $0.hasSuffix(".txt") }).sorted() {
+    let text = try String(contentsOfFile: excerpts + "/" + path, encoding: .utf8)
+    let page = PageText(index: 0, text: text, language: language)
+    let tokens = PageTokens.tokens(in: [page], language: language)
     var picks: [String: [String: [Dump.Pick]]] = [:]
     for level in ComfortLevel.allCases {
-        var picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: .english, level: level)
+        var picker = LexiconPicker(lexicon: lexicon, wordList: wordList, language: language, level: level)
         harnessLimit = 15
         let limited = picker.pick(in: [page]).map(pick)
         harnessLimit = 10_000
@@ -114,7 +126,7 @@ for path in try FileManager.default.contentsOfDirectory(atPath: Array(arguments)
     }
     let dump = Dump(
         sentences: page.sentences,
-        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), tag: $0.lexicalClass?.rawValue, name: $0.isName, sentence: $0.sentenceIndex) },
+        tokens: tokens.map { Dump.Token(surface: $0.surface, lemma: $0.taggedLemma, pos: pos($0.lexicalClass), tag: $0.lexicalClass?.rawValue, name: $0.isName, endsClause: $0.endsClause, sentence: $0.sentenceIndex) },
         picks: picks
     )
     let encoder = JSONEncoder()

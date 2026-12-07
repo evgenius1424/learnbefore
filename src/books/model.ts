@@ -1,3 +1,4 @@
+import type { Language } from '../picker/lexicon'
 import type { Level } from '../picker/picker'
 
 export interface Meaning {
@@ -8,8 +9,10 @@ export interface Meaning {
 
 export interface Card extends Meaning {
   lemma: string
+  language?: Language
   surface: string
   ipa: string
+  article?: string
   also?: Meaning[]
 }
 
@@ -21,6 +24,7 @@ export interface Chapter {
 export interface BookInfo {
   id: string
   title: string
+  language?: Language
   level: Level
   added: number
   updatedAt?: number

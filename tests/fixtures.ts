@@ -1,6 +1,6 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import initSqlJs from 'sql.js'
-import { Lexicon } from '../src/picker/lexicon'
+import { Lexicon, type Language } from '../src/picker/lexicon'
 import type { Level, Token } from '../src/picker/picker'
 
 export interface GoldenPick {
@@ -8,6 +8,7 @@ export interface GoldenPick {
   surface: string
   senses: string[]
   sentences: number
+  article?: string
 }
 
 export interface Golden {
@@ -20,16 +21,31 @@ export interface Golden {
 
 export const levels: Level[] = ['gettingBy', 'comfortable', 'almostFluent']
 
-export const lexicon = new Lexicon(await initSqlJs(), {
-  database: readFileSync('public/lexicon-en.sqlite'),
-  stopWords: readFileSync('public/stopwords-en.txt', 'utf8'),
-  pronunciations: readFileSync('public/pronunciations-en.txt', 'utf8'),
-})
+const sql = await initSqlJs()
 
-export const goldens: Golden[] = readdirSync('parity/golden')
-  .filter((file) => file.endsWith('.json'))
-  .sort()
-  .map((file) => {
-    const name = file.replace('.json', '')
-    return { name, text: readFileSync(`parity/excerpts/${name}.txt`, 'utf8'), ...JSON.parse(readFileSync(`parity/golden/${file}`, 'utf8')) }
+export const lexicon = openLexicon('en')
+export const germanLexicon = openLexicon('de')
+export const goldens = readGoldens('en')
+export const germanGoldens = readGoldens('de')
+
+function openLexicon(language: Language): Lexicon {
+  return new Lexicon(sql, {
+    language,
+    database: readFileSync(`public/lexicon-${language}.sqlite`),
+    stopWords: readFileSync(`public/stopwords-${language}.txt`, 'utf8'),
+    pronunciations: readFileSync(`public/pronunciations-${language}.txt`, 'utf8'),
+    frequency: language === 'de' ? readFileSync('public/frequency-de.txt', 'utf8') : undefined,
   })
+}
+
+function readGoldens(language: Language): Golden[] {
+  const folder = `parity/${language}`
+  if (!existsSync(`${folder}/golden`)) return []
+  return readdirSync(`${folder}/golden`)
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .map((file) => {
+      const name = file.replace('.json', '')
+      return { name, text: readFileSync(`${folder}/excerpts/${name}.txt`, 'utf8'), ...JSON.parse(readFileSync(`${folder}/golden/${file}`, 'utf8')) }
+    })
+}

@@ -5,7 +5,7 @@ import { readBytes } from '../src/books/importing'
 import { palmDoc } from '../src/books/formats/mobi'
 
 const openings = ['call-of-the-wild', 'alice', 'heart-of-darkness'].map((name) =>
-  readFileSync(`parity/excerpts/${name}.txt`, 'utf8').split(/\s+/).filter(Boolean).slice(3, 9).join(' ').replace(/[’‘]/g, "'").replace(/[“”]/g, '"'),
+  readFileSync(`parity/en/excerpts/${name}.txt`, 'utf8').split(/\s+/).filter(Boolean).slice(3, 9).join(' ').replace(/[’‘]/g, "'").replace(/[“”]/g, '"'),
 )
 
 test.each(['epub', 'html', 'docx', 'odt', 'rtf', 'txt', 'fb2', 'mobi', 'pdf', 'no-outline.pdf'])('reads the chapters of a %s book', async (format) => {

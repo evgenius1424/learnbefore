@@ -73,10 +73,20 @@ export function OtherMeanings({ others, choose, className }: { others: Meaning[]
   )
 }
 
-export function speak(text: string) {
+export function Headword({ card }: { card: Card }) {
+  if (!card.article) return card.lemma
+  return (
+    <>
+      <span className="article">{card.article} </span>
+      {card.lemma}
+    </>
+  )
+}
+
+export function speak(card: Card) {
   if (!window.speechSynthesis) return
-  const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = 'en-US'
+  const utterance = new SpeechSynthesisUtterance(card.lemma)
+  utterance.lang = card.language === 'de' ? 'de-DE' : 'en-US'
   utterance.rate = 0.9
   window.speechSynthesis.cancel()
   window.speechSynthesis.speak(utterance)

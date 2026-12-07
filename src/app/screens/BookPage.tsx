@@ -12,26 +12,29 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
-import { nextSession } from '../../books/cards'
+import { bookLanguage, nextSession } from '../../books/cards'
 import { cachedBook, loadBook } from '../../books/library'
 import type { Book, Card, Chapter } from '../../books/model'
-import type { WordState } from '../../words/record'
-import { Cover, DictionaryLink, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { statesIn, wordKey, type WordState } from '../../words/record'
+import { Cover, DictionaryLink, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 export default function BookPage({
   id,
-  words,
-  markWord,
+  words: allWords,
+  markWord: markKey,
   learn,
   remove,
 }: {
   id: string
   words: Record<string, WordState>
-  markWord: (lemma: string, state: WordState | undefined) => void
+  markWord: (key: string, state: WordState | undefined) => void
   learn: (deck: Card[], ending: string) => void
   remove: () => void
 }) {
   const book = useBook(id)
+  const language = book ? bookLanguage(book) : 'en'
+  const words = useMemo(() => statesIn(allWords, language), [allWords, language])
+  const markWord = useCallback((lemma: string, state: WordState | undefined) => markKey(wordKey(language, lemma), state), [markKey, language])
   const [peek] = useState(() => createPopoverController<string>())
   const [current, setCurrent] = useState<string>()
   const cards = useMemo(() => new Map(book?.chapters.flatMap((chapter) => chapter.words.map((card) => [card.lemma, card] as const))), [book])
@@ -220,10 +223,12 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
   return (
     <div className="peek-body">
       <div className="peek-head">
-        <PopoverTitle className="peek-word">{card.lemma}</PopoverTitle>
+        <PopoverTitle className="peek-word">
+          <Headword card={card} />
+        </PopoverTitle>
         <div className="peek-actions">
           <DictionaryLink lemma={card.lemma} className="round small" />
-          <button className="round small" aria-label="Pronounce" onClick={() => speak(card.lemma)}>
+          <button className="round small" aria-label="Pronounce" onClick={() => speak(card)}>
             <SpeakerIcon />
           </button>
         </div>

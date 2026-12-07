@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Textarea } from '@ui-sdk/react/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { acceptedFiles, readFile, readFolder, readPasted, type BookText } from '../../books/importing'
+import { detectLanguage } from '../../books/language'
 import type { Book } from '../../books/model'
 import { pickChapters, warmPicker } from '../../books/picking'
+import type { Language } from '../../picker/lexicon'
 import type { Level } from '../../picker/picker'
 import { UploadIcon } from '../parts'
 
@@ -15,7 +17,7 @@ export default function AddBook({
 }: {
   level: Level
   setLevel: (level: Level) => void
-  known: () => string[]
+  known: (language: Language) => string[]
   added: (book: Book) => Promise<void>
 }) {
   const [pasted, setPasted] = useState('')
@@ -33,11 +35,12 @@ export default function AddBook({
       const text = await load()
       if (text.chapters.length === 0) throw new Error('No text found')
       setReading({ text, ready: new Set() })
-      const chapters = await pickChapters(text, level, known(), (index) =>
+      const language = detectLanguage(text)
+      const chapters = await pickChapters(text, language, level, known(language), (index) =>
         setReading((current) => current && { ...current, ready: new Set(current.ready).add(index) }),
       )
       if (chapters.length === 0) throw new Error('No words worth learning here')
-      await added({ id: crypto.randomUUID(), title: text.title, level, added: Date.now(), chapters })
+      await added({ id: crypto.randomUUID(), title: text.title, language, level, added: Date.now(), chapters })
     } catch (error) {
       setReading(undefined)
       setProblem(error instanceof Error ? error.message : String(error))
@@ -73,7 +76,7 @@ export default function AddBook({
     <div className="narrow form">
       <h1 className="title">Add a book</h1>
       <div className="field">
-        <span>How comfortable are you reading in English?</span>
+        <span>How comfortable are you reading in English or German?</span>
         <Select items={levels} value={level} onValueChange={(value) => value && setLevel(value as Level)}>
           <SelectTrigger className="level">
             <SelectValue />

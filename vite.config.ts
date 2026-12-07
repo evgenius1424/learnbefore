@@ -26,6 +26,6 @@ export default defineConfig({
     singleQuote: true,
     semi: false,
     printWidth: 160,
-    ignorePatterns: ['public/**', 'parity/golden/**', 'tests/books/**'],
+    ignorePatterns: ['public/**', 'parity/*/golden/**', 'tests/books/**'],
   },
 })

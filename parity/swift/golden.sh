@@ -14,5 +14,8 @@ sed -i '' 's/static let maximumWords = 15/static var maximumWords: Int { harness
 cp "$here/Harness.swift" "$build/main.swift"
 
 swiftc -O -enable-bare-slash-regex -swift-version 6 -o "$build/golden" "$build"/*.swift
-"$build/golden" "$root/public/lexicon-en.sqlite" "$root/public/stopwords-en.txt" "$root/parity/excerpts" "$root/parity/golden"
-git -C "$ios" rev-parse HEAD > "$root/parity/golden/IOS_COMMIT"
+for language in en de; do
+  mkdir -p "$root/parity/$language/golden"
+  "$build/golden" "$language" "$root/public" "$root/parity/$language/excerpts" "$root/parity/$language/golden"
+  git -C "$ios" rev-parse HEAD > "$root/parity/$language/golden/IOS_COMMIT"
+done
