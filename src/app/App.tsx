@@ -16,6 +16,7 @@ type Screen =
   | { name: 'book'; id: string }
   | { name: 'cards'; deck: Card[]; index: number; ending: string; back: Screen }
   | { name: 'words' }
+  | { name: 'settings' }
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'library' })
@@ -26,7 +27,6 @@ export function App() {
   const [levels, showLevels] = useState<Levels>()
   const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
-  const [syncing, setSyncing] = useState<boolean>()
   const [account, setAccount] = useState<string>()
 
   const showRecords = (next: Map<string, WordRecord>) => {
@@ -129,25 +129,23 @@ export function App() {
             <span className="search-label">Search</span>
             <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
-          <button className={screen.name === 'words' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'library' })}>
+          <button className={screen.name === 'words' || screen.name === 'settings' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'library' })}>
             Books
           </button>
           <button className={screen.name === 'words' ? 'tab active' : 'tab'} onClick={() => setScreen({ name: 'words' })} onPointerEnter={loadWords}>
             Your words
           </button>
-          {syncAvailable && (
-            <button
-              className={account === undefined ? 'tab sync-trigger' : 'tab sync-trigger active'}
-              aria-label="Sync"
-              onClick={() => {
-                void connectAccount(setAccount)
-                setSyncing(true)
-              }}
-              onPointerEnter={loadSync}
-            >
-              <CloudIcon />
-            </button>
-          )}
+          <button
+            className={screen.name === 'settings' ? 'tab sync-trigger active' : 'tab sync-trigger'}
+            aria-label="Settings"
+            onClick={() => {
+              if (syncAvailable) void connectAccount(setAccount)
+              setScreen({ name: 'settings' })
+            }}
+            onPointerEnter={loadSettingsScreen}
+          >
+            <GearIcon />
+          </button>
         </nav>
         <button className="primary" onClick={() => setScreen({ name: 'add' })} onPointerEnter={loadAddBook}>
           Add a book
@@ -161,9 +159,7 @@ export function App() {
           {screen.name === 'add' && (
             <AddBook
               levels={levels}
-              languages={readLanguages.length ? readLanguages : [lastLanguage]}
               lastLanguage={lastLanguage}
-              setLevel={setLevel}
               known={known}
               added={async (book) => {
                 readIn(book.language ?? 'en')
@@ -199,6 +195,15 @@ export function App() {
               close={() => setScreen(screen.back)}
             />
           )}
+          {screen.name === 'settings' && (
+            <Settings
+              languages={readLanguages.length ? readLanguages : [lastLanguage]}
+              levels={levels}
+              setLevel={setLevel}
+              sync={syncAvailable}
+              email={account}
+            />
+          )}
           {screen.name === 'words' && (
             <Words shelf={shelf} words={words} levels={levels} lastLanguage={lastLanguage} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />
           )}
@@ -214,11 +219,6 @@ export function App() {
               openWord={(card) => learn([card], 'Enjoy your reading', screen.name === 'cards' ? screen.back : screen)}
               goTo={(name) => setScreen(name === 'add' ? { name: 'add' } : { name: 'words' })}
             />
-          </Suspense>
-        )}
-        {syncing !== undefined && (
-          <Suspense fallback={null}>
-            <SyncDialog open={syncing} setOpen={setSyncing} email={account} />
           </Suspense>
         )}
       </main>
@@ -247,7 +247,7 @@ const [BookPage, loadBookPage] = preloadable(() => import('./screens/BookPage'))
 const [Cards, loadCards] = preloadable(() => import('./screens/Cards'))
 const [Words, loadWords] = preloadable(() => import('./screens/Words'))
 const [SearchDialog, loadSearch] = preloadable(() => import('./screens/SearchDialog'))
-const [SyncDialog, loadSync] = preloadable(() => import('./screens/SyncDialog'))
+const [Settings, loadSettingsScreen] = preloadable(() => import('./screens/Settings'))
 const screens = [loadBookPage, loadAddBook, loadCards, loadWords, loadSearch]
 
 function preloadable<P extends object>(load: () => Promise<{ default: ComponentType<P> }>): [ComponentType<P>, () => Promise<unknown>] {
@@ -264,7 +264,7 @@ function whenIdle(run: () => void) {
   else setTimeout(run, 1200)
 }
 
-function CloudIcon() {
+function GearIcon() {
   return (
     <svg
       width="17"
@@ -277,7 +277,8 @@ function CloudIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.5 4.75 4.75 0 0 0 6.75 19Z" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
     </svg>
   )
 }
