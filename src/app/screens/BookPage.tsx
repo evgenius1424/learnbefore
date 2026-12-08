@@ -51,6 +51,7 @@ export default function BookPage({
   useEffect(() => {
     if (book) opened(language)
   }, [book, language, opened])
+  useEffect(() => () => toast.dismiss(), [])
   const words = useMemo(() => statesIn(allWords, language), [allWords, language])
   const markWord = useCallback((lemma: string, state: WordState | undefined) => markKey(wordKey(language, lemma), state), [markKey, language])
   const [peek] = useState(() => createPopoverController<string>())
