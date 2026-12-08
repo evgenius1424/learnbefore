@@ -6,6 +6,7 @@ import wasm from 'sql.js/dist/sql-wasm.wasm?url'
 import { Lexicon, type Language } from './lexicon'
 import { chapterWordLimit, pickWords, type Level, type PickedWord } from './picker'
 import { tokenize } from './tokens'
+import { withoutForeignSentences } from '../books/language'
 
 export type PickRequest =
   | { id: number; chapters: ChapterText[]; language: Language; level: Level; known: string[] }
@@ -35,7 +36,7 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
     }
     const excluding = new Set(data.known)
     data.chapters.forEach((chapter, index) => {
-      const text = tokenize(chapter.text, language)
+      const text = tokenize(withoutForeignSentences(chapter.text, language), language)
       const words = pickWords(loaded, text, data.level, { excluding, limit: chapterWordLimit, plainWords: true }).map((word) => card(word, language))
       words.forEach((word) => excluding.add(word.lemma))
       post({ id: data.id, type: 'chapter', index, words })

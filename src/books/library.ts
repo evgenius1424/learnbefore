@@ -1,5 +1,6 @@
 import { request, write } from '../lib/database'
 import type { Book, BookInfo } from './model'
+import type { BookText } from './text'
 
 export async function loadShelf(): Promise<BookInfo[]> {
   await migrateFromLocalStorage()
@@ -46,6 +47,15 @@ export async function saveBook(book: Book): Promise<void> {
   )
 }
 
+export function saveText(id: string, text: BookText): Promise<void> {
+  return write(['texts'], (transaction) => transaction.objectStore('texts').put({ id, text }))
+}
+
+export async function loadText(id: string): Promise<BookText | undefined> {
+  const stored = await request<{ id: string; text: BookText } | undefined>('texts', 'readonly', (store) => store.get(id))
+  return stored?.text
+}
+
 export async function removeBook(id: string): Promise<void> {
   const info = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id))
   forget(id)
@@ -58,6 +68,7 @@ export async function removeBook(id: string): Promise<void> {
     },
     [`book:${id}`],
   )
+  await write(['texts'], (transaction) => transaction.objectStore('texts').delete(id))
 }
 
 export function remember(book: Book) {

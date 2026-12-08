@@ -1,10 +1,11 @@
 import { createElement, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { loadBook, loadShelf, removeBook, saveBook } from '../books/library'
-import type { BookInfo, Card } from '../books/model'
-import { warmPicker } from '../books/picking'
+import { loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
+import type { Book, BookInfo, Card } from '../books/model'
+import { pickChapters, warmPicker } from '../books/picking'
+import type { Language } from '../picker/lexicon'
 import type { Level } from '../picker/picker'
 import { Library } from './screens/Library'
-import { loadSettings, saveSetting } from './settings'
+import { levelKey, loadSettings, saveSetting, type Levels } from './settings'
 import { changes } from '../lib/database'
 import { statesByKey, statesIn, withState, type WordRecord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
@@ -15,6 +16,7 @@ type Screen =
   | { name: 'book'; id: string }
   | { name: 'cards'; deck: Card[]; index: number; ending: string; back: Screen }
   | { name: 'words' }
+  | { name: 'settings' }
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'library' })
@@ -22,9 +24,9 @@ export function App() {
   const [records, setRecords] = useState<Map<string, WordRecord>>()
   const latestRecords = useRef(records)
   const words = useMemo(() => statesByKey(records?.values() ?? []), [records])
-  const [level, showLevel] = useState<Level>()
+  const [levels, showLevels] = useState<Levels>()
+  const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
-  const [syncing, setSyncing] = useState<boolean>()
   const [account, setAccount] = useState<string>()
 
   const showRecords = (next: Map<string, WordRecord>) => {
@@ -32,9 +34,14 @@ export function App() {
     setRecords(next)
   }
 
-  const setLevel = useCallback((next: Level) => {
-    showLevel(next)
-    void saveSetting('level', next)
+  const setLevel = useCallback((language: Language, next: Level) => {
+    showLevels((current) => ({ ...current, [language]: next }))
+    void saveSetting(levelKey(language), next)
+  }, [])
+
+  const readIn = useCallback((language: Language) => {
+    setLastLanguage(language)
+    localStorage.setItem(lastLanguageKey, language)
   }, [])
 
   useEffect(() => {
@@ -45,8 +52,16 @@ export function App() {
         () => showRecords(new Map()),
       )
       loadSettings().then(
-        (settings) => showLevel((settings.get('level')?.value as Level | undefined) ?? 'comfortable'),
-        () => showLevel('comfortable'),
+        (settings) =>
+          showLevels(
+            Object.fromEntries(
+              languages.flatMap((language) => {
+                const value = settings.get(levelKey(language))?.value as Level | undefined
+                return value ? [[language, value]] : []
+              }),
+            ),
+          ),
+        () => showLevels({}),
       )
     }
     loadAll()
@@ -81,8 +96,27 @@ export function App() {
     void loadBook(id)
     setScreen({ name: 'book', id })
   }
+  const known = (language: Language) => {
+    const states = statesIn(words, language)
+    return Object.keys(states).filter((lemma) => states[lemma] === 'known')
+  }
+  const readAs = async (book: Book, language: Language) => {
+    const text = await loadText(book.id)
+    if (!text) return undefined
+    const level = levels?.[language] ?? 'comfortable'
+    const chapters = await pickChapters(text, language, level, known(language), () => {})
+    const updated = { ...book, language, level, chapters }
+    await saveBook(updated)
+    setShelf((current) => current?.map((info) => (info.id === book.id ? { ...info, language, level } : info)))
+    readIn(language)
+    return updated
+  }
 
-  if (!shelf || !records || !level) return null
+  if (!shelf || !records || !levels) return null
+  const readLanguages = languages.filter(
+    (language) =>
+      levels[language] || shelf.some((book) => (book.language ?? 'en') === language) || Object.keys(words).some((key) => key.startsWith(`${language}:`)),
+  )
   return (
     <div className="app">
       <header className="top">
@@ -95,25 +129,23 @@ export function App() {
             <span className="search-label">Search</span>
             <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
-          <button className={screen.name === 'words' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'library' })}>
+          <button className={screen.name === 'words' || screen.name === 'settings' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'library' })}>
             Books
           </button>
           <button className={screen.name === 'words' ? 'tab active' : 'tab'} onClick={() => setScreen({ name: 'words' })} onPointerEnter={loadWords}>
             Your words
           </button>
-          {syncAvailable && (
-            <button
-              className={account === undefined ? 'tab sync-trigger' : 'tab sync-trigger active'}
-              aria-label="Sync"
-              onClick={() => {
-                void connectAccount(setAccount)
-                setSyncing(true)
-              }}
-              onPointerEnter={loadSync}
-            >
-              <CloudIcon />
-            </button>
-          )}
+          <button
+            className={screen.name === 'settings' ? 'tab sync-trigger active' : 'tab sync-trigger'}
+            aria-label="Settings"
+            onClick={() => {
+              if (syncAvailable) void connectAccount(setAccount)
+              setScreen({ name: 'settings' })
+            }}
+            onPointerEnter={loadSettingsScreen}
+          >
+            <GearIcon />
+          </button>
         </nav>
         <button className="primary" onClick={() => setScreen({ name: 'add' })} onPointerEnter={loadAddBook}>
           Add a book
@@ -126,13 +158,11 @@ export function App() {
           )}
           {screen.name === 'add' && (
             <AddBook
-              level={level}
-              setLevel={setLevel}
-              known={(language) => {
-                const states = statesIn(words, language)
-                return Object.keys(states).filter((lemma) => states[lemma] === 'known')
-              }}
+              levels={levels}
+              lastLanguage={lastLanguage}
+              known={known}
               added={async (book) => {
+                readIn(book.language ?? 'en')
                 await saveBook(book)
                 setShelf((current) => [book, ...(current ?? [])])
                 setScreen({ name: 'book', id: book.id })
@@ -145,6 +175,8 @@ export function App() {
               words={words}
               markWord={markWord}
               learn={(deck, ending) => learn(deck, ending, screen)}
+              opened={readIn}
+              readAs={readAs}
               remove={() => {
                 void removeBook(screen.id)
                 setShelf((current) => current?.filter((book) => book.id !== screen.id))
@@ -163,7 +195,18 @@ export function App() {
               close={() => setScreen(screen.back)}
             />
           )}
-          {screen.name === 'words' && <Words shelf={shelf} words={words} level={level} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />}
+          {screen.name === 'settings' && (
+            <Settings
+              languages={readLanguages.length ? readLanguages : [lastLanguage]}
+              levels={levels}
+              setLevel={setLevel}
+              sync={syncAvailable}
+              email={account}
+            />
+          )}
+          {screen.name === 'words' && (
+            <Words shelf={shelf} words={words} levels={levels} lastLanguage={lastLanguage} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />
+          )}
         </Suspense>
         {searching !== undefined && (
           <Suspense fallback={null}>
@@ -178,15 +221,13 @@ export function App() {
             />
           </Suspense>
         )}
-        {syncing !== undefined && (
-          <Suspense fallback={null}>
-            <SyncDialog open={syncing} setOpen={setSyncing} email={account} />
-          </Suspense>
-        )}
       </main>
     </div>
   )
 }
+
+const languages: Language[] = ['en', 'de']
+const lastLanguageKey = 'learnbefore.lastLanguage'
 
 const syncAvailable = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
 let connecting: Promise<unknown> | undefined
@@ -206,7 +247,7 @@ const [BookPage, loadBookPage] = preloadable(() => import('./screens/BookPage'))
 const [Cards, loadCards] = preloadable(() => import('./screens/Cards'))
 const [Words, loadWords] = preloadable(() => import('./screens/Words'))
 const [SearchDialog, loadSearch] = preloadable(() => import('./screens/SearchDialog'))
-const [SyncDialog, loadSync] = preloadable(() => import('./screens/SyncDialog'))
+const [Settings, loadSettingsScreen] = preloadable(() => import('./screens/Settings'))
 const screens = [loadBookPage, loadAddBook, loadCards, loadWords, loadSearch]
 
 function preloadable<P extends object>(load: () => Promise<{ default: ComponentType<P> }>): [ComponentType<P>, () => Promise<unknown>] {
@@ -223,7 +264,7 @@ function whenIdle(run: () => void) {
   else setTimeout(run, 1200)
 }
 
-function CloudIcon() {
+function GearIcon() {
   return (
     <svg
       width="17"
@@ -236,7 +277,8 @@ function CloudIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.5 4.75 4.75 0 0 0 6.75 19Z" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
     </svg>
   )
 }

@@ -3,19 +3,22 @@ import { loadAllBooks } from '../../books/library'
 import { fillMeanings } from '../../books/picking'
 import type { Book, BookInfo, Card } from '../../books/model'
 import type { Language } from '../../picker/lexicon'
-import type { Level } from '../../picker/picker'
-import { keyOf, type WordState } from '../../words/record'
+import { languageNames } from '../../books/language'
+import { keyOf, sharedSpellings, type WordState } from '../../words/record'
+import type { Levels } from '../settings'
 import { Headword } from '../parts'
 
 export default function Words({
   shelf,
   words,
-  level,
+  levels,
+  lastLanguage,
   review,
 }: {
   shelf: BookInfo[]
   words: Record<string, WordState>
-  level: Level
+  levels: Levels
+  lastLanguage: Language
   review: (deck: Card[]) => void
 }) {
   const books = useAllBooks(shelf)
@@ -27,15 +30,17 @@ export default function Words({
         if (words[key] && !cards.has(key)) cards.set(key, card)
       }
   const missing = Object.keys(words).filter((key) => !cards.has(key))
-  const filled = useDictionaryCards(books.length > 0 || shelf.length === 0 ? missing : [], level)
+  const filled = useDictionaryCards(books.length > 0 || shelf.length === 0 ? missing : [], levels)
   const list = [...cards.values(), ...missing.flatMap((key) => filled.get(key) ?? [])]
   const unsure = list.filter((card) => words[keyOf(card)] === 'seen')
+  const shared = sharedSpellings(list)
+  const reviewLanguage = unsure.some((card) => (card.language ?? 'en') === lastLanguage) ? lastLanguage : (unsure[0]?.language ?? 'en')
   return (
     <>
       <div className="words-head">
         <h1 className="title">Your words</h1>
         {unsure.length > 0 && (
-          <button className="ghost" onClick={() => review(shuffled(unsure).slice(0, 15))}>
+          <button className="ghost" onClick={() => review(shuffled(unsure.filter((card) => (card.language ?? 'en') === reviewLanguage)).slice(0, 15))}>
             Worth another look
           </button>
         )}
@@ -47,6 +52,7 @@ export default function Words({
               <span className="serif">
                 <Headword card={card} />
               </span>
+              {shared.has(card.lemma.toLowerCase()) && <span className="language-cue">{languageNames[card.language ?? 'en']}</span>}
               {words[keyOf(card)] === 'known' && <span className="muted small">Known</span>}
             </div>
             <span className="soft">{card.meaning}</span>
@@ -69,7 +75,7 @@ export function useAllBooks(shelf: BookInfo[]): Book[] {
   return books
 }
 
-function useDictionaryCards(keys: string[], level: Level): Map<string, Card> {
+function useDictionaryCards(keys: string[], levels: Levels): Map<string, Card> {
   const [cards, setCards] = useState(new Map<string, Card>())
   const joined = keys.join('\n')
   useEffect(() => {
@@ -82,7 +88,7 @@ function useDictionaryCards(keys: string[], level: Level): Map<string, Card> {
       byLanguage.set(language, [...(byLanguage.get(language) ?? []), key.slice(split + 1)])
     }
     const filling = [...byLanguage].map(([language, lemmas]) =>
-      fillMeanings([{ name: '', words: lemmas.map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' })) }], language, level),
+      fillMeanings([{ name: '', words: lemmas.map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' })) }], language, levels[language] ?? 'comfortable'),
     )
     void Promise.all(filling).then((results) => {
       if (current) setCards(new Map(results.flatMap(([chapter]) => chapter?.words ?? []).map((card) => [keyOf(card), card])))
@@ -90,7 +96,7 @@ function useDictionaryCards(keys: string[], level: Level): Map<string, Card> {
     return () => {
       current = false
     }
-  }, [joined, level])
+  }, [joined, levels])
   return cards
 }
 

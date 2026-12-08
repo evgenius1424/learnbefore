@@ -383,6 +383,55 @@ textarea::placeholder {
   font-size: 18px;
 }
 
+.settings {
+  gap: 48px;
+}
+
+.settings .title {
+  margin-bottom: 0;
+}
+
+.settings section {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-heading {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.settings .level.compact {
+  width: auto;
+  height: auto;
+  padding: 8px 0 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.settings .level.compact:hover {
+  color: var(--ink);
+}
+
+.language-cue {
+  font-size: 13px;
+  color: var(--faint);
+}
+
 .problem {
   margin: 0;
   color: #f0b9a4;
@@ -1212,15 +1261,38 @@ a.round {
   font-size: 15px;
 }
 
-.sync-dialog {
-  gap: 20px;
-  padding: 28px 24px 24px;
-  background: var(--raised);
+.sync-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.sync-title {
-  font-size: 24px;
-  font-weight: 400;
+.sync-providers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.sync-email {
+  display: flex;
+  gap: 10px;
+}
+
+.sync-email .sync-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-email .primary {
+  padding: 12px 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .sync-providers {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sync-stack {

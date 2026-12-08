@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import type { Book, BookInfo, Card } from '../../books/model'
-import { keyOf, type WordState } from '../../words/record'
+import { languageNames } from '../../books/language'
+import { keyOf, sharedSpellings, type WordState } from '../../words/record'
 import { Headword } from '../parts'
 import { useAllBooks } from './Words'
 
@@ -25,6 +26,7 @@ export default function SearchDialog({
   const books = useAllBooks(shelf)
   useLockedPage(open)
   const cards = uniqueCards(books)
+  const shared = sharedSpellings(cards.values())
 
   const run = (value: string) => {
     setOpen(false)
@@ -66,6 +68,7 @@ export default function SearchDialog({
                     <span className="serif-item">
                       <Headword card={card} />
                     </span>
+                    {shared.has(card.lemma.toLowerCase()) && <span className="language-cue">{languageNames[card.language ?? 'en']}</span>}
                     <span className="search-meaning">{card.meaning}</span>
                     {words[keyOf(card)] === 'known' && <span className="search-state">Known</span>}
                   </CommandItem>
