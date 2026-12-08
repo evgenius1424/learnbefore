@@ -9,12 +9,13 @@ import { levelKey, loadSettings, saveSetting, type Levels } from './settings'
 import { changes } from '../lib/database'
 import { statesByKey, statesIn, withState, type WordRecord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
+import { afterReview } from '../words/review'
 
 type Screen =
   | { name: 'library' }
   | { name: 'add' }
   | { name: 'book'; id: string }
-  | { name: 'cards'; deck: Card[]; index: number; ending: string; back: Screen }
+  | { name: 'cards'; deck: Card[]; index: number; ending: string; back: Screen; review?: true }
   | { name: 'words' }
   | { name: 'settings' }
 
@@ -92,7 +93,22 @@ export function App() {
     showRecords(new Map(current).set(key, record))
     void localWords.put([record])
   }, [])
-  const learn = (deck: Card[], ending: string, back: Screen) => deck.length && setScreen({ name: 'cards', deck, index: 0, ending, back })
+  const recordReview = useCallback((read: string[], revealed: Set<string>) => {
+    const current = latestRecords.current ?? new Map<string, WordRecord>()
+    const now = Date.now()
+    const changed = read.flatMap((key) => {
+      const saved = current.get(key)
+      if (!saved || saved.deleted) return []
+      const reviewed = afterReview(saved, revealed.has(key), now)
+      return reviewed === saved ? [] : [reviewed]
+    })
+    if (!changed.length) return
+    const next = new Map(current)
+    for (const record of changed) next.set(record.key, record)
+    showRecords(next)
+    void localWords.put(changed)
+  }, [])
+  const learn = (deck: Card[], ending: string, back: Screen, review?: true) => deck.length && setScreen({ name: 'cards', deck, index: 0, ending, back, review })
   const openBook = (id: string) => {
     void loadBook(id)
     setScreen({ name: 'book', id })
@@ -192,6 +208,7 @@ export function App() {
               ending={screen.ending}
               words={words}
               markWord={markWord}
+              review={screen.review ? recordReview : undefined}
               move={(index) => showScreen({ ...screen, index })}
               close={() => setScreen(screen.back)}
             />
@@ -206,7 +223,14 @@ export function App() {
             />
           )}
           {screen.name === 'words' && (
-            <Words shelf={shelf} words={words} levels={levels} lastLanguage={lastLanguage} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />
+            <Words
+              shelf={shelf}
+              words={words}
+              records={records}
+              levels={levels}
+              lastLanguage={lastLanguage}
+              review={(deck) => learn(deck, 'Enjoy your reading', screen, true)}
+            />
           )}
         </Suspense>
         {searching !== undefined && (
