@@ -55,3 +55,12 @@ function rank(record: WordRecord): number {
   if (record.deleted) return 0
   return record.state === 'known' ? 2 : 1
 }
+
+export function sharedSpellings(words: Iterable<{ lemma: string; language?: Language }>): Set<string> {
+  const languages = new Map<string, Set<string>>()
+  for (const word of words) {
+    const spelling = word.lemma.toLowerCase()
+    languages.set(spelling, (languages.get(spelling) ?? new Set()).add(word.language ?? 'en'))
+  }
+  return new Set([...languages].filter(([, found]) => found.size > 1).map(([spelling]) => spelling))
+}

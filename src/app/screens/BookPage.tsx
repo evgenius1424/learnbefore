@@ -13,7 +13,9 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
 import { bookLanguage, nextSession } from '../../books/cards'
-import { cachedBook, loadBook } from '../../books/library'
+import { cachedBook, loadBook, loadText } from '../../books/library'
+import { languageNames } from '../../books/language'
+import type { Language } from '../../picker/lexicon'
 import type { Book, Card, Chapter } from '../../books/model'
 import { statesIn, wordKey, type WordState } from '../../words/record'
 import { Cover, DictionaryLink, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
@@ -23,16 +25,32 @@ export default function BookPage({
   words: allWords,
   markWord: markKey,
   learn,
+  opened,
+  readAs,
   remove,
 }: {
   id: string
   words: Record<string, WordState>
   markWord: (key: string, state: WordState | undefined) => void
   learn: (deck: Card[], ending: string) => void
+  opened: (language: Language) => void
+  readAs: (book: Book, language: Language) => Promise<Book | undefined>
   remove: () => void
 }) {
-  const book = useBook(id)
+  const [book, setBook] = useBook(id)
   const language = book ? bookLanguage(book) : 'en'
+  const [hasText, setHasText] = useState(false)
+  const [rereading, setRereading] = useState(false)
+  useEffect(() => {
+    let current = true
+    void loadText(id).then((text) => current && setHasText(Boolean(text)))
+    return () => {
+      current = false
+    }
+  }, [id])
+  useEffect(() => {
+    if (book) opened(language)
+  }, [book, language, opened])
   const words = useMemo(() => statesIn(allWords, language), [allWords, language])
   const markWord = useCallback((lemma: string, state: WordState | undefined) => markKey(wordKey(language, lemma), state), [markKey, language])
   const [peek] = useState(() => createPopoverController<string>())
@@ -89,6 +107,22 @@ export default function BookPage({
         >
           Learn the next words
         </button>
+        {hasText &&
+          otherLanguages(language).map((other) => (
+            <button
+              key={other}
+              className="quiet"
+              disabled={rereading}
+              onClick={() => {
+                setRereading(true)
+                void readAs(book, other)
+                  .then((updated) => updated && setBook(updated))
+                  .finally(() => setRereading(false))
+              }}
+            >
+              {rereading ? 'Reading…' : `Read as ${languageNames[other]}`}
+            </button>
+          ))}
         <AlertDialog>
           <AlertDialogTrigger className="quiet">Remove</AlertDialogTrigger>
           <AlertDialogContent className="rounded-3xl bg-card p-7">
@@ -247,7 +281,7 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
 const entering = new Set<string>()
 const stateLetter = { new: '-', seen: 's', known: 'k' } as const
 
-function useBook(id: string): Book | undefined {
+function useBook(id: string): [Book | undefined, (book: Book) => void] {
   const [book, setBook] = useState(() => cachedBook(id))
   useEffect(() => {
     let current = true
@@ -256,7 +290,11 @@ function useBook(id: string): Book | undefined {
       current = false
     }
   }, [id])
-  return book?.id === id ? book : cachedBook(id)
+  return [book?.id === id ? book : cachedBook(id), setBook]
+}
+
+function otherLanguages(language: Language): Language[] {
+  return (Object.keys(languageNames) as Language[]).filter((other) => other !== language)
 }
 
 function useLongPress(hold: (chip: HTMLElement) => void) {

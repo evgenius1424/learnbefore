@@ -1,10 +1,11 @@
 import { createElement, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { loadBook, loadShelf, removeBook, saveBook } from '../books/library'
-import type { BookInfo, Card } from '../books/model'
-import { warmPicker } from '../books/picking'
+import { loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
+import type { Book, BookInfo, Card } from '../books/model'
+import { pickChapters, warmPicker } from '../books/picking'
+import type { Language } from '../picker/lexicon'
 import type { Level } from '../picker/picker'
 import { Library } from './screens/Library'
-import { loadSettings, saveSetting } from './settings'
+import { levelKey, loadSettings, saveSetting, type Levels } from './settings'
 import { changes } from '../lib/database'
 import { statesByKey, statesIn, withState, type WordRecord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
@@ -22,7 +23,8 @@ export function App() {
   const [records, setRecords] = useState<Map<string, WordRecord>>()
   const latestRecords = useRef(records)
   const words = useMemo(() => statesByKey(records?.values() ?? []), [records])
-  const [level, showLevel] = useState<Level>()
+  const [levels, showLevels] = useState<Levels>()
+  const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
   const [syncing, setSyncing] = useState<boolean>()
   const [account, setAccount] = useState<string>()
@@ -32,9 +34,14 @@ export function App() {
     setRecords(next)
   }
 
-  const setLevel = useCallback((next: Level) => {
-    showLevel(next)
-    void saveSetting('level', next)
+  const setLevel = useCallback((language: Language, next: Level) => {
+    showLevels((current) => ({ ...current, [language]: next }))
+    void saveSetting(levelKey(language), next)
+  }, [])
+
+  const readIn = useCallback((language: Language) => {
+    setLastLanguage(language)
+    localStorage.setItem(lastLanguageKey, language)
   }, [])
 
   useEffect(() => {
@@ -45,8 +52,16 @@ export function App() {
         () => showRecords(new Map()),
       )
       loadSettings().then(
-        (settings) => showLevel((settings.get('level')?.value as Level | undefined) ?? 'comfortable'),
-        () => showLevel('comfortable'),
+        (settings) =>
+          showLevels(
+            Object.fromEntries(
+              languages.flatMap((language) => {
+                const value = settings.get(levelKey(language))?.value as Level | undefined
+                return value ? [[language, value]] : []
+              }),
+            ),
+          ),
+        () => showLevels({}),
       )
     }
     loadAll()
@@ -81,8 +96,27 @@ export function App() {
     void loadBook(id)
     setScreen({ name: 'book', id })
   }
+  const known = (language: Language) => {
+    const states = statesIn(words, language)
+    return Object.keys(states).filter((lemma) => states[lemma] === 'known')
+  }
+  const readAs = async (book: Book, language: Language) => {
+    const text = await loadText(book.id)
+    if (!text) return undefined
+    const level = levels?.[language] ?? 'comfortable'
+    const chapters = await pickChapters(text, language, level, known(language), () => {})
+    const updated = { ...book, language, level, chapters }
+    await saveBook(updated)
+    setShelf((current) => current?.map((info) => (info.id === book.id ? { ...info, language, level } : info)))
+    readIn(language)
+    return updated
+  }
 
-  if (!shelf || !records || !level) return null
+  if (!shelf || !records || !levels) return null
+  const readLanguages = languages.filter(
+    (language) =>
+      levels[language] || shelf.some((book) => (book.language ?? 'en') === language) || Object.keys(words).some((key) => key.startsWith(`${language}:`)),
+  )
   return (
     <div className="app">
       <header className="top">
@@ -126,13 +160,13 @@ export function App() {
           )}
           {screen.name === 'add' && (
             <AddBook
-              level={level}
+              levels={levels}
+              languages={readLanguages.length ? readLanguages : [lastLanguage]}
+              lastLanguage={lastLanguage}
               setLevel={setLevel}
-              known={(language) => {
-                const states = statesIn(words, language)
-                return Object.keys(states).filter((lemma) => states[lemma] === 'known')
-              }}
+              known={known}
               added={async (book) => {
+                readIn(book.language ?? 'en')
                 await saveBook(book)
                 setShelf((current) => [book, ...(current ?? [])])
                 setScreen({ name: 'book', id: book.id })
@@ -145,6 +179,8 @@ export function App() {
               words={words}
               markWord={markWord}
               learn={(deck, ending) => learn(deck, ending, screen)}
+              opened={readIn}
+              readAs={readAs}
               remove={() => {
                 void removeBook(screen.id)
                 setShelf((current) => current?.filter((book) => book.id !== screen.id))
@@ -163,7 +199,9 @@ export function App() {
               close={() => setScreen(screen.back)}
             />
           )}
-          {screen.name === 'words' && <Words shelf={shelf} words={words} level={level} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />}
+          {screen.name === 'words' && (
+            <Words shelf={shelf} words={words} levels={levels} lastLanguage={lastLanguage} review={(deck) => learn(deck, 'Enjoy your reading', screen)} />
+          )}
         </Suspense>
         {searching !== undefined && (
           <Suspense fallback={null}>
@@ -187,6 +225,9 @@ export function App() {
     </div>
   )
 }
+
+const languages: Language[] = ['en', 'de']
+const lastLanguageKey = 'learnbefore.lastLanguage'
 
 const syncAvailable = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
 let connecting: Promise<unknown> | undefined

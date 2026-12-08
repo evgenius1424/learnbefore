@@ -3,7 +3,8 @@ import initSqlJs from 'sql.js'
 import { Lexicon } from '../src/picker/lexicon'
 import { pickWords } from '../src/picker/picker'
 import { tokenize } from '../src/picker/tokens'
-import { detectLanguage } from '../src/books/language'
+import { detectLanguage, isForeign, withoutForeignSentences } from '../src/books/language'
+import { sharedSpellings } from '../src/words/record'
 
 test('finds nouns through lowercase forms and keeps their case', () => {
   const [entry] = lexicon.entries('dämmerungen')
@@ -122,3 +123,30 @@ async function makeLexicon(): Promise<Lexicon> {
     frequency: 'stücke',
   })
 }
+
+test('names other languages instead of guessing English', () => {
+  expect(
+    detectLanguage({
+      title: '',
+      chapters: [{ name: '', text: 'Elle marchait lentement le long de la route et pensait à la lettre qui était dans sa poche.' }],
+    }),
+  ).toBe('other')
+  expect(detectLanguage({ title: '', chapters: [{ name: '', text: 'Der Vorleser' }] })).toBeUndefined()
+})
+
+test('skips sentences in another language', () => {
+  const text = 'He sang quietly to himself. „Ich weiß nicht, was soll es bedeuten, dass ich so traurig bin.“ Then he stopped.'
+  expect(withoutForeignSentences(text, 'en')).not.toContain('traurig')
+  expect(withoutForeignSentences(text, 'en')).toContain('Then he stopped.')
+  expect(isForeign('Gift, he said.', 'en')).toBe(false)
+})
+
+test('marks only words spelled the same in two languages', () => {
+  expect(
+    sharedSpellings([
+      { lemma: 'Gift', language: 'de' },
+      { lemma: 'gift', language: 'en' },
+      { lemma: 'wistful', language: 'en' },
+    ]),
+  ).toEqual(new Set(['gift']))
+})

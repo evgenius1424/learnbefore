@@ -2,7 +2,7 @@ export const changes = new EventTarget()
 
 export function database(): Promise<IDBDatabase> {
   opened ??= new Promise((resolve, reject) => {
-    const open = indexedDB.open('learnbefore', 3)
+    const open = indexedDB.open('learnbefore', 4)
     open.onupgradeneeded = () => {
       for (const [name, keyPath] of stores) {
         if (!open.result.objectStoreNames.contains(name)) open.result.createObjectStore(name, { keyPath })
@@ -43,6 +43,7 @@ const stores = [
   ['settings', 'key'],
   ['outbox', 'id'],
   ['extras', 'id'],
+  ['texts', 'id'],
 ] as const
 
 let opened: Promise<IDBDatabase> | undefined
