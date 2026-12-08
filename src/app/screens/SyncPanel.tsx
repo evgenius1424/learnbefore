@@ -89,26 +89,30 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
       ) : (
         <div className="sync-stack">
           <p className="muted">Keep your books and words on every device.</p>
-          <button className="ghost" disabled={busy} onClick={() => oauth('apple')}>
-            Continue with Apple
-          </button>
-          <button className="ghost" disabled={busy} onClick={() => oauth('google')}>
-            Continue with Google
-          </button>
-          <form className="sync-stack" onSubmit={submitEmail}>
+          <div className="sync-providers">
+            <button className="ghost" disabled={busy} onClick={() => oauth('apple')}>
+              Continue with Apple
+            </button>
+            <button className="ghost" disabled={busy} onClick={() => oauth('google')}>
+              Continue with Google
+            </button>
+          </div>
+          <form className="sync-email" onSubmit={submitEmail}>
             <input
               className="sync-input"
               type="email"
               autoComplete="email"
-              placeholder="Email"
+              placeholder="Or your email"
               aria-label="Email"
               required
               value={address}
               onChange={(event) => setAddress(event.target.value)}
             />
-            <button className="primary" disabled={busy || !address.includes('@')}>
-              Send a code
-            </button>
+            {address.includes('@') && (
+              <button className="primary" disabled={busy}>
+                Send a code
+              </button>
+            )}
           </form>
         </div>
       )}
