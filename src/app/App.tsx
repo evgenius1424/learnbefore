@@ -1,4 +1,4 @@
-import { createElement, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { createElement, lazy, startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
 import type { Book, BookInfo, Card } from '../books/model'
 import { pickChapters, warmPicker } from '../books/picking'
@@ -19,7 +19,8 @@ type Screen =
   | { name: 'settings' }
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>({ name: 'library' })
+  const [screen, showScreen] = useState<Screen>({ name: 'library' })
+  const setScreen = (next: Screen) => startTransition(() => showScreen(next))
   const [shelf, setShelf] = useState<BookInfo[]>()
   const [records, setRecords] = useState<Map<string, WordRecord>>()
   const latestRecords = useRef(records)
@@ -67,8 +68,8 @@ export function App() {
     loadAll()
     changes.addEventListener('synced', loadAll)
     if (syncAvailable && signedInBefore()) void connectAccount(setAccount)
+    for (const load of screens) void load()
     whenIdle(() => {
-      for (const load of screens) void load()
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
     })
     const onKey = (event: KeyboardEvent) => {
@@ -191,7 +192,7 @@ export function App() {
               ending={screen.ending}
               words={words}
               markWord={markWord}
-              move={(index) => setScreen({ ...screen, index })}
+              move={(index) => showScreen({ ...screen, index })}
               close={() => setScreen(screen.back)}
             />
           )}
@@ -248,7 +249,7 @@ const [Cards, loadCards] = preloadable(() => import('./screens/Cards'))
 const [Words, loadWords] = preloadable(() => import('./screens/Words'))
 const [SearchDialog, loadSearch] = preloadable(() => import('./screens/SearchDialog'))
 const [Settings, loadSettingsScreen] = preloadable(() => import('./screens/Settings'))
-const screens = [loadBookPage, loadAddBook, loadCards, loadWords, loadSearch]
+const screens = [loadAddBook, loadBookPage, loadCards, loadWords, loadSearch, loadSettingsScreen]
 
 function preloadable<P extends object>(load: () => Promise<{ default: ComponentType<P> }>): [ComponentType<P>, () => Promise<unknown>] {
   let loaded: ComponentType<P> | undefined
