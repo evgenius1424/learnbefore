@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { continueWith, deleteAccount, sendCode, signOut, verifyCode, type Provider } from '../../sync/account'
+import type { Provider } from '../../sync/account'
 
 export default function SyncPanel({ email }: { email: string | undefined }) {
   const [address, setAddress] = useState('')
@@ -24,7 +24,7 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
   const submitEmail = (event: FormEvent) => {
     event.preventDefault()
     void attempt(async () => {
-      await sendCode(address.trim())
+      await (await account()).sendCode(address.trim())
       setSent(true)
     })
   }
@@ -32,13 +32,13 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
   const submitCode = (event: FormEvent) => {
     event.preventDefault()
     void attempt(async () => {
-      await verifyCode(address.trim(), code.trim())
+      await (await account()).verifyCode(address.trim(), code.trim())
       setSent(false)
       setCode('')
     })
   }
 
-  const oauth = (provider: Provider) => void attempt(() => continueWith(provider))
+  const oauth = (provider: Provider) => void attempt(async () => (await account()).continueWith(provider))
 
   return (
     <div className="sync-panel">
@@ -48,7 +48,7 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
           {confirmingDelete ? (
             <>
               <p>Delete the account and everything synced to it? This device keeps its books and words.</p>
-              <button className="primary" disabled={busy} onClick={() => void attempt(deleteAccount)}>
+              <button className="primary" disabled={busy} onClick={() => void attempt(async () => (await account()).deleteAccount())}>
                 Delete account
               </button>
               <button className="quiet" onClick={() => setConfirmingDelete(false)}>
@@ -57,7 +57,7 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
             </>
           ) : (
             <>
-              <button className="ghost" disabled={busy} onClick={() => void attempt(signOut)}>
+              <button className="ghost" disabled={busy} onClick={() => void attempt(async () => (await account()).signOut())}>
                 Sign out
               </button>
               <button className="quiet" onClick={() => setConfirmingDelete(true)}>
@@ -119,6 +119,10 @@ export default function SyncPanel({ email }: { email: string | undefined }) {
       {error && <p className="sync-error small">{error}</p>}
     </div>
   )
+}
+
+function account() {
+  return import('../../sync/account')
 }
 
 function message(failure: unknown): string {

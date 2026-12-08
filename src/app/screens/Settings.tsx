@@ -1,9 +1,9 @@
-import { lazy, Suspense } from 'react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { languageNames } from '../../books/language'
 import type { Language } from '../../picker/lexicon'
 import type { Level } from '../../picker/picker'
 import type { Levels } from '../settings'
+import SyncPanel from './SyncPanel'
 
 export default function Settings({
   languages,
@@ -44,16 +44,12 @@ export default function Settings({
       {sync && (
         <section>
           <h2 className="settings-heading">Sync</h2>
-          <Suspense fallback={null}>
-            <SyncPanel email={email} />
-          </Suspense>
+          <SyncPanel email={email} />
         </section>
       )}
     </div>
   )
 }
-
-const SyncPanel = lazy(() => import('./SyncPanel'))
 
 const levelChoices = [
   { value: 'gettingBy', label: 'I get by' },

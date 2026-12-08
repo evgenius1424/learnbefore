@@ -28,7 +28,7 @@ export function App() {
   const [levels, showLevels] = useState<Levels>()
   const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
-  const [account, setAccount] = useState<string>()
+  const [account, setAccount] = useState<string | undefined>(storedEmail)
 
   const showRecords = (next: Map<string, WordRecord>) => {
     latestRecords.current = next
@@ -240,7 +240,22 @@ function connectAccount(show: (email: string | undefined) => void) {
 
 function signedInBefore() {
   if (new URLSearchParams(location.search).has('code')) return true
-  return Object.keys(localStorage).some((key) => key.startsWith('sb-') && key.endsWith('-auth-token'))
+  return storedSessionKey() !== undefined
+}
+
+function storedEmail(): string | undefined {
+  const key = storedSessionKey()
+  if (!syncAvailable || !key) return undefined
+  try {
+    const session = JSON.parse(localStorage.getItem(key) ?? 'null') as { user?: { email?: string } } | null
+    return session?.user ? (session.user.email ?? '') : undefined
+  } catch {
+    return undefined
+  }
+}
+
+function storedSessionKey() {
+  return Object.keys(localStorage).find((key) => key.startsWith('sb-') && key.endsWith('-auth-token'))
 }
 
 const [AddBook, loadAddBook] = preloadable(() => import('./screens/AddBook'))
