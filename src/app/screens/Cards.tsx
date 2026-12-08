@@ -1,8 +1,8 @@
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import type { Card } from '../../books/model'
 import { keyOf, type WordState } from '../../words/record'
-import { ChevronIcon, CloseIcon, DictionaryLink, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { ChevronIcon, CloseIcon, DictionaryLink, EyeIcon, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
 
 const GAP = 24
 const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
@@ -13,6 +13,7 @@ export default function Cards({
   ending,
   words,
   markWord,
+  review,
   move,
   close,
 }: {
@@ -21,15 +22,34 @@ export default function Cards({
   ending: string
   words: Record<string, WordState>
   markWord: (key: string, state: WordState | undefined) => void
+  review?: (read: string[], revealed: Set<string>) => void
   move: (index: number) => void
   close: () => void
 }) {
   const card = deck[index]
   const single = deck.length === 1
   const track = useRef<HTMLDivElement>(null)
+  const [revealed, setRevealed] = useState(new Set<string>())
+  const read = useRef(new Set<string>())
+  const reviewed = useRef({ review, revealed })
+  useEffect(() => {
+    reviewed.current = { review, revealed }
+  })
+
+  useEffect(
+    () => () => {
+      const { review, revealed } = reviewed.current
+      if (review && read.current.size) review([...read.current], revealed)
+      read.current = new Set()
+    },
+    [],
+  )
 
   const commit = (next: number) => {
-    if (card && next > index && !words[keyOf(card)]) markWord(keyOf(card), 'seen')
+    if (card && next > index) {
+      read.current.add(keyOf(card))
+      if (!words[keyOf(card)]) markWord(keyOf(card), 'seen')
+    }
     move(next)
   }
 
@@ -86,7 +106,13 @@ export default function Cards({
                 style={{ transform: `translateX(calc(${offset} * (100% + ${GAP}px)))` }}
               >
                 {item ? (
-                  <CardFace card={item} known={words[keyOf(item)] === 'known'} toggleKnown={() => know(keyOf(item))} />
+                  <CardFace
+                    card={item}
+                    known={words[keyOf(item)] === 'known'}
+                    toggleKnown={() => know(keyOf(item))}
+                    hidden={Boolean(review) && !revealed.has(keyOf(item))}
+                    reveal={() => setRevealed((current) => new Set(current).add(keyOf(item)))}
+                  />
                 ) : (
                   <div className="finished">
                     <p>{ending}</p>
@@ -114,7 +140,7 @@ export default function Cards({
   )
 }
 
-function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; toggleKnown: () => void }) {
+function CardFace({ card, known, toggleKnown, hidden, reveal }: { card: Card; known: boolean; toggleKnown: () => void; hidden: boolean; reveal: () => void }) {
   const [meaning, others, choose] = useMeaning(card)
   return (
     <article className="card">
@@ -128,9 +154,18 @@ function CardFace({ card, known, toggleKnown }: { card: Card; known: boolean; to
         <DictionaryLink lemma={card.lemma} className="round" />
       </div>
       {card.ipa && <span className="muted ipa">/{readable(card.ipa)}/</span>}
-      <p className="meaning">{meaning.meaning}</p>
-      {meaning.example && <p className="example">{highlighted(meaning.example, card)}</p>}
-      <OtherMeanings others={others} choose={choose} className="also" />
+      {hidden ? (
+        <button className="reveal" onClick={reveal}>
+          <EyeIcon />
+          Reveal the meaning
+        </button>
+      ) : (
+        <>
+          <p className="meaning">{meaning.meaning}</p>
+          {meaning.example && <p className="example">{highlighted(meaning.example, card)}</p>}
+          <OtherMeanings others={others} choose={choose} className="also" />
+        </>
+      )}
       <div className="spacer" />
       <button className={known ? 'quiet known' : 'quiet'} onClick={toggleKnown}>
         {known ? 'Known' : 'I know this one'}

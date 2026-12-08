@@ -4,19 +4,22 @@ import { fillMeanings } from '../../books/picking'
 import type { Book, BookInfo, Card } from '../../books/model'
 import type { Language } from '../../picker/lexicon'
 import { languageNames } from '../../books/language'
-import { keyOf, sharedSpellings, type WordState } from '../../words/record'
+import { keyOf, sharedSpellings, type WordRecord, type WordState } from '../../words/record'
+import { reviewDeck } from '../../words/review'
 import type { Levels } from '../settings'
 import { Headword } from '../parts'
 
 export default function Words({
   shelf,
   words,
+  records,
   levels,
   lastLanguage,
   review,
 }: {
   shelf: BookInfo[]
   words: Record<string, WordState>
+  records: Map<string, WordRecord>
   levels: Levels
   lastLanguage: Language
   review: (deck: Card[]) => void
@@ -32,15 +35,18 @@ export default function Words({
   const missing = Object.keys(words).filter((key) => !cards.has(key))
   const filled = useDictionaryCards(books.length > 0 || shelf.length === 0 ? missing : [], levels)
   const list = [...cards.values(), ...missing.flatMap((key) => filled.get(key) ?? [])]
-  const unsure = list.filter((card) => words[keyOf(card)] === 'seen')
+  const byKey = new Map(list.map((card) => [keyOf(card), card]))
+  const deck = reviewDeck(
+    [...records.values()].filter((record) => byKey.has(record.key)),
+    lastLanguage,
+  )
   const shared = sharedSpellings(list)
-  const reviewLanguage = unsure.some((card) => (card.language ?? 'en') === lastLanguage) ? lastLanguage : (unsure[0]?.language ?? 'en')
   return (
     <>
       <div className="words-head">
         <h1 className="title">Your words</h1>
-        {unsure.length > 0 && (
-          <button className="ghost" onClick={() => review(shuffled(unsure.filter((card) => (card.language ?? 'en') === reviewLanguage)).slice(0, 15))}>
+        {deck && (
+          <button className="ghost" onClick={() => review(deck.keys.flatMap((key) => byKey.get(key) ?? []))}>
             Worth another look
           </button>
         )}
@@ -98,8 +104,4 @@ function useDictionaryCards(keys: string[], levels: Levels): Map<string, Card> {
     }
   }, [joined, levels])
   return cards
-}
-
-function shuffled<T>(items: T[]): T[] {
-  return [...items].sort(() => Math.random() - 0.5)
 }
