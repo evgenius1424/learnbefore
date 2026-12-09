@@ -94,7 +94,7 @@ export default function BookPage({
         <div className="cover-large">
           <Cover title={book.title} />
         </div>
-        {book.chapters.length > 0 && (
+        {book.chapters.some((chapter) => chapter.words.length) && (
           <button
             className="primary"
             onClick={() =>
@@ -142,18 +142,20 @@ export default function BookPage({
         </AlertDialog>
       </aside>
       <div className="chapters">
-        {book.chapters.length === 0 && <p className="all-known">Nothing needs preparation here</p>}
-        {book.chapters.map((chapter, index) => (
-          <ChapterSection
-            key={index}
-            chapter={chapter}
-            states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')}
-            current={current && chapter.words.some((card) => card.lemma === current) ? current : undefined}
-            know={know}
-            show={show}
-            learn={learnChapter}
-          />
-        ))}
+        {!book.chapters.some((chapter) => chapter.words.length) && <p className="all-known">Nothing needs preparation here</p>}
+        {book.chapters
+          .filter((chapter) => chapter.words.length)
+          .map((chapter, index) => (
+            <ChapterSection
+              key={index}
+              chapter={chapter}
+              states={chapter.words.map((card) => stateLetter[words[card.lemma] ?? 'new']).join('')}
+              current={current && chapter.words.some((card) => card.lemma === current) ? current : undefined}
+              know={know}
+              show={show}
+              learn={learnChapter}
+            />
+          ))}
       </div>
       <Popover
         controller={peek}

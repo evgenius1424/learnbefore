@@ -19,6 +19,7 @@ export interface Card extends CardSense {
 export interface Chapter {
   name: string
   words: Card[]
+  unknown?: { lemma: string; surface: string; partOfSpeech: string }[]
 }
 
 export interface BookInfo {

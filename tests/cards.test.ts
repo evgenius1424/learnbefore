@@ -15,12 +15,15 @@ test('a book goes over the wire as words only and comes back with meanings from 
   expect(card.meaning).toBe(entry.senses.find((sense) => sense.partOfSpeech === 'verb')!.meaning)
 })
 
-test('full cards from older apps are kept as they are and unknown words are dropped', () => {
+test('full cards from older apps are kept as they are and words missing from the dictionary stay in the book', () => {
   const full = { lemma: 'trudge', surface: 'trudged', ipa: '', partOfSpeech: 'verb', meaning: 'walk slowly', example: '' }
-  const chapters = [{ name: 'one', words: [full, { lemma: 'zzqx', surface: 'zzqx', partOfSpeech: 'noun' }] }]
+  const missing = { lemma: 'zzqx', surface: 'zzqx', partOfSpeech: 'noun' }
+  const chapters = [{ name: 'one', words: [full, missing] }]
 
   expect(needsSenses([{ name: 'one', words: [full] }])).toBe(false)
-  expect(withSenses(lexicon, 'comfortable', chapters)[0].words).toEqual([full])
+  const [chapter] = withSenses(lexicon, 'comfortable', chapters)
+  expect(chapter.words).toEqual([full])
+  expect(toWire([chapter])[0].words).toEqual([{ lemma: 'trudge', surface: 'trudged', partOfSpeech: 'verb' }, missing])
 })
 
 test('books keep every word worth a card but rank plain single words first when a chapter has too many', () => {
