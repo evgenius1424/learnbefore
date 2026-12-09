@@ -40,6 +40,10 @@ _Avoid_: library, shelf, collection
 Reading a file or pasted text, detecting its book language and picking words in every chapter. A book with nothing to learn is still added.
 _Avoid_: import, upload, prepare
 
+**Picked words**:
+A book's words as its pick chose them: lemma, surface form and part of speech per chapter, in reading order. Only these sync; each device makes the cards from its own lexicon.
+_Avoid_: wire cards, word list
+
 **Read as**:
 Picking a book's words again in another book language when detection got it wrong. The book keeps its old words until the new pick is saved.
 _Avoid_: reread, re-pick, switch language
@@ -148,4 +152,5 @@ _Avoid_: overdue, scheduled
 - "Level" alone meant both the comfort level and a sense's CEFR level. Resolved: the reader's is **Comfort level** (`ComfortLevel`); CEFR stays a lexicon detail.
 - "Word record" and "collected word" named the same stored word. Resolved: **Collected word** (`CollectedWord`); "record" is only the sync row (`SyncRecord`).
 - "Reread" and "Read as" named the same action. Resolved: **Read as** (`readAs`).
+- `WireChapter` and `WireCard` are the synced shape of **Picked words**; `Chapter` and `Card` are the cards made from them.
 - Settings shows comfort levels under "Reading level"; that is UI copy for **Comfort level**, not a separate concept.
