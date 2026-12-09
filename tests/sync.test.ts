@@ -122,6 +122,28 @@ test('signing out keeps local data and forgets the outbox and cursor', async () 
   expect(await phone.words.all()).toHaveLength(1)
 })
 
+test('a sync still in flight at sign-out changes nothing afterwards', async () => {
+  const server = fakeServer()
+  await server.remote.push([{ kind: 'word', key: 'en:trudge', data: { lemma: 'trudge', language: 'en', state: 'seen', date: 1, box: 0 }, updatedAt: 1 }])
+  const phone = await device()
+  let release = () => {}
+  const pull = server.remote.pull
+  server.remote.pull = async (after, max) => {
+    await new Promise<void>((resolve) => (release = resolve))
+    return pull(after, max)
+  }
+  const sync = phone.startSync(server.remote, 'phone', { delay: 5 })
+  await new Promise((resolve) => setTimeout(resolve, 20))
+
+  sync.stop()
+  await phone.signedOut('phone')
+  release()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+
+  expect(await phone.words.all()).toEqual([])
+  expect(localStorage.getItem('learnbefore.sync.v2.phone')).toBeNull()
+})
+
 afterEach(() => {
   for (const sync of running.splice(0)) sync.stop()
   localStorage.clear()
