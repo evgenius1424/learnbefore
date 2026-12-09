@@ -3,14 +3,14 @@ import 'fake-indexeddb/auto'
 import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, expect, test, vi } from 'vite-plus/test'
 import type { WireChapter } from '../src/books/cards'
-import type { Level } from '../src/picker/picker'
+import type { ComfortLevel } from '../src/picker/picker'
 import type { Remote, Stamped, Sync } from '../src/sync/engine'
 import type { SyncRecord } from '../src/sync/local'
-import { merge, type WordRecord } from '../src/words/record'
+import { merge, type CollectedWord } from '../src/words/record'
 
 vi.mock('../src/books/picking', async () => {
-  const [{ withMeanings }, { lexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
-  return { fillMeanings: async (chapters: WireChapter[], level: Level) => withMeanings(lexicon, level, chapters) }
+  const [{ withSenses }, { lexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
+  return { fillSenses: async (chapters: WireChapter[], level: ComfortLevel) => withSenses(lexicon, level, chapters) }
 })
 
 test('changes made offline wait in the outbox and go out once online', async () => {
@@ -137,7 +137,7 @@ async function device() {
     import('../src/sync/local'),
     import('../src/words/store'),
     import('../src/words/record'),
-    import('../src/books/library'),
+    import('../src/books/shelf'),
     import('../src/app/settings'),
   ])
   return {
@@ -197,7 +197,7 @@ function fakeServer() {
 
 function mergeWords(stored: SyncRecord, incoming: SyncRecord): SyncRecord {
   const word = (record: SyncRecord) =>
-    ({ ...(record.data as object), key: record.key, updatedAt: record.updatedAt, ...(record.deleted ? { deleted: true } : {}) }) as WordRecord
+    ({ ...(record.data as object), key: record.key, updatedAt: record.updatedAt, ...(record.deleted ? { deleted: true } : {}) }) as CollectedWord
   const { key, updatedAt, deleted, ...data } = merge(word(stored), word(incoming))
   return { kind: 'word', key, data, updatedAt, deleted: Boolean(deleted) }
 }
