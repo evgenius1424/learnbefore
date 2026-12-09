@@ -26,6 +26,12 @@ export interface Entry {
   senses: Sense[]
 }
 
+export interface GermanContextRule {
+  kind: string
+  token: string
+  sensePosition: number
+}
+
 export interface PhrasePattern {
   words: string[]
   isSeparable: boolean
@@ -49,6 +55,7 @@ export class Lexicon {
   private readonly byLemma = new Map<string, Entry>()
   private readonly byForm = new Map<string, Entry[]>()
   private readonly phrasesByFirstWord = new Map<string, PhrasePattern[]>()
+  private readonly germanRulesByEntry = new Map<number, GermanContextRule[]>()
   private readonly skips: Set<string>
   private readonly stopWords: Set<string>
   private readonly frequentWords: Set<string>
@@ -104,6 +111,15 @@ export class Lexicon {
     this.skips = new Set(rows('SELECT word FROM skips').map(([word]) => String(word)))
     this.stopWords = new Set(lines(files.stopWords))
     this.frequentWords = new Set(lines(files.frequency ?? ''))
+    // Older bundled dictionaries do not have this optional table.
+    if (rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'german_context_rules'").length) {
+      for (const [entryId, kind, token, sensePosition] of rows('SELECT entry_id, kind, token, sense_position FROM german_context_rules')) {
+        const id = Number(entryId)
+        const rules = this.germanRulesByEntry.get(id) ?? []
+        rules.push({ kind: String(kind), token: String(token), sensePosition: Number(sensePosition) })
+        this.germanRulesByEntry.set(id, rules)
+      }
+    }
     db.close()
     for (const entry of this.byId.values()) {
       if (!entry.isPhrase) continue
@@ -140,6 +156,10 @@ export class Lexicon {
 
   isFrequent(word: string): boolean {
     return this.frequentWords.has(word)
+  }
+
+  germanRules(entry: Entry): GermanContextRule[] {
+    return this.germanRulesByEntry.get(entry.id) ?? []
   }
 
   phrases(firstWord: string): PhrasePattern[] {
