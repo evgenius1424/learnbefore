@@ -7,7 +7,7 @@ root="$(dirname "$(dirname "$here")")"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
-for file in Lexicon/Lexicon.swift Lexicon/LexiconPicker.swift Words/Inflections.swift Words/PageTokens.swift Words/WordList.swift Reading/PageText.swift; do
+for file in Lexicon/Lexicon.swift Lexicon/LexiconPicker.swift Words/Inflections.swift Words/PageTokens.swift Words/WordList.swift Reading/PageText.swift Reading/TextLanguage.swift; do
   cp "$ios/Learnbefore/$file" "$build/"
 done
 sed -i '' 's/static let maximumWords = 15/static var maximumWords: Int { harnessLimit }/' "$build/LexiconPicker.swift"
