@@ -1,17 +1,17 @@
-import { otherMeanings, withMeanings, type WireChapter } from '../books/cards'
+import { otherSenses, withSenses, type WireChapter } from '../books/cards'
 import type { Card, Chapter } from '../books/model'
 import type { ChapterText } from '../books/importing'
 import initSqlJs from 'sql.js'
 import wasm from 'sql.js/dist/sql-wasm.wasm?url'
 import { Lexicon, type Language } from './lexicon'
-import { chapterWordLimit, pickWords, type Level, type PickedWord } from './picker'
+import { chapterWordLimit, pickWords, type ComfortLevel, type SessionWord } from './picker'
 import { tokenize } from './tokens'
 import { withoutForeignSentences } from '../books/language'
 
 export type PickRequest =
-  | { id: number; chapters: ChapterText[]; language: Language; level: Level; known: string[] }
+  | { id: number; chapters: ChapterText[]; language: Language; level: ComfortLevel; known: string[] }
   | { id: number; warm: true }
-  | { id: number; fill: WireChapter[]; language: Language; level: Level }
+  | { id: number; fill: WireChapter[]; language: Language; level: ComfortLevel }
 
 export type PickEvent = { id: number } & (
   | { type: 'chapter'; index: number; words: Card[] }
@@ -31,7 +31,7 @@ self.onmessage = async ({ data }: MessageEvent<PickRequest>) => {
       return post({ id: data.id, type: 'done' })
     }
     if ('fill' in data) {
-      post({ id: data.id, type: 'filled', chapters: withMeanings(loaded, data.level, data.fill) })
+      post({ id: data.id, type: 'filled', chapters: withSenses(loaded, data.level, data.fill) })
       return post({ id: data.id, type: 'done' })
     }
     const excluding = new Set(data.known)
@@ -70,7 +70,7 @@ function post(event: PickEvent) {
   self.postMessage(event)
 }
 
-function card(word: PickedWord, language: Language): Card {
+function card(word: SessionWord, language: Language): Card {
   const [sense, ...others] = word.meanings
   return {
     lemma: word.lemma,
@@ -81,6 +81,6 @@ function card(word: PickedWord, language: Language): Card {
     partOfSpeech: sense?.partOfSpeech ?? '',
     meaning: sense?.meaning ?? '',
     example: sense?.example ?? '',
-    also: others.slice(0, otherMeanings).map((other) => ({ partOfSpeech: other.partOfSpeech, meaning: other.meaning, example: other.example })),
+    also: others.slice(0, otherSenses).map((other) => ({ partOfSpeech: other.partOfSpeech, meaning: other.meaning, example: other.example })),
   }
 }

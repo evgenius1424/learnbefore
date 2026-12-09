@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test'
-import { withState, type WordRecord } from '../src/words/record'
+import { withState, type CollectedWord } from '../src/words/record'
 import { afterReview, gaps, isDue, pickReview, reviewDeck } from '../src/words/review'
 
 const day = 24 * 60 * 60 * 1000
@@ -92,7 +92,7 @@ function word(
     state = 'seen',
     language = 'en',
   }: { daysAgo?: number; box?: number; reviewedDaysAgo?: number; state?: 'seen' | 'known'; language?: string },
-): WordRecord {
+): CollectedWord {
   const record = { ...withState(undefined, `${language}:${lemma}`, state, now - daysAgo * day), box }
   return reviewedDaysAgo === undefined ? record : { ...record, reviewedAt: now - reviewedDaysAgo * day }
 }

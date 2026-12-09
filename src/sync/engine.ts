@@ -57,6 +57,7 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
       const batch = (await queued()).slice(0, batchSize)
       if (!batch.length) return
       const merged = await remote.push(await outgoing(batch))
+      live()
       await receive(merged)
       await settle(batch)
       if (batch.length < batchSize) return
@@ -67,12 +68,18 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
     let after = Number(localStorage.getItem(cursor) ?? 0)
     for (;;) {
       const rows = await remote.pull(after, pageSize)
+      live()
       if (!rows.length) return
       await receive(rows)
+      live()
       after = rows.at(-1)!.seq
       localStorage.setItem(cursor, String(after))
       if (rows.length < pageSize) return
     }
+  }
+
+  const live = () => {
+    if (stopped) throw new Error('sync stopped')
   }
 
   const onQueued = () => schedule(delay)

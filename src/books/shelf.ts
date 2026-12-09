@@ -47,6 +47,11 @@ export async function saveBook(book: Book): Promise<void> {
   )
 }
 
+export async function bookVersion(id: string): Promise<number | undefined> {
+  const stored = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id))
+  return stored && !stored.deleted ? (stored.updatedAt ?? stored.added) : undefined
+}
+
 export function saveText(id: string, text: BookText): Promise<void> {
   return write(['texts'], (transaction) => transaction.objectStore('texts').put({ id, text }))
 }

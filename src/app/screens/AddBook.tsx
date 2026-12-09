@@ -1,25 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Textarea } from '@ui-sdk/react/textarea'
 import { acceptedFiles, readFile, readFolder, readPasted, type BookText } from '../../books/importing'
-import { detectLanguage } from '../../books/language'
-import { saveText } from '../../books/library'
 import type { Book } from '../../books/model'
-import { pickChapters, warmPicker } from '../../books/picking'
-import type { Language } from '../../picker/lexicon'
+import { warmPicker } from '../../books/picking'
+import { addBook, type Reader } from '../../books/preparing'
 import { UploadIcon } from '../parts'
-import type { Levels } from '../settings'
 
-export default function AddBook({
-  levels,
-  lastLanguage,
-  known,
-  added,
-}: {
-  levels: Levels
-  lastLanguage: Language
-  known: (language: Language) => string[]
-  added: (book: Book) => Promise<void>
-}) {
+export default function AddBook({ reader, added }: { reader: Reader; added: (book: Book) => void }) {
   const [pasted, setPasted] = useState('')
   const [reading, setReading] = useState<{ text: BookText; ready: Set<number> }>()
   const [problem, setProblem] = useState('')
@@ -33,18 +20,9 @@ export default function AddBook({
     setProblem('')
     try {
       const text = await load()
-      if (text.chapters.length === 0) throw new Error('No text found')
-      const detected = detectLanguage(text)
-      if (detected === 'other') throw new Error('Learnbefore reads English and German for now')
-      const language = detected ?? lastLanguage
-      const level = levels[language] ?? 'comfortable'
-      setReading({ text, ready: new Set() })
-      const chapters = await pickChapters(text, language, level, known(language), (index) =>
-        setReading((current) => current && { ...current, ready: new Set(current.ready).add(index) }),
-      )
-      const id = crypto.randomUUID()
-      await saveText(id, text)
-      await added({ id, title: text.title, language, level, added: Date.now(), chapters })
+      if (text.chapters.length) setReading({ text, ready: new Set() })
+      const book = await addBook(text, reader, (index) => setReading((current) => current && { ...current, ready: new Set(current.ready).add(index) }))
+      added(book)
     } catch (error) {
       setReading(undefined)
       setProblem(error instanceof Error ? error.message : String(error))

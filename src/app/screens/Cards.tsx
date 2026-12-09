@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { flushSync } from 'react-dom'
 import type { Card } from '../../books/model'
 import { keyOf, type WordState } from '../../words/record'
-import { ChevronIcon, CloseIcon, DictionaryLink, EyeIcon, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { ChevronIcon, CloseIcon, DictionaryLink, EyeIcon, Headword, OtherSenses, SpeakerIcon, highlighted, readable, speak, useSense } from '../parts'
 
 const GAP = 24
 const settle = 'cubic-bezier(0.32, 0.72, 0, 1)'
@@ -141,7 +141,7 @@ export default function Cards({
 }
 
 function CardFace({ card, known, toggleKnown, hidden, reveal }: { card: Card; known: boolean; toggleKnown: () => void; hidden: boolean; reveal: () => void }) {
-  const [meaning, others, choose] = useMeaning(card)
+  const [meaning, others, choose] = useSense(card)
   return (
     <article className="card">
       <div className="word-line">
@@ -163,7 +163,7 @@ function CardFace({ card, known, toggleKnown, hidden, reveal }: { card: Card; kn
         <>
           <p className="meaning">{meaning.meaning}</p>
           {meaning.example && <p className="example">{highlighted(meaning.example, card)}</p>}
-          <OtherMeanings others={others} choose={choose} className="also" />
+          <OtherSenses others={others} choose={choose} className="also" />
         </>
       )}
       <div className="spacer" />

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import initSqlJs from 'sql.js'
 import { Lexicon, type Language } from '../src/picker/lexicon'
-import type { Level, Token } from '../src/picker/picker'
+import type { ComfortLevel, Token } from '../src/picker/picker'
 
 export interface GoldenPick {
   lemma: string
@@ -16,10 +16,10 @@ export interface Golden {
   text: string
   sentences: string[]
   tokens: Token[]
-  picks: Record<Level, { limited: GoldenPick[]; all: GoldenPick[]; book: GoldenPick[] }>
+  picks: Record<ComfortLevel, { limited: GoldenPick[]; all: GoldenPick[]; book: GoldenPick[] }>
 }
 
-export const levels: Level[] = ['gettingBy', 'comfortable', 'almostFluent']
+export const levels: ComfortLevel[] = ['gettingBy', 'comfortable', 'almostFluent']
 
 const sql = await initSqlJs()
 

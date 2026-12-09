@@ -1,8 +1,8 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { languageNames } from '../../books/language'
 import type { Language } from '../../picker/lexicon'
-import type { Level } from '../../picker/picker'
-import type { Levels } from '../settings'
+import type { ComfortLevel } from '../../picker/picker'
+import type { ComfortLevels } from '../settings'
 import SyncPanel from './SyncPanel'
 
 export default function Settings({
@@ -13,8 +13,8 @@ export default function Settings({
   email,
 }: {
   languages: Language[]
-  levels: Levels
-  setLevel: (language: Language, level: Level) => void
+  levels: ComfortLevels
+  setLevel: (language: Language, level: ComfortLevel) => void
   sync: boolean
   email: string | undefined
 }) {
@@ -26,7 +26,11 @@ export default function Settings({
         {languages.map((language) => (
           <div className="settings-row" key={language}>
             <span>{languageNames[language]}</span>
-            <Select items={levelChoices} value={levels[language] ?? 'comfortable'} onValueChange={(value) => value && setLevel(language, value as Level)}>
+            <Select
+              items={levelChoices}
+              value={levels[language] ?? 'comfortable'}
+              onValueChange={(value) => value && setLevel(language, value as ComfortLevel)}
+            >
               <SelectTrigger className="level compact">
                 <SelectValue />
               </SelectTrigger>
