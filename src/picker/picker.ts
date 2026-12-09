@@ -85,6 +85,7 @@ interface Found {
   sentences: string[]
   occurrences: number
   partsOfSpeech: Set<string>
+  contextualSense?: number
 }
 
 interface Scored {
@@ -115,7 +116,7 @@ class Picker {
     const inPhrase = new Set<number>()
     tokens.forEach((token, position) => {
       for (const { entry, positions } of this.phraseMatches(position, lowered, tokens)) {
-        const claimsWords = this.isWorthACard(entry)
+        const claimsWords = this.isWorthACard(entry) && (!this.capitalizesNouns || (this.phrases && !excluding.has(entry.lemma)))
         if (claimsWords && positions.some((p) => inPhrase.has(p))) continue
         const surface = tokens
           .slice(position, positions.at(-1)! + 1)
@@ -129,7 +130,7 @@ class Picker {
       const opensSentence = position === 0 || tokens[position - 1].sentence !== token.sentence
       const capitalized = isCapitalized(token.surface)
       const tag = this.capitalizesNouns && capitalized && !opensSentence ? 'noun' : partOfSpeech(token.pos)
-      const verb = this.capitalizesNouns && tag !== 'noun' ? this.separableVerb(position, lowered, tokens) : undefined
+      const verb = this.capitalizesNouns && !token.name && (tag === undefined || tag === 'verb') ? this.separableVerb(position, lowered, tokens) : undefined
       if (verb) {
         this.record(verb.entry, sentences[token.sentence], token.surface, 'verb', position, found)
         inPhrase.add(verb.particle)
@@ -139,9 +140,18 @@ class Picker {
       if (!this.capitalizesNouns && capitalized && !opensSentence && !lowercaseWords.has(word)) return
       if (!isWord(word) || this.lexicon.isStopWord(word)) return
       const entry = this.capitalizesNouns
-        ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
+        ? this.entryKeepingCase(
+            word,
+            token.lemma ?? undefined,
+            tag,
+            opensSentence && capitalized ? undefined : capitalized,
+            !opensSentence && lowered[position - 1] === 'zu' && !tokens[position - 1].endsClause,
+          )
         : this.entryFor(word, token.lemma ?? undefined, tag)
-      if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
+      if (entry) {
+        const sense = this.capitalizesNouns ? this.germanSense(entry, position, lowered, tokens) : undefined
+        this.record(entry, sentences[token.sentence], token.surface, tag, position, found, sense)
+      }
     })
     const scored: Scored[] = []
     for (const candidate of found.values()) {
@@ -155,7 +165,10 @@ class Picker {
   }
 
   score(entry: Entry, occurrences = 1, partOfSpeech?: string): number | undefined {
-    const senses = candidateSenses(entry, partOfSpeech)
+    return this.scoreSenses(entry, occurrences, candidateSenses(entry, partOfSpeech))
+  }
+
+  private scoreSenses(entry: Entry, occurrences: number, senses: number[]): number | undefined {
     if (this.isBasic(entry) || this.hasKnownSense(entry, senses)) return undefined
     let best: number | undefined
     for (const index of senses) {
@@ -171,15 +184,59 @@ class Picker {
     return entry && canInflect(entry, americanSpelling(word) ?? word) ? entry : undefined
   }
 
-  private entryKeepingCase(word: string, tagged: string | undefined, partOfSpeech: string | undefined, capitalized: boolean | undefined): Entry | undefined {
+  private entryKeepingCase(
+    word: string,
+    tagged: string | undefined,
+    partOfSpeech: string | undefined,
+    capitalized: boolean | undefined,
+    infinitive: boolean,
+  ): Entry | undefined {
     const forms = this.lexicon.entries(word)
-    const candidates = forms.length || tagged === undefined ? forms : this.lexicon.entries(normalized(tagged))
-    const cased = candidates.filter((entry) => capitalized === undefined || isCapitalized(entry.lemma) === capitalized)
-    if (!cased.length && this.lexicon.isSkipped(word)) return undefined
-    if (!candidates.length && capitalized === true) return this.compoundHead(word)
-    const exact = cased.find((entry) => entry.lemma.toLowerCase() === word)
-    if (exact || partOfSpeech === undefined) return exact ?? cased[0]
-    return cased.find((entry) => entry.senses.some((sense) => sense.partOfSpeech === partOfSpeech)) ?? cased[0]
+    const matchesCase = (entry: Entry) => capitalized === undefined || isCapitalized(entry.lemma) === capitalized
+    const cased = forms.filter(matchesCase)
+    const taggedLemma = tagged === undefined ? undefined : normalized(tagged)
+    if (!forms.length) {
+      if (this.lexicon.isSkipped(word)) return undefined
+      // A tagger lemma must identify an exact lexeme, not a second alias.
+      if (taggedLemma !== undefined && taggedLemma !== word) {
+        const exact = this.lexicon.entries(taggedLemma).filter((entry) => matchesCase(entry) && normalized(entry.lemma) === taggedLemma)
+        if (exact.length === 1) return exact[0]
+      }
+      return capitalized === true ? this.compoundHead(word) : undefined
+    }
+    if (!cased.length) return undefined
+    const exact = cased.filter((entry) => normalized(entry.lemma) === word)
+    if (exact.length === 1) {
+      const direct = exact[0]
+      const parts = new Set(direct.senses.map((sense) => sense.partOfSpeech))
+      const competitors = cased.filter((entry) => entry.id !== direct.id && entry.senses.some((sense) => parts.has(sense.partOfSpeech)))
+      if (!competitors.length || (infinitive && parts.has('verb'))) return direct
+    }
+    const matching = partOfSpeech === undefined
+      ? cased
+      : cased.filter((entry) => entry.senses.some((sense) =>
+          sense.partOfSpeech === partOfSpeech ||
+          (['adjective', 'adverb'].includes(partOfSpeech) && ['adjective', 'adverb'].includes(sense.partOfSpeech)),
+        ))
+    const plausible = matching.length ? matching : cased
+    if (taggedLemma !== undefined && (taggedLemma !== word || exact.length)) {
+      const taggedEntries = plausible.filter((entry) => normalized(entry.lemma) === taggedLemma)
+      if (taggedEntries.length === 1 && (taggedLemma !== word || plausible.length === 1)) return taggedEntries[0]
+    }
+    if (infinitive) {
+      const verbs = exact.filter((entry) => entry.senses.some((sense) => sense.partOfSpeech === 'verb'))
+      if (verbs.length === 1) return verbs[0]
+    }
+    return plausible.length === 1 ? plausible[0] : undefined
+  }
+
+  private germanSense(entry: Entry, position: number, words: string[], tokens: Token[]): number | undefined {
+    const next = position + 1
+    if (next >= tokens.length || tokens[position].endsClause || tokens[next].sentence !== tokens[position].sentence) return undefined
+    const matches = new Set(this.lexicon.germanRules(entry)
+      .filter((rule) => rule.kind === 'next' && rule.token === words[next] && rule.sensePosition >= 0 && rule.sensePosition < entry.senses.length)
+      .map((rule) => rule.sensePosition))
+    return matches.size === 1 ? [...matches][0] : undefined
   }
 
   private compoundHead(word: string): Entry | undefined {
@@ -199,9 +256,22 @@ class Picker {
     let last = position + 1
     while (last < tokens.length && !tokens[last].endsClause && tokens[last].sentence === sentence) last++
     if (last >= tokens.length || tokens[last].sentence !== sentence) return undefined
-    if (words.slice(position + 1, last).some((word) => coordinators.has(word))) return undefined
-    const entry = this.lexicon.entries(`${words[position]} ${words[last]}`).find((entry) => entry.senses.some((sense) => sense.partOfSpeech === 'verb'))
-    return entry && { entry, particle: last }
+    const adjunctOpeners = new Set(['in', 'mit', 'ohne', 'unter', 'über', 'auf', 'aus', 'bei', 'durch', 'für', 'gegen', 'nach', 'von', 'vor', 'zu'])
+    const possibleParticles = new Set(['ab', 'an', 'auf', 'aus', 'ein', 'fort', 'her', 'hin', 'los', 'mit', 'nach', 'vor', 'weg', 'weiter', 'zurück', 'zusammen'])
+    const positions = [last]
+    for (let i = position + 1; i < last; i++) {
+      if (possibleParticles.has(words[i]) && adjunctOpeners.has(words[i + 1])) positions.push(i)
+    }
+    for (const particle of positions) {
+      const gap = words.slice(position + 1, particle)
+      if (gap.some((word) => coordinators.has(word))) continue
+      const entries = this.lexicon.entries(`${words[position]} ${words[particle]}`).filter((entry) => entry.senses.some((sense) => sense.partOfSpeech === 'verb'))
+      if (entries.length !== 1) continue
+      const entry = entries[0]
+      if (this.lexicon.germanRules(entry).some((rule) => rule.kind === 'gap' && rule.sensePosition === -1 && gap.includes(rule.token))) return undefined
+      return { entry, particle }
+    }
+    return undefined
   }
 
   private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
@@ -256,10 +326,11 @@ class Picker {
     return score !== undefined && score >= stopThreshold
   }
 
-  private record(entry: Entry, sentence: string, surface: string, partOfSpeech: string | undefined, position: number, found: Map<string, Found>) {
+  private record(entry: Entry, sentence: string, surface: string, partOfSpeech: string | undefined, position: number, found: Map<string, Found>, contextualSense?: number) {
     const existing = found.get(entry.lemma)
     if (existing) {
       existing.occurrences += 1
+      if (existing.contextualSense !== contextualSense) existing.contextualSense = undefined
       if (partOfSpeech) existing.partsOfSpeech.add(partOfSpeech)
       if (existing.sentences.length < sentencesPerWord && !existing.sentences.includes(sentence)) existing.sentences.push(sentence)
       return
@@ -271,6 +342,7 @@ class Picker {
       sentences: [sentence],
       occurrences: 1,
       partsOfSpeech: new Set(partOfSpeech ? [partOfSpeech] : []),
+      contextualSense,
     })
   }
 
@@ -282,7 +354,7 @@ class Picker {
   }
 
   private scoreFound(found: Found): number | undefined {
-    return this.score(found.entry, found.occurrences, onlyPartOfSpeech(found))
+    return this.scoreSenses(found.entry, found.occurrences, foundSenses(found))
   }
 
   private senseScore(sense: Sense, entry: Entry): number | undefined {
@@ -346,7 +418,7 @@ class Picker {
   }
 
   private pickedWord(found: Found): PickedWord {
-    const candidates = candidateSenses(found.entry, onlyPartOfSpeech(found))
+    const candidates = foundSenses(found)
     const senses = candidates
       .filter((index) => this.senseScore(found.entry.senses[index], found.entry) !== undefined)
       .map((index) => wordSense(found.entry.senses[index]))
@@ -421,6 +493,10 @@ function candidateSenses(entry: Entry, partOfSpeech: string | undefined): number
   if (partOfSpeech === undefined) return all
   const matching = all.filter((index) => entry.senses[index].partOfSpeech === partOfSpeech)
   return matching.length ? matching : all
+}
+
+function foundSenses(found: Found): number[] {
+  return found.contextualSense === undefined ? candidateSenses(found.entry, onlyPartOfSpeech(found)) : [found.contextualSense]
 }
 
 function onlyPartOfSpeech(found: Found): string | undefined {
