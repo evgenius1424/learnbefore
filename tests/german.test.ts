@@ -34,10 +34,13 @@ test('joins a particle that comes before an infinitive or a prepositional phrase
 })
 
 test('follows a tagger lemma only to its own entry', () => {
-  const text = { sentences: ['Sie hauste.'], tokens: [
-    { surface: 'Sie', name: false, sentence: 0 },
-    { surface: 'hauste', lemma: 'hause', pos: 'verb', name: false, endsClause: true, sentence: 0 },
-  ] }
+  const text = {
+    sentences: ['Sie hauste.'],
+    tokens: [
+      { surface: 'Sie', name: false, sentence: 0 },
+      { surface: 'hauste', lemma: 'hause', pos: 'verb', name: false, endsClause: true, sentence: 0 },
+    ],
+  }
   expect(pickWords(lexicon, text, 'gettingBy').map((word) => word.lemma)).not.toContain('hausen')
 })
 

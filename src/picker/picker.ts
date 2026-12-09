@@ -72,7 +72,24 @@ const commonRank = 10_000
 const everydayRank: Record<Level, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
 const germanEverydayRank: Record<Level, number> = { gettingBy: 1_500, comfortable: 3_000, almostFluent: 5_000 }
 const coordinators = new Set(['und', 'oder', 'aber', 'sondern', 'denn'])
-const particlesBeforeAdjunct = new Set(['ab', 'an', 'auf', 'aus', 'ein', 'fort', 'her', 'hin', 'los', 'mit', 'nach', 'vor', 'weg', 'weiter', 'zurück', 'zusammen'])
+const particlesBeforeAdjunct = new Set([
+  'ab',
+  'an',
+  'auf',
+  'aus',
+  'ein',
+  'fort',
+  'her',
+  'hin',
+  'los',
+  'mit',
+  'nach',
+  'vor',
+  'weg',
+  'weiter',
+  'zurück',
+  'zusammen',
+])
 const adjunctOpeners = new Set(['in', 'mit', 'ohne', 'unter', 'über', 'auf', 'aus', 'bei', 'durch', 'für', 'gegen', 'nach', 'von', 'vor', 'zu'])
 const plainRank: Record<Level, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
 const familiarRank: Record<Level, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
