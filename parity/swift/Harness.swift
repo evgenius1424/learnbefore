@@ -10,6 +10,8 @@ enum BookLanguage: String, Sendable {
     case french = "fr"
     case german = "de"
 
+    static let available: Set<BookLanguage> = [.english, .german]
+
     var capitalizesNouns: Bool { self == .german }
 
     var naturalLanguage: NLLanguage { NLLanguage(rawValue) }

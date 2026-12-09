@@ -72,6 +72,25 @@ const commonRank = 10_000
 const everydayRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
 const germanEverydayRank: Record<ComfortLevel, number> = { gettingBy: 1_500, comfortable: 3_000, almostFluent: 5_000 }
 const coordinators = new Set(['und', 'oder', 'aber', 'sondern', 'denn'])
+const particlesBeforeAdjunct = new Set([
+  'ab',
+  'an',
+  'auf',
+  'aus',
+  'ein',
+  'fort',
+  'her',
+  'hin',
+  'los',
+  'mit',
+  'nach',
+  'vor',
+  'weg',
+  'weiter',
+  'zurück',
+  'zusammen',
+])
+const adjunctOpeners = new Set(['in', 'mit', 'ohne', 'unter', 'über', 'auf', 'aus', 'bei', 'durch', 'für', 'gegen', 'nach', 'von', 'vor', 'zu'])
 const plainRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
 const familiarRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
 const phrasePenalty = 8
@@ -129,7 +148,7 @@ class Picker {
       const opensSentence = position === 0 || tokens[position - 1].sentence !== token.sentence
       const capitalized = isCapitalized(token.surface)
       const tag = this.capitalizesNouns && capitalized && !opensSentence ? 'noun' : partOfSpeech(token.pos)
-      const verb = this.capitalizesNouns && tag !== 'noun' ? this.separableVerb(position, lowered, tokens) : undefined
+      const verb = this.capitalizesNouns && !token.name && (tag === undefined || tag === 'verb') ? this.separableVerb(position, lowered, tokens) : undefined
       if (verb) {
         this.record(verb.entry, sentences[token.sentence], token.surface, 'verb', position, found)
         inPhrase.add(verb.particle)
@@ -173,13 +192,18 @@ class Picker {
 
   private entryKeepingCase(word: string, tagged: string | undefined, partOfSpeech: string | undefined, capitalized: boolean | undefined): Entry | undefined {
     const forms = this.lexicon.entries(word)
-    const candidates = forms.length || tagged === undefined ? forms : this.lexicon.entries(normalized(tagged))
+    const candidates = forms.length || tagged === undefined ? forms : this.taggedEntries(normalized(tagged))
     const cased = candidates.filter((entry) => capitalized === undefined || isCapitalized(entry.lemma) === capitalized)
     if (!cased.length && this.lexicon.isSkipped(word)) return undefined
     if (!candidates.length && capitalized === true) return this.compoundHead(word)
     const exact = cased.find((entry) => entry.lemma.toLowerCase() === word)
     if (exact || partOfSpeech === undefined) return exact ?? cased[0]
     return cased.find((entry) => entry.senses.some((sense) => sense.partOfSpeech === partOfSpeech)) ?? cased[0]
+  }
+
+  private taggedEntries(lemma: string): Entry[] {
+    const participle = lemma.endsWith('end')
+    return this.lexicon.entries(lemma).filter((entry) => normalized(entry.lemma) === lemma || (participle && isVerb(entry)))
   }
 
   private compoundHead(word: string): Entry | undefined {
@@ -199,9 +223,16 @@ class Picker {
     let last = position + 1
     while (last < tokens.length && !tokens[last].endsClause && tokens[last].sentence === sentence) last++
     if (last >= tokens.length || tokens[last].sentence !== sentence) return undefined
-    if (words.slice(position + 1, last).some((word) => coordinators.has(word))) return undefined
-    const entry = this.lexicon.entries(`${words[position]} ${words[last]}`).find((entry) => entry.senses.some((sense) => sense.partOfSpeech === 'verb'))
-    return entry && { entry, particle: last }
+    const particles = [last]
+    for (let i = position + 1; i < last; i++) {
+      if (particlesBeforeAdjunct.has(words[i]) && adjunctOpeners.has(words[i + 1])) particles.push(i)
+    }
+    for (const particle of particles) {
+      if (words.slice(position + 1, particle).some((word) => coordinators.has(word))) continue
+      const entry = this.lexicon.entries(`${words[position]} ${words[particle]}`).find(isVerb)
+      if (entry) return { entry, particle }
+    }
+    return undefined
   }
 
   private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
@@ -439,6 +470,10 @@ function wordSense(sense: Sense): WordSense {
 
 function partOfSpeech(tag: string | null | undefined): string | undefined {
   return tag === 'noun' || tag === 'verb' || tag === 'adjective' || tag === 'adverb' ? tag : undefined
+}
+
+function isVerb(entry: Entry): boolean {
+  return entry.senses.some((sense) => sense.partOfSpeech === 'verb')
 }
 
 function normalized(word: string): string {

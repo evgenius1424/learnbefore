@@ -27,6 +27,23 @@ test('leaves a particle that ends another clause', () => {
   expect(lemmas('Er fing den Ball und sah ihn an.')).not.toContain('anfangen')
 })
 
+test('joins a particle that comes before an infinitive or a prepositional phrase', () => {
+  expect(lemmas('Er fing an zu lachen.')).toEqual(['anfangen'])
+  expect(lemmas('Er fing an mit einem Lied.')).toContain('anfangen')
+  expect(lemmas('Er fing den Ball an der Wand.')).not.toContain('anfangen')
+})
+
+test('follows a tagger lemma only to its own entry', () => {
+  const text = {
+    sentences: ['Sie hauste.'],
+    tokens: [
+      { surface: 'Sie', name: false, sentence: 0 },
+      { surface: 'hauste', lemma: 'hause', pos: 'verb', name: false, endsClause: true, sentence: 0 },
+    ],
+  }
+  expect(pickWords(lexicon, text, 'gettingBy').map((word) => word.lemma)).not.toContain('hausen')
+})
+
 test('never reads a capitalized noun as a verb', () => {
   expect(lemmas('Sie arbeitet heute zu Hause.')).toEqual([])
 })
