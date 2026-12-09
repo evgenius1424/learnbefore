@@ -28,7 +28,7 @@ Files are recognised by their contents, not their extension. Chapters come from 
 
 ## Privacy
 
-Everything happens in your browser. The text of your books, your words and your progress stay on your device, in IndexedDB and local storage. The app downloads its dictionary once and never sends anything back. There are no accounts, ads, analytics or tracking.
+Everything happens in your browser. The text of your books, your words and your progress stay on your device, in IndexedDB and local storage. The app downloads its dictionary once. Sync is optional: if you sign in (Apple or email) in Settings, your words and your books' titles and word lists sync with your other devices through Supabase. Book text never leaves the device. There are no ads, analytics or tracking.
 
 ## How words are picked
 
