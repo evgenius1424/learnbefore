@@ -17,7 +17,10 @@ export interface WireChapter {
 }
 
 export function toWire(chapters: Chapter[]): WireChapter[] {
-  return chapters.map(({ name, words }) => ({ name, words: words.map(({ lemma, surface, partOfSpeech }) => ({ lemma, surface, partOfSpeech })) }))
+  return chapters.map(({ name, words, unknown = [] }) => ({
+    name,
+    words: [...words, ...unknown].map(({ lemma, surface, partOfSpeech }) => ({ lemma, surface, partOfSpeech })),
+  }))
 }
 
 export function nextSession(open: Card[], isSeen: (lemma: string) => boolean): Card[] {
@@ -33,14 +36,16 @@ export function bookLanguage(book: { language?: Language }): Language {
 }
 
 export function withSenses(lexicon: Lexicon, level: ComfortLevel, chapters: WireChapter[]): Chapter[] {
-  return chapters.map(({ name, words }) => ({
-    name,
-    words: words.flatMap((word) => {
-      if (isCard(word)) return [word]
-      const card = cardFor(lexicon, level, word)
-      return card ? [card] : []
-    }),
-  }))
+  return chapters.map(({ name, words }) => {
+    const cards: Card[] = []
+    const unknown: WireCard[] = []
+    for (const word of words) {
+      const card = isCard(word) ? word : cardFor(lexicon, level, word)
+      if (card) cards.push(card)
+      else unknown.push(word)
+    }
+    return unknown.length ? { name, words: cards, unknown } : { name, words: cards }
+  })
 }
 
 function isCard(word: WireCard | Card): word is Card {
