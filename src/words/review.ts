@@ -1,5 +1,5 @@
 import type { Language } from '../picker/lexicon'
-import type { WordRecord } from './record'
+import type { CollectedWord } from './record'
 
 const day = 24 * 60 * 60 * 1000
 
@@ -10,7 +10,7 @@ export const gaps = [1, 3, 7, 16, 35, 80].map((days) => days * day)
 export const knownGap = 120 * day
 export const recentReading = 7 * day
 
-export function reviewDeck(records: WordRecord[], lastLanguage: Language, now = Date.now()): { language: Language; keys: string[] } | undefined {
+export function reviewDeck(records: CollectedWord[], lastLanguage: Language, now = Date.now()): { language: Language; keys: string[] } | undefined {
   const language = reviewLanguage(records, lastLanguage, now)
   if (!language) return undefined
   const keys = pickReview(
@@ -20,7 +20,7 @@ export function reviewDeck(records: WordRecord[], lastLanguage: Language, now = 
   return keys.length ? { language, keys } : undefined
 }
 
-export function reviewLanguage(records: WordRecord[], lastLanguage: Language, now = Date.now()): Language | undefined {
+export function reviewLanguage(records: CollectedWord[], lastLanguage: Language, now = Date.now()): Language | undefined {
   const reviewable = records.filter((record) => !record.deleted && (record.state === 'seen' || isDue(record, now)))
   const due = new Map<string, number>()
   for (const record of reviewable) if (isDue(record, now)) due.set(record.language, (due.get(record.language) ?? 0) + 1)
@@ -32,7 +32,7 @@ export function reviewLanguage(records: WordRecord[], lastLanguage: Language, no
   return [...languages].sort()[0] as Language | undefined
 }
 
-export function pickReview(records: WordRecord[], now = Date.now(), size = deckSize): string[] {
+export function pickReview(records: CollectedWord[], now = Date.now(), size = deckSize): string[] {
   const alive = records.filter((record) => !record.deleted)
   const due = alive.filter((record) => isDue(record, now)).sort((a, b) => order(a, b, now))
   const known = new Set(
@@ -47,38 +47,38 @@ export function pickReview(records: WordRecord[], now = Date.now(), size = deckS
   return [...picked, ...topUp].map((record) => record.key)
 }
 
-export function isDue(record: WordRecord, now = Date.now()): boolean {
+export function isDue(record: CollectedWord, now = Date.now()): boolean {
   return overdue(record, now) >= 1
 }
 
-export function isStruggling(record: WordRecord): boolean {
+export function isStruggling(record: CollectedWord): boolean {
   return record.state === 'seen' && record.box === 0 && record.reviewedAt !== undefined
 }
 
-export function afterReview(record: WordRecord, revealed: boolean, now = Date.now()): WordRecord {
+export function afterReview(record: CollectedWord, revealed: boolean, now = Date.now()): CollectedWord {
   const due = isDue(record, now)
   const box = revealed ? 0 : due ? Math.min(record.box + 1, gaps.length - 1) : record.box
   const counts = revealed || due || record.state === 'known'
   return counts ? { ...record, box, reviewedAt: now } : record
 }
 
-function lastShown(record: WordRecord): number {
+function lastShown(record: CollectedWord): number {
   return Math.max(record.date, record.reviewedAt ?? 0)
 }
 
-function gap(record: WordRecord): number {
+function gap(record: CollectedWord): number {
   return record.state === 'known' ? knownGap : gaps[Math.min(Math.max(record.box, 0), gaps.length - 1)]
 }
 
-function overdue(record: WordRecord, now: number): number {
+function overdue(record: CollectedWord, now: number): number {
   return (now - lastShown(record)) / gap(record)
 }
 
-function isRecentlyRead(record: WordRecord, now: number): boolean {
+function isRecentlyRead(record: CollectedWord, now: number): boolean {
   return now - record.date < recentReading
 }
 
-function order(a: WordRecord, b: WordRecord, now: number): number {
+function order(a: CollectedWord, b: CollectedWord, now: number): number {
   if (isStruggling(a) !== isStruggling(b)) return isStruggling(a) ? -1 : 1
   if (isRecentlyRead(a, now) !== isRecentlyRead(b, now)) return isRecentlyRead(a, now) ? -1 : 1
   return overdue(b, now) - overdue(a, now)

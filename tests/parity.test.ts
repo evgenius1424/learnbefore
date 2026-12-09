@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vite-plus/test'
-import { chapterWordLimit, iosWordLimit, pickWords, type PickedWord } from '../src/picker/picker'
+import { chapterWordLimit, iosWordLimit, pickWords, type SessionWord } from '../src/picker/picker'
 import type { Lexicon } from '../src/picker/lexicon'
 import { germanGoldens, germanLexicon, goldens, levels, lexicon, type Golden, type GoldenPick } from './fixtures'
 
@@ -19,7 +19,7 @@ function matchesIos(all: Golden[], lexicon: Lexicon) {
   }
 }
 
-function shape(word: PickedWord): GoldenPick {
+function shape(word: SessionWord): GoldenPick {
   const senses = word.sense ? [word.sense] : word.senses
   return {
     lemma: word.lemma,

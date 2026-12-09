@@ -1,10 +1,10 @@
 import type { Setting } from '../app/settings'
-import { bookLanguage, needsMeanings, toWire, type WireChapter } from '../books/cards'
-import { forget } from '../books/library'
+import { bookLanguage, needsSenses, toWire, type WireChapter } from '../books/cards'
+import { forget } from '../books/shelf'
 import type { BookInfo, Chapter } from '../books/model'
-import { fillMeanings } from '../books/picking'
+import { fillSenses } from '../books/picking'
 import { changes, database, request, write } from '../lib/database'
-import { merge, type WordRecord } from '../words/record'
+import { merge, type CollectedWord } from '../words/record'
 
 export interface SyncRecord {
   kind: string
@@ -66,7 +66,7 @@ async function read(id: string): Promise<SyncRecord | undefined> {
   const kind = id.slice(0, split)
   const key = id.slice(split + 1)
   if (kind === 'word') {
-    const word = await request<WordRecord | undefined>('words', 'readonly', (store) => store.get(key))
+    const word = await request<CollectedWord | undefined>('words', 'readonly', (store) => store.get(key))
     if (!word) return undefined
     const { key: _key, updatedAt, deleted, ...data } = word
     return { kind, key, data, updatedAt, deleted: Boolean(deleted) }
@@ -90,11 +90,11 @@ async function read(id: string): Promise<SyncRecord | undefined> {
 
 async function apply(remote: SyncRecord): Promise<boolean> {
   if (remote.kind === 'word') {
-    const { lemma, language, state, date, box, reviewedAt } = remote.data as WordRecord
-    const incoming: WordRecord = { key: remote.key, lemma, language, state, date, box, updatedAt: remote.updatedAt }
+    const { lemma, language, state, date, box, reviewedAt } = remote.data as CollectedWord
+    const incoming: CollectedWord = { key: remote.key, lemma, language, state, date, box, updatedAt: remote.updatedAt }
     if (reviewedAt !== undefined) incoming.reviewedAt = reviewedAt
     if (remote.deleted) incoming.deleted = true
-    const local = await request<WordRecord | undefined>('words', 'readonly', (store) => store.get(remote.key))
+    const local = await request<CollectedWord | undefined>('words', 'readonly', (store) => store.get(remote.key))
     const merged = local ? merge(incoming, local) : incoming
     if (local && JSON.stringify(merged) === JSON.stringify(local)) return false
     await write(['words'], (transaction) => transaction.objectStore('words').put(merged))
@@ -104,7 +104,7 @@ async function apply(remote: SyncRecord): Promise<boolean> {
     const local = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(remote.key))
     if (local && (local.updatedAt ?? local.added) > remote.updatedAt) return false
     const { chapters: wire, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: WireChapter[] }
-    const chapters = remote.deleted ? [] : needsMeanings(wire) ? await fillMeanings(wire, bookLanguage(rest), rest.level) : (wire as Chapter[])
+    const chapters = remote.deleted ? [] : needsSenses(wire) ? await fillSenses(wire, bookLanguage(rest), rest.level) : (wire as Chapter[])
     const info: BookInfo = { ...rest, id: remote.key, updatedAt: remote.updatedAt, ...(remote.deleted ? { deleted: true as const } : {}) }
     forget(remote.key)
     await write(['shelf', 'chapters'], (transaction) => {

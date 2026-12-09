@@ -1,15 +1,15 @@
 import { request, write } from '../lib/database'
-import { withState, wordKey, type WordRecord, type WordState } from './record'
+import { withState, wordKey, type CollectedWord, type WordState } from './record'
 
 export interface WordStore {
-  all(): Promise<WordRecord[]>
-  put(records: WordRecord[]): Promise<void>
+  all(): Promise<CollectedWord[]>
+  put(records: CollectedWord[]): Promise<void>
 }
 
 export const localWords: WordStore = {
   async all() {
     await migrateFromLocalStorage()
-    return request<WordRecord[]>('words', 'readonly', (store) => store.getAll())
+    return request<CollectedWord[]>('words', 'readonly', (store) => store.getAll())
   },
   put(records) {
     return write(

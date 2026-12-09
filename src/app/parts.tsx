@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { Card, Meaning } from '../books/model'
+import type { Card, CardSense } from '../books/model'
 
 const vowels = new Set('ɪəiɝɛæʊɑeaoɔu')
 const diphthongStarts = new Set('eaoɔ')
@@ -53,14 +53,14 @@ export function readable(ipa: string): string {
   return text
 }
 
-export function useMeaning(card: Card): [Meaning, Meaning[], (meaning: Meaning) => void] {
+export function useSense(card: Card): [CardSense, CardSense[], (meaning: CardSense) => void] {
   const [choice, setChoice] = useState({ lemma: card.lemma, index: 0 })
   const meanings = [card, ...(card.also ?? [])]
   const index = choice.lemma === card.lemma ? choice.index : 0
   return [meanings[index], meanings.filter((_, i) => i !== index), (meaning) => setChoice({ lemma: card.lemma, index: meanings.indexOf(meaning) })]
 }
 
-export function OtherMeanings({ others, choose, className }: { others: Meaning[]; choose: (meaning: Meaning) => void; className: string }) {
+export function OtherSenses({ others, choose, className }: { others: CardSense[]; choose: (meaning: CardSense) => void; className: string }) {
   if (others.length === 0) return null
   return (
     <div className={className}>
