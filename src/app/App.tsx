@@ -1,5 +1,5 @@
 import { createElement, lazy, startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
+import { bookVersion, loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
 import type { Book, BookInfo, Card } from '../books/model'
 import { pickChapters, warmPicker } from '../books/picking'
 import type { Language } from '../picker/lexicon'
@@ -118,10 +118,12 @@ export function App() {
     return Object.keys(states).filter((lemma) => states[lemma] === 'known')
   }
   const readAs = async (book: Book, language: Language) => {
+    const version = await bookVersion(book.id)
     const text = await loadText(book.id)
-    if (!text) return undefined
+    if (!text || version === undefined) return undefined
     const level = levels?.[language] ?? 'comfortable'
     const chapters = await pickChapters(text, language, level, known(language), () => {})
+    if ((await bookVersion(book.id)) !== version) return undefined
     const updated = { ...book, language, level, chapters }
     await saveBook(updated)
     setShelf((current) => current?.map((info) => (info.id === book.id ? { ...info, language, level } : info)))
