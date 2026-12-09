@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { loadAllBooks } from '../../books/library'
-import { fillMeanings } from '../../books/picking'
+import { loadAllBooks } from '../../books/shelf'
+import { fillSenses } from '../../books/picking'
 import type { Book, BookInfo, Card } from '../../books/model'
 import type { Language } from '../../picker/lexicon'
 import { languageNames } from '../../books/language'
-import { keyOf, sharedSpellings, type WordRecord, type WordState } from '../../words/record'
+import { keyOf, sharedSpellings, type CollectedWord, type WordState } from '../../words/record'
 import { reviewDeck } from '../../words/review'
-import type { Levels } from '../settings'
+import type { ComfortLevels } from '../settings'
 import { Headword } from '../parts'
 
 export default function Words({
@@ -19,8 +19,8 @@ export default function Words({
 }: {
   shelf: BookInfo[]
   words: Record<string, WordState>
-  records: Map<string, WordRecord>
-  levels: Levels
+  records: Map<string, CollectedWord>
+  levels: ComfortLevels
   lastLanguage: Language
   review: (deck: Card[]) => void
 }) {
@@ -81,7 +81,7 @@ export function useAllBooks(shelf: BookInfo[]): Book[] {
   return books
 }
 
-function useDictionaryCards(keys: string[], levels: Levels): Map<string, Card> {
+function useDictionaryCards(keys: string[], levels: ComfortLevels): Map<string, Card> {
   const [cards, setCards] = useState(new Map<string, Card>())
   const joined = keys.join('\n')
   useEffect(() => {
@@ -94,7 +94,7 @@ function useDictionaryCards(keys: string[], levels: Levels): Map<string, Card> {
       byLanguage.set(language, [...(byLanguage.get(language) ?? []), key.slice(split + 1)])
     }
     const filling = [...byLanguage].map(([language, lemmas]) =>
-      fillMeanings([{ name: '', words: lemmas.map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' })) }], language, levels[language] ?? 'comfortable'),
+      fillSenses([{ name: '', words: lemmas.map((lemma) => ({ lemma, surface: lemma, partOfSpeech: '' })) }], language, levels[language] ?? 'comfortable'),
     )
     void Promise.all(filling).then((results) => {
       if (current) setCards(new Map(results.flatMap(([chapter]) => chapter?.words ?? []).map((card) => [keyOf(card), card])))

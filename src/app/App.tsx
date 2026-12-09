@@ -1,18 +1,20 @@
 import { createElement, lazy, startTransition, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { bookVersion, loadBook, loadShelf, loadText, removeBook, saveBook } from '../books/library'
+import { loadBook, loadShelf, removeBook } from '../books/shelf'
 import type { Book, BookInfo, Card } from '../books/model'
-import { pickChapters, warmPicker } from '../books/picking'
+import { warmPicker } from '../books/picking'
+import * as preparing from '../books/preparing'
 import type { Language } from '../picker/lexicon'
-import type { Level } from '../picker/picker'
-import { Library } from './screens/Library'
-import { levelKey, loadSettings, saveSetting, type Levels } from './settings'
+import type { ComfortLevel } from '../picker/picker'
+import { Books } from './screens/Books'
+import { levelKey, loadSettings, saveSetting, type ComfortLevels } from './settings'
 import { changes } from '../lib/database'
-import { statesByKey, statesIn, withState, type WordRecord, type WordState } from '../words/record'
+import { statesByKey, statesIn, withState, type CollectedWord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
 import { afterReview } from '../words/review'
+import { followAccount, resumeAccount, savedAccount, syncAvailable } from '../sync/account'
 
 type Screen =
-  | { name: 'library' }
+  | { name: 'books' }
   | { name: 'add' }
   | { name: 'book'; id: string }
   | { name: 'cards'; deck: Card[]; index: number; ending: string; back: Screen; review?: true }
@@ -20,23 +22,23 @@ type Screen =
   | { name: 'settings' }
 
 export function App() {
-  const [screen, showScreen] = useState<Screen>({ name: 'library' })
+  const [screen, showScreen] = useState<Screen>({ name: 'books' })
   const setScreen = (next: Screen) => startTransition(() => showScreen(next))
   const [shelf, setShelf] = useState<BookInfo[]>()
-  const [records, setRecords] = useState<Map<string, WordRecord>>()
+  const [records, setRecords] = useState<Map<string, CollectedWord>>()
   const latestRecords = useRef(records)
   const words = useMemo(() => statesByKey(records?.values() ?? []), [records])
-  const [levels, showLevels] = useState<Levels>()
+  const [levels, showLevels] = useState<ComfortLevels>()
   const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
-  const [account, setAccount] = useState<string | undefined>(storedEmail)
+  const [account, setAccount] = useState<string | undefined>(savedAccount)
 
-  const showRecords = (next: Map<string, WordRecord>) => {
+  const showRecords = (next: Map<string, CollectedWord>) => {
     latestRecords.current = next
     setRecords(next)
   }
 
-  const setLevel = useCallback((language: Language, next: Level) => {
+  const setLevel = useCallback((language: Language, next: ComfortLevel) => {
     showLevels((current) => ({ ...current, [language]: next }))
     void saveSetting(levelKey(language), next)
   }, [])
@@ -58,7 +60,7 @@ export function App() {
           showLevels(
             Object.fromEntries(
               languages.flatMap((language) => {
-                const value = settings.get(levelKey(language))?.value as Level | undefined
+                const value = settings.get(levelKey(language))?.value as ComfortLevel | undefined
                 return value ? [[language, value]] : []
               }),
             ),
@@ -68,7 +70,7 @@ export function App() {
     }
     loadAll()
     changes.addEventListener('synced', loadAll)
-    if (syncAvailable && signedInBefore()) void connectAccount(setAccount)
+    void resumeAccount(setAccount)
     for (const load of screens) void load()
     whenIdle(() => {
       if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) warmPicker().catch(() => {})
@@ -86,7 +88,7 @@ export function App() {
   }, [])
 
   const markWord = useCallback((key: string, state: WordState | undefined) => {
-    const current = latestRecords.current ?? new Map<string, WordRecord>()
+    const current = latestRecords.current ?? new Map<string, CollectedWord>()
     const saved = current.get(key)
     if (!state && (!saved || saved.deleted)) return
     const record = withState(saved, key, state)
@@ -94,7 +96,7 @@ export function App() {
     void localWords.put([record])
   }, [])
   const recordReview = useCallback((read: string[], revealed: Set<string>) => {
-    const current = latestRecords.current ?? new Map<string, WordRecord>()
+    const current = latestRecords.current ?? new Map<string, CollectedWord>()
     const now = Date.now()
     const changed = read.flatMap((key) => {
       const saved = current.get(key)
@@ -113,20 +115,18 @@ export function App() {
     void loadBook(id)
     setScreen({ name: 'book', id })
   }
-  const known = (language: Language) => {
-    const states = statesIn(words, language)
-    return Object.keys(states).filter((lemma) => states[lemma] === 'known')
+  const reader: preparing.Reader = {
+    lastLanguage,
+    comfortLevel: (language) => levels?.[language],
+    known: (language) => {
+      const states = statesIn(words, language)
+      return Object.keys(states).filter((lemma) => states[lemma] === 'known')
+    },
   }
   const readAs = async (book: Book, language: Language) => {
-    const version = await bookVersion(book.id)
-    const text = await loadText(book.id)
-    if (!text || version === undefined) return undefined
-    const level = levels?.[language] ?? 'comfortable'
-    const chapters = await pickChapters(text, language, level, known(language), () => {})
-    if ((await bookVersion(book.id)) !== version) return undefined
-    const updated = { ...book, language, level, chapters }
-    await saveBook(updated)
-    setShelf((current) => current?.map((info) => (info.id === book.id ? { ...info, language, level } : info)))
+    const updated = await preparing.readAs(book, language, reader)
+    if (!updated) return undefined
+    setShelf((current) => current?.map((info) => (info.id === book.id ? { ...info, language, level: updated.level } : info)))
     readIn(language)
     return updated
   }
@@ -139,7 +139,7 @@ export function App() {
   return (
     <div className="app">
       <header className="top">
-        <button className="logo" onClick={() => setScreen({ name: 'library' })}>
+        <button className="logo" onClick={() => setScreen({ name: 'books' })}>
           learnbefore
         </button>
         <nav aria-label="Main">
@@ -148,7 +148,7 @@ export function App() {
             <span className="search-label">Search</span>
             <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
-          <button className={screen.name === 'words' || screen.name === 'settings' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'library' })}>
+          <button className={screen.name === 'words' || screen.name === 'settings' ? 'tab' : 'tab active'} onClick={() => setScreen({ name: 'books' })}>
             Books
           </button>
           <button className={screen.name === 'words' ? 'tab active' : 'tab'} onClick={() => setScreen({ name: 'words' })} onPointerEnter={loadWords}>
@@ -158,7 +158,7 @@ export function App() {
             className={screen.name === 'settings' ? 'tab sync-trigger active' : 'tab sync-trigger'}
             aria-label="Settings"
             onClick={() => {
-              if (syncAvailable) void connectAccount(setAccount)
+              void followAccount(setAccount)
               setScreen({ name: 'settings' })
             }}
             onPointerEnter={loadSettingsScreen}
@@ -172,17 +172,14 @@ export function App() {
       </header>
       <main>
         <Suspense fallback={null}>
-          {screen.name === 'library' && (
-            <Library shelf={shelf} open={openBook} preload={(id) => void Promise.all([loadBook(id), loadBookPage()])} add={() => setScreen({ name: 'add' })} />
+          {screen.name === 'books' && (
+            <Books shelf={shelf} open={openBook} preload={(id) => void Promise.all([loadBook(id), loadBookPage()])} add={() => setScreen({ name: 'add' })} />
           )}
           {screen.name === 'add' && (
             <AddBook
-              levels={levels}
-              lastLanguage={lastLanguage}
-              known={known}
-              added={async (book) => {
+              reader={reader}
+              added={(book) => {
                 readIn(book.language ?? 'en')
-                await saveBook(book)
                 setShelf((current) => [book, ...(current ?? [])])
                 setScreen({ name: 'book', id: book.id })
               }}
@@ -199,7 +196,7 @@ export function App() {
               remove={() => {
                 void removeBook(screen.id)
                 setShelf((current) => current?.filter((book) => book.id !== screen.id))
-                setScreen({ name: 'library' })
+                setScreen({ name: 'books' })
               }}
             />
           )}
@@ -255,34 +252,6 @@ export function App() {
 
 const languages: Language[] = ['en', 'de']
 const lastLanguageKey = 'learnbefore.lastLanguage'
-
-const syncAvailable = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
-let connecting: Promise<unknown> | undefined
-
-function connectAccount(show: (email: string | undefined) => void) {
-  connecting ??= import('../sync/account').then((account) => account.connect(show))
-  return connecting
-}
-
-function signedInBefore() {
-  if (new URLSearchParams(location.search).has('code')) return true
-  return storedSessionKey() !== undefined
-}
-
-function storedEmail(): string | undefined {
-  const key = storedSessionKey()
-  if (!syncAvailable || !key) return undefined
-  try {
-    const session = JSON.parse(localStorage.getItem(key) ?? 'null') as { user?: { email?: string } } | null
-    return session?.user ? (session.user.email ?? '') : undefined
-  } catch {
-    return undefined
-  }
-}
-
-function storedSessionKey() {
-  return Object.keys(localStorage).find((key) => key.startsWith('sb-') && key.endsWith('-auth-token'))
-}
 
 const [AddBook, loadAddBook] = preloadable(() => import('./screens/AddBook'))
 const [BookPage, loadBookPage] = preloadable(() => import('./screens/BookPage'))

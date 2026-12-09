@@ -1,8 +1,8 @@
 import { request, write } from '../lib/database'
 import type { Language } from '../picker/lexicon'
-import type { Level } from '../picker/picker'
+import type { ComfortLevel } from '../picker/picker'
 
-export type Levels = Partial<Record<Language, Level>>
+export type ComfortLevels = Partial<Record<Language, ComfortLevel>>
 
 export interface Setting {
   key: string

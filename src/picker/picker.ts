@@ -1,7 +1,7 @@
 import { adjectiveForms, americanSpelling, baseForms, length } from './inflections'
 import { internationalFlag, type Entry, type Lexicon, type PhrasePattern, type Sense } from './lexicon'
 
-export type Level = 'gettingBy' | 'comfortable' | 'almostFluent'
+export type ComfortLevel = 'gettingBy' | 'comfortable' | 'almostFluent'
 
 export interface Token {
   surface: string
@@ -26,7 +26,7 @@ export interface WordSense {
   core?: string
 }
 
-export interface PickedWord {
+export interface SessionWord {
   lemma: string
   surface: string
   ipa: string
@@ -47,9 +47,9 @@ export const sentencesPerWord = 3
 export function pickWords(
   lexicon: Lexicon,
   text: Text,
-  level: Level,
+  level: ComfortLevel,
   options: { excluding?: Set<string>; limit?: number; plainWords?: boolean; phrases?: boolean } = {},
-): PickedWord[] {
+): SessionWord[] {
   return new Picker(lexicon, level, options.plainWords ?? false, options.phrases ?? false).pick(text, options.excluding ?? new Set(), options.limit ?? Infinity)
 }
 
@@ -61,19 +61,19 @@ const inflectionEndings: { suffix: string; partsOfSpeech: string[] }[] = [
   { suffix: 's', partsOfSpeech: [...verbs, 'noun'] },
 ]
 
-export const minimumCEFR: Record<Level, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
-const expressiveBonus: Record<Level, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
+export const minimumCEFR: Record<ComfortLevel, number> = { gettingBy: 3, comfortable: 4, almostFluent: 5 }
+const expressiveBonus: Record<ComfortLevel, number> = { gettingBy: 3, comfortable: 6, almostFluent: 6 }
 const modifierBonus = 2
 const flagPenalty = 8
 const anchorDiscount = 0.5
 const stopThreshold = 30
 const expressiveStopThreshold = 26
 const commonRank = 10_000
-const everydayRank: Record<Level, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
-const germanEverydayRank: Record<Level, number> = { gettingBy: 1_500, comfortable: 3_000, almostFluent: 5_000 }
+const everydayRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: 3_000, almostFluent: 5_000 }
+const germanEverydayRank: Record<ComfortLevel, number> = { gettingBy: 1_500, comfortable: 3_000, almostFluent: 5_000 }
 const coordinators = new Set(['und', 'oder', 'aber', 'sondern', 'denn'])
-const plainRank: Record<Level, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
-const familiarRank: Record<Level, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
+const plainRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: commonRank, almostFluent: commonRank }
+const familiarRank: Record<ComfortLevel, number> = { gettingBy: 0, comfortable: 20_000, almostFluent: 20_000 }
 const phrasePenalty = 8
 const extraMeaningPenalty = 2
 const maximumMeaningPenalty = 8
@@ -100,7 +100,7 @@ class Picker {
 
   constructor(
     private readonly lexicon: Lexicon,
-    private readonly level: Level,
+    private readonly level: ComfortLevel,
     private readonly plainWords = false,
     private readonly phrases = false,
   ) {
@@ -108,7 +108,7 @@ class Picker {
     this.capitalizesNouns = lexicon.language === 'de'
   }
 
-  pick({ sentences, tokens }: Text, excluding: Set<string>, limit: number): PickedWord[] {
+  pick({ sentences, tokens }: Text, excluding: Set<string>, limit: number): SessionWord[] {
     const lowered = tokens.map((token) => normalized(token.surface))
     const lowercaseWords = new Set(lowered.filter((_, i) => !isCapitalized(tokens[i].surface)))
     const found = new Map<string, Found>()
@@ -345,7 +345,7 @@ class Picker {
     return level ?? 1
   }
 
-  private pickedWord(found: Found): PickedWord {
+  private pickedWord(found: Found): SessionWord {
     const candidates = candidateSenses(found.entry, onlyPartOfSpeech(found))
     const senses = candidates
       .filter((index) => this.senseScore(found.entry.senses[index], found.entry) !== undefined)

@@ -2,7 +2,7 @@ import type { Language } from '../picker/lexicon'
 
 export type WordState = 'seen' | 'known'
 
-export interface WordRecord {
+export interface CollectedWord {
   key: string
   lemma: string
   language: string
@@ -22,7 +22,7 @@ export function keyOf(word: { lemma: string; language?: Language }): string {
   return wordKey(word.language ?? 'en', word.lemma)
 }
 
-export function withState(record: WordRecord | undefined, key: string, state: WordState | undefined, now = Date.now()): WordRecord {
+export function withState(record: CollectedWord | undefined, key: string, state: WordState | undefined, now = Date.now()): CollectedWord {
   const split = key.indexOf(':')
   const [language, lemma] = [key.slice(0, split), key.slice(split + 1)]
   const base = record ?? { key, lemma, language, state: 'seen', date: now, box: 0, updatedAt: now }
@@ -31,14 +31,14 @@ export function withState(record: WordRecord | undefined, key: string, state: Wo
   return { ...alive, state, date: deleted ? now : alive.date, updatedAt: now }
 }
 
-export function merge(a: WordRecord, b: WordRecord): WordRecord {
+export function merge(a: CollectedWord, b: CollectedWord): CollectedWord {
   const latest = b.updatedAt > a.updatedAt || (b.updatedAt === a.updatedAt && rank(b) > rank(a)) ? b : a
   const reviewed = (b.reviewedAt ?? 0) > (a.reviewedAt ?? 0) ? b : a
   if (latest.deleted) return latest
   return { ...latest, date: Math.max(a.date, b.date), box: reviewed.box, reviewedAt: reviewed.reviewedAt }
 }
 
-export function statesByKey(records: Iterable<WordRecord>): Record<string, WordState> {
+export function statesByKey(records: Iterable<CollectedWord>): Record<string, WordState> {
   const states: Record<string, WordState> = {}
   for (const record of records) if (!record.deleted) states[record.key] = record.state
   return states
@@ -51,7 +51,7 @@ export function statesIn(states: Record<string, WordState>, language: Language):
   return found
 }
 
-function rank(record: WordRecord): number {
+function rank(record: CollectedWord): number {
   if (record.deleted) return 0
   return record.state === 'known' ? 2 : 1
 }

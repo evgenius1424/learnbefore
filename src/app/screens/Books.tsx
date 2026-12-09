@@ -1,7 +1,7 @@
 import type { BookInfo } from '../../books/model'
 import { Cover, PlusIcon } from '../parts'
 
-export function Library({ shelf, open, preload, add }: { shelf: BookInfo[]; open: (id: string) => void; preload: (id: string) => void; add: () => void }) {
+export function Books({ shelf, open, preload, add }: { shelf: BookInfo[]; open: (id: string) => void; preload: (id: string) => void; add: () => void }) {
   return (
     <>
       <h1 className="title">Your books</h1>

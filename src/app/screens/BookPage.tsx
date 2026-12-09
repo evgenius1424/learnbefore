@@ -13,12 +13,12 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Toaster, toast } from '@/components/ui/toast'
 import { bookLanguage, nextSession } from '../../books/cards'
-import { cachedBook, loadBook, loadText } from '../../books/library'
+import { cachedBook, loadBook, loadText } from '../../books/shelf'
 import { languageNames } from '../../books/language'
 import type { Language } from '../../picker/lexicon'
 import type { Book, Card, Chapter } from '../../books/model'
 import { statesIn, wordKey, type WordState } from '../../words/record'
-import { Cover, DictionaryLink, Headword, OtherMeanings, SpeakerIcon, highlighted, readable, speak, useMeaning } from '../parts'
+import { Cover, DictionaryLink, Headword, OtherSenses, SpeakerIcon, highlighted, readable, speak, useSense } from '../parts'
 
 export default function BookPage({
   id,
@@ -257,7 +257,7 @@ function Chip({
 }
 
 function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void }) {
-  const [meaning, others, choose] = useMeaning(card)
+  const [meaning, others, choose] = useSense(card)
   return (
     <div className="peek-body">
       <div className="peek-head">
@@ -274,7 +274,7 @@ function WordPeek({ card, know }: { card: Card; know: (lemma: string) => void })
       {card.ipa && <span className="peek-ipa">/{readable(card.ipa)}/</span>}
       <PopoverDescription className="peek-meaning">{meaning.meaning}</PopoverDescription>
       {meaning.example && <p className="peek-example">{highlighted(meaning.example, card)}</p>}
-      <OtherMeanings others={others} choose={choose} className="peek-also" />
+      <OtherSenses others={others} choose={choose} className="peek-also" />
       <button className="peek-known" onClick={() => know(card.lemma)}>
         I know this one
       </button>
