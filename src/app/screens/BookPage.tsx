@@ -94,20 +94,22 @@ export default function BookPage({
         <div className="cover-large">
           <Cover title={book.title} />
         </div>
-        <button
-          className="primary"
-          onClick={() =>
-            learn(
-              nextSession(
-                book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'),
-                (lemma) => words[lemma] === 'seen',
-              ),
-              'Enjoy the book',
-            )
-          }
-        >
-          Learn the next words
-        </button>
+        {book.chapters.length > 0 && (
+          <button
+            className="primary"
+            onClick={() =>
+              learn(
+                nextSession(
+                  book.chapters.flatMap((chapter) => chapter.words).filter((card) => words[card.lemma] !== 'known'),
+                  (lemma) => words[lemma] === 'seen',
+                ),
+                'Enjoy the book',
+              )
+            }
+          >
+            Learn the next words
+          </button>
+        )}
         {hasText &&
           otherLanguages(language).map((other) => (
             <button
@@ -140,6 +142,7 @@ export default function BookPage({
         </AlertDialog>
       </aside>
       <div className="chapters">
+        {book.chapters.length === 0 && <p className="all-known">Nothing needs preparation here</p>}
         {book.chapters.map((chapter, index) => (
           <ChapterSection
             key={index}

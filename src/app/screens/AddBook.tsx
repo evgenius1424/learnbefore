@@ -42,7 +42,6 @@ export default function AddBook({
       const chapters = await pickChapters(text, language, level, known(language), (index) =>
         setReading((current) => current && { ...current, ready: new Set(current.ready).add(index) }),
       )
-      if (chapters.length === 0) throw new Error('No words worth learning here')
       const id = crypto.randomUUID()
       await saveText(id, text)
       await added({ id, title: text.title, language, level, added: Date.now(), chapters })
