@@ -251,7 +251,6 @@ export function App() {
               levels={levels}
               lastLanguage={lastLanguage}
               review={(deck) => learn(deck, 'Enjoy your reading', screen, true)}
-              start={() => setScreen(shelf.length ? { name: 'books' } : { name: 'add' })}
             />
           )}
         </Suspense>
