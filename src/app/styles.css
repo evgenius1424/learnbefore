@@ -1359,3 +1359,502 @@ a.round {
   align-items: center;
   padding: 10px 12px;
 }
+
+/* The first visit explains the reading ritual; Books stays compact afterwards. */
+.welcome {
+  padding-top: 40px;
+}
+
+.welcome-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.welcome-eyebrow {
+  margin: 0;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.welcome-copy h1 {
+  margin: 22px 0;
+  font-family: var(--serif);
+  font-size: clamp(44px, 4.7vw, 60px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.welcome-intro {
+  max-width: 430px;
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.welcome-description {
+  max-width: 430px;
+  margin: 0 0 28px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.welcome-copy .primary {
+  display: inline-flex;
+  gap: 32px;
+  align-items: center;
+  min-height: 48px;
+}
+
+.welcome-formats {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+.welcome-example {
+  padding: 28px;
+  border: 1px solid var(--edge);
+  border-radius: 26px;
+  background: var(--raised);
+}
+
+.example-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.welcome-example h2 {
+  margin: 18px 0 6px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.example-instruction {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.example-words {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.example-words button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soft);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.example-words button[aria-pressed='true'] {
+  background: var(--wash);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.word-preview {
+  padding: 26px;
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.example-card {
+  min-height: 320px;
+}
+
+.word-preview .welcome-eyebrow {
+  color: var(--dim);
+}
+
+.example-headword {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.example-headword :is(h2, h3) {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.example-speaker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+
+.example-speaker:focus-visible {
+  outline-color: var(--ink);
+}
+
+.example-ipa {
+  margin: 5px 0 22px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.example-meaning {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.example-sentence {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.example-sentence u {
+  text-decoration-color: var(--dim);
+  text-underline-offset: 4px;
+}
+
+.welcome-how {
+  margin-top: 80px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.welcome-how h2 {
+  margin: 10px 0 32px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.welcome-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.step-number {
+  display: block;
+  color: var(--faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome-steps h3 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.welcome-steps p {
+  margin: 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.welcome-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.welcome-footer p {
+  margin: 0;
+}
+
+.welcome-footer p span {
+  color: var(--dim);
+}
+
+.books-heading {
+  margin: 24px 0 36px;
+}
+
+.books-heading .title {
+  margin: 0 0 12px;
+}
+
+.books-heading p {
+  margin: 0;
+}
+
+.book.book-entry {
+  flex-direction: column;
+}
+
+.book-entry .cover {
+  min-height: 260px;
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.books-empty {
+  max-width: 440px;
+  color: var(--dim);
+}
+
+.books-empty .primary {
+  margin-top: 12px;
+}
+
+.add-book-intro {
+  margin: -10px 0 0;
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+.add-book-privacy {
+  margin: -8px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+@media (max-width: 800px) {
+  .welcome {
+    padding-top: 16px;
+  }
+
+  .welcome-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .welcome-copy {
+    max-width: 560px;
+  }
+
+  .welcome-copy h1 {
+    font-size: clamp(40px, 7.5vw, 60px);
+  }
+
+  .welcome-break {
+    display: none;
+  }
+
+  .welcome-example {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .welcome-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .welcome-how {
+    margin-top: 48px;
+  }
+
+  .welcome-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .welcome-example {
+    padding: 20px;
+  }
+
+  .word-preview {
+    padding: 20px;
+  }
+
+  .example-words {
+    gap: 6px;
+  }
+
+  .example-words button {
+    padding-inline: 12px;
+  }
+}
+
+.example-words {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.books-heading {
+  position: relative;
+  padding-right: 150px;
+}
+
+.books-about {
+  position: absolute;
+  top: 4px;
+  right: 0;
+}
+
+.welcome-back {
+  margin: -20px 0 24px;
+  padding-left: 0;
+}
+
+@media (max-width: 560px) {
+  .books-heading {
+    padding-right: 0;
+  }
+
+  .books-about {
+    position: static;
+    margin-top: 12px;
+    padding-left: 0;
+  }
+}
+
+.welcome-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-decoration: underline dotted var(--dim);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  cursor: pointer;
+}
+
+.welcome-word:hover,
+.welcome-word[aria-expanded='true'] {
+  color: var(--ink);
+  text-decoration-style: solid;
+}
+
+.welcome-definition {
+  position: relative;
+  width: min(380px, calc(100vw - 32px));
+  max-height: var(--available-height);
+  overflow: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.welcome-definition-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--dim);
+  font-size: 26px;
+}
+
+.welcome-definition-note {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.words-empty {
+  max-width: 860px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--raised);
+}
+
+.words-empty h2 {
+  margin: 14px 0 16px;
+  max-width: 540px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.words-empty-intro {
+  max-width: 540px;
+  margin: 0;
+  color: var(--dim);
+  line-height: 1.8;
+}
+
+.words-empty .primary {
+  margin-top: 28px;
+}
+
+.welcome-encounter-phrase {
+  white-space: nowrap;
+}
+
+/* Every example contributes to sizing, so changing words never moves the page. */
+.example-text-stack {
+  display: grid;
+}
+
+.example-text-stack > p {
+  grid-area: 1 / 1;
+}
+
+.example-text-stack > [aria-hidden='true'] {
+  visibility: hidden;
+}

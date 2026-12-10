@@ -21,7 +21,7 @@ export default function SearchDialog({
   words: Record<string, WordState>
   openBook: (id: string) => void
   openWord: (card: Card) => void
-  goTo: (screen: 'add' | 'words') => void
+  goTo: (screen: 'add' | 'books' | 'words' | 'settings') => void
 }) {
   const books = useAllBooks(shelf)
   useLockedPage(open)
@@ -36,14 +36,14 @@ export default function SearchDialog({
       const card = cards.get(id)
       if (card) openWord(card)
     }
-    if (kind === 'go') goTo(id as 'add' | 'words')
+    if (kind === 'go' && (id === 'add' || id === 'books' || id === 'words' || id === 'settings')) goTo(id)
   }
 
   return (
     <>
-      <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Find a word or a book" className="search">
+      <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Find a book, word or setting" className="search">
         <Command onAction={run} filter={matches}>
-          <CommandInput placeholder="Find a word or a book" />
+          <CommandInput placeholder="Find a book, word or setting" />
           <CommandEmpty className="text-muted-foreground empty:hidden">Nothing here yet</CommandEmpty>
           <CommandList className="search-list">
             {shelf.length > 0 && (
@@ -76,11 +76,22 @@ export default function SearchDialog({
               </CommandGroup>
             )}
             <CommandGroup heading="Go to">
+              <CommandItem value="go:books" label="Books" className="search-item data-highlighted:bg-accent">
+                Books
+              </CommandItem>
               <CommandItem value="go:add" label="Add a book" keywords={['upload', 'epub']} className="search-item data-highlighted:bg-accent">
                 Add a book
               </CommandItem>
               <CommandItem value="go:words" label="Your words" keywords={['known', 'review']} className="search-item data-highlighted:bg-accent">
                 Your words
+              </CommandItem>
+              <CommandItem
+                value="go:settings"
+                label="Settings"
+                keywords={['reading', 'level', 'language', 'sync', 'account']}
+                className="search-item data-highlighted:bg-accent"
+              >
+                Settings
               </CommandItem>
             </CommandGroup>
           </CommandList>

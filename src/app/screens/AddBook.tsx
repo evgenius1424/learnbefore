@@ -57,6 +57,7 @@ export default function AddBook({ reader, added }: { reader: Reader; added: (boo
   return (
     <div className="narrow form">
       <h1 className="title">Add a book</h1>
+      <p className="add-book-intro">Choose a book file or paste a chapter. We’ll find the words to learn before you read.</p>
       <label
         className={dragging ? 'drop dragging' : 'drop'}
         onDragOver={(event) => {
@@ -75,6 +76,7 @@ export default function AddBook({ reader, added }: { reader: Reader; added: (boo
         <UploadIcon />
         <span className="big">Drop a book</span>
         <span className="muted">or choose a file</span>
+        <span className="small muted">EPUB, PDF, Kindle, Word and more</span>
         <input type="file" accept={acceptedFiles} onChange={(event) => chooseFile(event.target.files?.[0])} />
       </label>
       <label className="field">
@@ -89,6 +91,7 @@ export default function AddBook({ reader, added }: { reader: Reader; added: (boo
           placeholder="A chapter or a whole book"
         />
       </label>
+      <p className="add-book-privacy">Processed on this device. No account needed.</p>
       {problem && <p className="problem">{problem}</p>}
       {pasted.trim() && (
         <div className="paste-actions">

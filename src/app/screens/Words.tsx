@@ -16,6 +16,7 @@ export default function Words({
   levels,
   lastLanguage,
   review,
+  start,
 }: {
   shelf: BookInfo[]
   words: Record<string, WordState>
@@ -23,6 +24,7 @@ export default function Words({
   levels: ComfortLevels
   lastLanguage: Language
   review: (deck: Card[]) => void
+  start: () => void
 }) {
   const books = useAllBooks(shelf)
   const cards = new Map<string, Card>()
@@ -51,6 +53,17 @@ export default function Words({
           </button>
         )}
       </div>
+      {Object.keys(words).length === 0 && (
+        <section className="words-empty" aria-labelledby="words-empty-title">
+          <h2 id="words-empty-title">The words you learn will be here.</h2>
+          <p className="words-empty-intro">
+            The words you read on cards will appear here, with their meanings. Come back for a short review whenever you like.
+          </p>
+          <button className="primary large" onClick={start}>
+            {shelf.length ? 'Choose a book' : 'Add a book'} <span aria-hidden="true">↗</span>
+          </button>
+        </section>
+      )}
       <div className="word-list">
         {list.map((card) => (
           <div key={keyOf(card)} className="word-row">

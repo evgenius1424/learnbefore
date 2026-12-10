@@ -32,6 +32,12 @@ export function App() {
   const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
   const [searching, setSearching] = useState<boolean>()
   const [account, setAccount] = useState<string | undefined>(savedAccount)
+  const [hasStarted, setHasStarted] = useState(() => localStorage.getItem('learnbefore.started') === 'true')
+
+  const rememberStarted = useCallback(() => {
+    localStorage.setItem('learnbefore.started', 'true')
+    setHasStarted(true)
+  }, [])
 
   const showRecords = (next: Map<string, CollectedWord>) => {
     latestRecords.current = next
@@ -50,9 +56,18 @@ export function App() {
 
   useEffect(() => {
     const loadAll = () => {
-      loadShelf().then(setShelf, () => setShelf([]))
+      loadShelf().then(
+        (books) => {
+          setShelf(books)
+          if (books.length) rememberStarted()
+        },
+        () => setShelf([]),
+      )
       localWords.all().then(
-        (list) => showRecords(new Map(list.map((record) => [record.key, record]))),
+        (list) => {
+          showRecords(new Map(list.map((record) => [record.key, record])))
+          if (list.length) rememberStarted()
+        },
         () => showRecords(new Map()),
       )
       loadSettings().then(
@@ -85,7 +100,7 @@ export function App() {
       window.removeEventListener('keydown', onKey)
       changes.removeEventListener('synced', loadAll)
     }
-  }, [])
+  }, [rememberStarted])
 
   const markWord = useCallback((key: string, state: WordState | undefined) => {
     const current = latestRecords.current ?? new Map<string, CollectedWord>()
@@ -173,12 +188,19 @@ export function App() {
       <main>
         <Suspense fallback={null}>
           {screen.name === 'books' && (
-            <Books shelf={shelf} open={openBook} preload={(id) => void Promise.all([loadBook(id), loadBookPage()])} add={() => setScreen({ name: 'add' })} />
+            <Books
+              shelf={shelf}
+              hasStarted={hasStarted}
+              open={openBook}
+              preload={(id) => void Promise.all([loadBook(id), loadBookPage()])}
+              add={() => setScreen({ name: 'add' })}
+            />
           )}
           {screen.name === 'add' && (
             <AddBook
               reader={reader}
               added={(book) => {
+                rememberStarted()
                 readIn(book.language ?? 'en')
                 setShelf((current) => [book, ...(current ?? [])])
                 setScreen({ name: 'book', id: book.id })
@@ -229,6 +251,7 @@ export function App() {
               levels={levels}
               lastLanguage={lastLanguage}
               review={(deck) => learn(deck, 'Enjoy your reading', screen, true)}
+              start={() => setScreen(shelf.length ? { name: 'books' } : { name: 'add' })}
             />
           )}
         </Suspense>
@@ -241,7 +264,10 @@ export function App() {
               words={words}
               openBook={openBook}
               openWord={(card) => learn([card], 'Enjoy your reading', screen.name === 'cards' ? screen.back : screen)}
-              goTo={(name) => setScreen(name === 'add' ? { name: 'add' } : { name: 'words' })}
+              goTo={(name) => {
+                if (name === 'settings') void followAccount(setAccount)
+                setScreen({ name })
+              }}
             />
           </Suspense>
         )}
