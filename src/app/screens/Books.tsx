@@ -1,7 +1,21 @@
 import type { BookInfo } from '../../books/model'
 import { Cover, PlusIcon } from '../parts'
+import { Welcome } from './Welcome'
 
-export function Books({ shelf, open, preload, add }: { shelf: BookInfo[]; open: (id: string) => void; preload: (id: string) => void; add: () => void }) {
+export function Books({
+  shelf,
+  hasStarted,
+  open,
+  preload,
+  add,
+}: {
+  shelf: BookInfo[]
+  hasStarted: boolean
+  open: (id: string) => void
+  preload: (id: string) => void
+  add: () => void
+}) {
+  if (!shelf.length && !hasStarted) return <Welcome add={add} />
   return (
     <>
       <h1 className="title">Your books</h1>

@@ -51,6 +51,7 @@ export default function Words({
           </button>
         )}
       </div>
+      {Object.keys(words).length === 0 && <p className="muted">Words from your cards gather here.</p>}
       <div className="word-list">
         {list.map((card) => (
           <div key={keyOf(card)} className="word-row">

@@ -31,12 +31,12 @@ export default function Settings({
               value={levels[language] ?? 'comfortable'}
               onValueChange={(value) => value && setLevel(language, value as ComfortLevel)}
             >
-              <SelectTrigger className="level compact">
+              <SelectTrigger className="level compact" aria-label={`${languageNames[language]} reading level`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="rounded-2xl p-1.5">
                 {levelChoices.map((item) => (
-                  <SelectItem key={item.value} value={item.value} className="py-2.5 pl-3 text-base">
+                  <SelectItem key={item.value} value={item.value} showIndicator={false} className="py-2.5 pl-3 text-base">
                     {item.label}
                   </SelectItem>
                 ))}

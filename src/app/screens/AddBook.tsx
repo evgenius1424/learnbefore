@@ -75,6 +75,7 @@ export default function AddBook({ reader, added }: { reader: Reader; added: (boo
         <UploadIcon />
         <span className="big">Drop a book</span>
         <span className="muted">or choose a file</span>
+        <span className="small muted">EPUB, PDF, Kindle, Word and more</span>
         <input type="file" accept={acceptedFiles} onChange={(event) => chooseFile(event.target.files?.[0])} />
       </label>
       <label className="field">
