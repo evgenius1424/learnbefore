@@ -1359,3 +1359,40 @@ a.round {
   align-items: center;
   padding: 10px 12px;
 }
+
+/* Opt-in Liquid Glass experiment: only the reading-level control in Settings. */
+.settings .glass-reading-level-trigger {
+  position: relative;
+  width: 184px;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  padding: 8px 12px;
+  border-color: var(--edge);
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.glass-reading-level-popup {
+  min-width: 184px;
+  padding: 6px;
+  color: var(--ink);
+  outline: none;
+}
+
+.glass-reading-level-popup[data-glass-off] {
+  background: var(--popover) !important;
+  border-color: var(--edge) !important;
+}
+
+.glass-reading-level-list {
+  border-radius: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.glass-reading-level-list [data-highlighted] {
+  background: var(--accent);
+}

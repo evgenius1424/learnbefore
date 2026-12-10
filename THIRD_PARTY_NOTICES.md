@@ -33,3 +33,5 @@ Learnbefore is built on open data, fonts and libraries. Thank you to their autho
 | [Lucide](https://lucide.dev)                                         | ISC        |
 | class-variance-authority                                             | Apache-2.0 |
 | cn, tw-animate-css, Tailwind CSS                                     | MIT        |
+
+The opt-in reading-level experiment vendors [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) at commit `476bd84cf60d344ce76c76625bfde2ece43bfe4b`, under the [MIT licence](public/licenses/Liquid-Glass-UI.txt).

@@ -8,7 +8,7 @@ export default defineConfig({
   worker: { format: 'es' },
   test: { testTimeout: 60_000 },
   lint: {
-    ignorePatterns: ['dist/**', 'public/**', 'parity/**', 'src/components/ui/**'],
+    ignorePatterns: ['dist/**', 'public/**', 'parity/**', 'src/components/ui/**', 'src/components/liquid-glass/**'],
     plugins: ['typescript', 'react', 'react-perf', 'jsx-a11y', 'import', 'oxc', 'unicorn', 'promise'],
     options: { typeAware: true, typeCheck: true },
     rules: {
@@ -26,6 +26,6 @@ export default defineConfig({
     singleQuote: true,
     semi: false,
     printWidth: 160,
-    ignorePatterns: ['public/**', 'parity/*/golden/**', 'tests/books/**'],
+    ignorePatterns: ['public/**', 'parity/*/golden/**', 'tests/books/**', 'src/components/liquid-glass/**'],
   },
 })
