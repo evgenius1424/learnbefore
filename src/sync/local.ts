@@ -4,7 +4,8 @@ import { forget } from '../books/shelf'
 import type { BookInfo, Chapter } from '../books/model'
 import { fillSenses } from '../books/picking'
 import { changes, database, request, write } from '../lib/database'
-import { merge, type CollectedWord } from '../words/record'
+import { observe } from '../lib/clock'
+import { merge, sameWord, type CollectedWord } from '../words/record'
 
 export interface SyncRecord {
   kind: string
@@ -90,9 +91,11 @@ async function read(id: string): Promise<SyncRecord | undefined> {
 
 async function apply(remote: SyncRecord): Promise<boolean> {
   if (remote.kind === 'word') {
-    const { lemma, language, state, date, box, reviewedAt } = remote.data as CollectedWord
+    const { lemma, language, state, date, box, reviewedAt, born } = remote.data as CollectedWord
     const incoming: CollectedWord = { key: remote.key, lemma, language, state, date, box, updatedAt: remote.updatedAt }
     if (reviewedAt !== undefined) incoming.reviewedAt = reviewedAt
+    if (born !== undefined) incoming.born = born
+    observe(remote.updatedAt, reviewedAt, born)
     if (remote.deleted) incoming.deleted = true
     let changed = false
     await write(['words'], (transaction) => {
@@ -101,7 +104,7 @@ async function apply(remote: SyncRecord): Promise<boolean> {
       found.onsuccess = () => {
         const local = found.result as CollectedWord | undefined
         const merged = local ? merge(incoming, local) : incoming
-        if (local && JSON.stringify(merged) === JSON.stringify(local)) return
+        if (local && sameWord(merged, local)) return
         changed = true
         store.put(merged)
       }
@@ -109,6 +112,7 @@ async function apply(remote: SyncRecord): Promise<boolean> {
     return changed
   }
   if (remote.kind === 'book') {
+    observe(remote.updatedAt)
     const local = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(remote.key))
     if (local && (local.updatedAt ?? local.added) > remote.updatedAt) return false
     const { chapters: wire, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: WireChapter[] }
@@ -132,6 +136,7 @@ async function apply(remote: SyncRecord): Promise<boolean> {
     return changed
   }
   if (remote.kind === 'setting') {
+    observe(remote.updatedAt)
     const local = await request<Setting | undefined>('settings', 'readonly', (store) => store.get(remote.key))
     if (local && local.updatedAt > remote.updatedAt) return false
     const value = (remote.data as { value: unknown }).value

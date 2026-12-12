@@ -1,3 +1,4 @@
+import { stamp } from '../lib/clock'
 import { request, write } from '../lib/database'
 import type { Language } from '../picker/lexicon'
 import type { ComfortLevel } from '../picker/picker'
@@ -20,7 +21,7 @@ export function levelKey(language: Language): string {
   return language === 'en' ? 'level' : `level:${language}`
 }
 
-export function saveSetting(key: string, value: unknown, updatedAt = Date.now()): Promise<void> {
+export function saveSetting(key: string, value: unknown, updatedAt = stamp()): Promise<void> {
   return write(['settings'], (transaction) => transaction.objectStore('settings').put({ key, value, updatedAt }), [`setting:${key}`])
 }
 

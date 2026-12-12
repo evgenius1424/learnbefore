@@ -1,3 +1,4 @@
+import { stamp } from '../lib/clock'
 import { request, write } from '../lib/database'
 import type { Book, BookInfo } from './model'
 import type { BookText } from './text'
@@ -35,7 +36,7 @@ export async function loadAllBooks(shelf: BookInfo[]): Promise<Book[]> {
 
 export async function saveBook(book: Book, options: { text?: BookText; version?: number } = {}): Promise<boolean> {
   const { chapters, ...info } = book
-  const stamped = { ...info, updatedAt: Date.now() }
+  const stamped = { ...info, updatedAt: stamp() }
   let saved = options.version === undefined
   await write(
     ['shelf', 'chapters', 'texts'],
@@ -76,7 +77,7 @@ export async function removeBook(id: string): Promise<void> {
   await write(
     ['shelf', 'chapters', 'texts'],
     (transaction) => {
-      transaction.objectStore('shelf').put({ ...info, updatedAt: Date.now(), deleted: true })
+      transaction.objectStore('shelf').put({ ...info, updatedAt: stamp(), deleted: true })
       transaction.objectStore('chapters').delete(id)
       transaction.objectStore('texts').delete(id)
     },
