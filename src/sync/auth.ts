@@ -1,5 +1,5 @@
 import { createClient, type Session } from '@supabase/supabase-js'
-import { cursorKey, signedOut, startSync, type Sync } from './engine'
+import { signedOut, startSync, type Sync } from './engine'
 import { supabaseRemote } from './supabase'
 
 import type { Provider } from './account'
@@ -55,6 +55,9 @@ function follow(session: Session | null) {
   if (!account) return
   if (new URLSearchParams(location.search).has('code')) history.replaceState(null, '', location.pathname + location.hash)
   const remote = supabaseRemote(client)
-  const firstSignIn = localStorage.getItem(cursorKey(account)) === null
-  running = { account, sync: startSync(remote, account, { firstSignIn }) }
+  const previous = localStorage.getItem(lastAccountKey)
+  localStorage.setItem(lastAccountKey, account)
+  running = { account, sync: startSync(remote, account, { mergeLocal: previous === null || previous === account }) }
 }
+
+const lastAccountKey = 'learnbefore.lastAccount'

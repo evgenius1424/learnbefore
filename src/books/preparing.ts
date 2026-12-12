@@ -2,7 +2,7 @@ import type { Language } from '../picker/lexicon'
 import type { ComfortLevel } from '../picker/picker'
 import type { BookText } from './text'
 import { detectLanguage } from './language'
-import { bookVersion, loadText, saveBook, saveText } from './shelf'
+import { bookVersion, loadText, saveBook } from './shelf'
 import type { Book } from './model'
 import { pickChapters } from './picking'
 
@@ -19,8 +19,7 @@ export async function addBook(text: BookText, reader: Reader, onChapter: (index:
   const language = detected ?? reader.lastLanguage
   const { level, chapters } = await pick(text, language, reader, onChapter)
   const book: Book = { id: crypto.randomUUID(), title: text.title, language, level, added: Date.now(), chapters }
-  await saveText(book.id, text)
-  await saveBook(book)
+  await saveBook(book, { text })
   return book
 }
 
@@ -29,10 +28,8 @@ export async function readAs(book: Book, language: Language, reader: Reader): Pr
   const text = await loadText(book.id)
   if (!text || version === undefined) return undefined
   const { level, chapters } = await pick(text, language, reader)
-  if ((await bookVersion(book.id)) !== version) return undefined
   const updated = { ...book, language, level, chapters }
-  await saveBook(updated)
-  return updated
+  return (await saveBook(updated, { version })) ? updated : undefined
 }
 
 async function pick(text: BookText, language: Language, reader: Reader, onChapter: (index: number) => void = () => {}) {

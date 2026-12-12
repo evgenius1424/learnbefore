@@ -28,6 +28,7 @@ export function withState(record: CollectedWord | undefined, key: string, state:
   const base = record ?? { key, lemma, language, state: 'seen', date: now, box: 0, updatedAt: now }
   if (!state) return { ...base, state: 'seen', box: 0, reviewedAt: undefined, updatedAt: now, deleted: true }
   const { deleted, ...alive } = base
+  if (state === 'seen' && alive.state === 'known' && !deleted) return { ...alive, state, box: 0, reviewedAt: now, updatedAt: now }
   return { ...alive, state, date: deleted ? now : alive.date, updatedAt: now }
 }
 
