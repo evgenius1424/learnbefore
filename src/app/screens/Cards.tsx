@@ -45,11 +45,12 @@ export default function Cards({
     [],
   )
 
+  useEffect(() => {
+    if (card && !words[keyOf(card)]) markWord(keyOf(card), 'seen')
+  }, [card, words, markWord])
+
   const commit = (next: number) => {
-    if (card && next > index) {
-      read.current.add(keyOf(card))
-      if (!words[keyOf(card)]) markWord(keyOf(card), 'seen')
-    }
+    if (card && next > index) read.current.add(keyOf(card))
     move(next)
   }
 
@@ -59,7 +60,6 @@ export default function Cards({
   })
 
   const leave = () => {
-    if (single && card && !words[keyOf(card)]) markWord(keyOf(card), 'seen')
     close()
   }
 
