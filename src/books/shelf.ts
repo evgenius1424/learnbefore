@@ -33,27 +33,35 @@ export async function loadAllBooks(shelf: BookInfo[]): Promise<Book[]> {
   return all.filter((book): book is Book => Boolean(book))
 }
 
-export async function saveBook(book: Book): Promise<void> {
+export async function saveBook(book: Book, options: { text?: BookText; version?: number } = {}): Promise<boolean> {
   const { chapters, ...info } = book
   const stamped = { ...info, updatedAt: Date.now() }
-  remember({ ...stamped, chapters })
+  let saved = options.version === undefined
   await write(
-    ['shelf', 'chapters'],
+    ['shelf', 'chapters', 'texts'],
     (transaction) => {
-      transaction.objectStore('shelf').put(stamped)
-      transaction.objectStore('chapters').put({ id: book.id, chapters })
+      const store = () => {
+        saved = true
+        transaction.objectStore('shelf').put(stamped)
+        transaction.objectStore('chapters').put({ id: book.id, chapters })
+        if (options.text) transaction.objectStore('texts').put({ id: book.id, text: options.text })
+      }
+      if (options.version === undefined) return store()
+      const found = transaction.objectStore('shelf').get(book.id)
+      found.onsuccess = () => {
+        const current = found.result as BookInfo | undefined
+        if (current && !current.deleted && (current.updatedAt ?? current.added) === options.version) store()
+      }
     },
     [`book:${book.id}`],
   )
+  if (saved) remember({ ...stamped, chapters })
+  return saved
 }
 
 export async function bookVersion(id: string): Promise<number | undefined> {
   const stored = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id))
   return stored && !stored.deleted ? (stored.updatedAt ?? stored.added) : undefined
-}
-
-export function saveText(id: string, text: BookText): Promise<void> {
-  return write(['texts'], (transaction) => transaction.objectStore('texts').put({ id, text }))
 }
 
 export async function loadText(id: string): Promise<BookText | undefined> {
@@ -66,14 +74,14 @@ export async function removeBook(id: string): Promise<void> {
   forget(id)
   if (!info) return
   await write(
-    ['shelf', 'chapters'],
+    ['shelf', 'chapters', 'texts'],
     (transaction) => {
       transaction.objectStore('shelf').put({ ...info, updatedAt: Date.now(), deleted: true })
       transaction.objectStore('chapters').delete(id)
+      transaction.objectStore('texts').delete(id)
     },
     [`book:${id}`],
   )
-  await write(['texts'], (transaction) => transaction.objectStore('texts').delete(id))
 }
 
 export function remember(book: Book) {

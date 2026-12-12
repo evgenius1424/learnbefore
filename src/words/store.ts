@@ -4,6 +4,7 @@ import { withState, wordKey, type CollectedWord, type WordState } from './record
 export interface WordStore {
   all(): Promise<CollectedWord[]>
   put(records: CollectedWord[]): Promise<void>
+  update(keys: string[], change: (stored: CollectedWord | undefined) => CollectedWord | undefined): Promise<void>
 }
 
 export const localWords: WordStore = {
@@ -18,6 +19,22 @@ export const localWords: WordStore = {
         for (const record of records) transaction.objectStore('words').put(record)
       },
       records.map((record) => `word:${record.key}`),
+    )
+  },
+  update(keys, change) {
+    return write(
+      ['words'],
+      (transaction) => {
+        const store = transaction.objectStore('words')
+        for (const key of keys) {
+          const found = store.get(key)
+          found.onsuccess = () => {
+            const next = change(found.result as CollectedWord | undefined)
+            if (next) store.put(next)
+          }
+        }
+      },
+      keys.map((key) => `word:${key}`),
     )
   },
 }

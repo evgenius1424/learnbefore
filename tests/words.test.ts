@@ -36,3 +36,8 @@ test('a tie prefers known, then seen, then deleted', () => {
   expect(merge(seen, known).state).toBe('known')
   expect(merge(known, seen).state).toBe('known')
 })
+
+test('"I don\'t know it yet" starts the word over like on the iPhone', () => {
+  const known = { ...withState(undefined, 'en:trudge', 'known', 1), box: 2, reviewedAt: 1 }
+  expect(withState(known, 'en:trudge', 'seen', 5)).toMatchObject({ state: 'seen', box: 0, reviewedAt: 5, updatedAt: 5 })
+})
