@@ -16,20 +16,21 @@ One record per collected word and book language.
 | `box`        | int               | Leitner box, 0 when never reviewed.                                                                                           |
 | `reviewedAt` | time, optional    | Last review that counted.                                                                                                     |
 | `updatedAt`  | time              | Last change to `state` or `deleted` on this device.                                                                           |
+| `born`       | time, optional    | When the word was last deleted or brought back. Reviews and dates from before it no longer count.                             |
 | `deleted`    | bool, optional    | Tombstone. A deleted word stays as a record so the removal reaches other devices.                                             |
 
-Times are UTC milliseconds since 1970 on the wire.
+Times are UTC milliseconds since 1970 on the wire. Every device stamps `updatedAt`, `born` and `reviewedAt` with a hybrid clock: the later of the wall clock and one past the latest time it has seen from any copy, so a clock that runs behind can't undo a newer change.
 
 ## Merge
 
-Merging two copies of the same key:
+Merging two copies of the same key gives the same result in any order and grouping:
 
-1. The copy with the later `updatedAt` wins `state` and `deleted`. On a tie, known beats seen beats deleted (the iOS rule today).
-2. The copy with the later `reviewedAt` wins `box` and `reviewedAt`.
-3. `date` is the later of the two.
-4. A deleted winner stays deleted, whatever the other copy holds.
+1. The copy with the later `updatedAt` wins `state` and `deleted`. On a tie, known beats seen, and a live copy beats a deleted one.
+2. `born` is the later of the two.
+3. The copy with the later (`born`, `reviewedAt`, `box`) wins `box` and `reviewedAt`, so a review from before a deletion never comes back.
+4. The copy with the later (`born`, `date`) wins `date`.
 
-A copy with no `updatedAt` counts as 0, so records from today's iOS app merge by the tie rule.
+Deleting a word or bringing it back sets `born` to now, `box` to 0 and clears `reviewedAt`. A copy with no `born` counts as 0. The server stores `updatedAt` as sent.
 
 ## Book record
 

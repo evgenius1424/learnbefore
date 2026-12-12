@@ -7,7 +7,8 @@ import type { Language } from '../picker/lexicon'
 import type { ComfortLevel } from '../picker/picker'
 import { Books } from './screens/Books'
 import { levelKey, loadSettings, saveSetting, type ComfortLevels } from './settings'
-import { changes } from '../lib/database'
+import { stamp } from '../lib/clock'
+import { changes, writeCount } from '../lib/database'
 import { statesByKey, statesIn, withState, type CollectedWord, type WordState } from '../words/record'
 import { localWords } from '../words/store'
 import { afterReview } from '../words/review'
@@ -63,8 +64,10 @@ export function App() {
         },
         () => setShelf([]),
       )
+      const writes = writeCount()
       localWords.all().then(
         (list) => {
+          if (writeCount() !== writes) return loadAll()
           showRecords(new Map(list.map((record) => [record.key, record])))
           if (list.length) rememberStarted()
         },
@@ -106,13 +109,13 @@ export function App() {
     const current = latestRecords.current ?? new Map<string, CollectedWord>()
     const saved = current.get(key)
     if (!state && (!saved || saved.deleted)) return
-    const record = withState(saved, key, state)
-    showRecords(new Map(current).set(key, record))
-    void localWords.put([record])
+    const now = stamp()
+    showRecords(new Map(current).set(key, withState(saved, key, state, now)))
+    void localWords.update([key], (stored) => (!state && (!stored || stored.deleted) ? undefined : withState(stored, key, state, now)))
   }, [])
   const recordReview = useCallback((read: string[], revealed: Set<string>) => {
     const current = latestRecords.current ?? new Map<string, CollectedWord>()
-    const now = Date.now()
+    const now = stamp()
     const changed = read.flatMap((key) => {
       const saved = current.get(key)
       if (!saved || saved.deleted) return []
@@ -123,7 +126,14 @@ export function App() {
     const next = new Map(current)
     for (const record of changed) next.set(record.key, record)
     showRecords(next)
-    void localWords.put(changed)
+    void localWords.update(
+      changed.map((record) => record.key),
+      (stored) => {
+        if (!stored || stored.deleted) return undefined
+        const reviewed = afterReview(stored, revealed.has(stored.key), now)
+        return reviewed === stored ? undefined : reviewed
+      },
+    )
   }, [])
   const learn = (deck: Card[], ending: string, back: Screen, review?: true) => deck.length && setScreen({ name: 'cards', deck, index: 0, ending, back, review })
   const openBook = (id: string) => {

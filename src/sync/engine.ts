@@ -1,4 +1,4 @@
-import { changes } from '../lib/database'
+import { changes, cursorPrefix, readMeta, writeMeta } from '../lib/database'
 import { clearOutbox, outgoing, queued, queueEverything, receive, settle, type SyncRecord } from './local'
 
 export interface Stamped extends SyncRecord {
@@ -15,7 +15,7 @@ export interface Sync {
   stop(): void
 }
 
-export function startSync(remote: Remote, account: string, options: { firstSignIn?: boolean; delay?: number } = {}): Sync {
+export function startSync(remote: Remote, account: string, options: { firstSignIn?: boolean; mergeLocal?: boolean; delay?: number } = {}): Sync {
   const cursor = cursorKey(account)
   const delay = options.delay ?? 2000
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -65,7 +65,7 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
   }
 
   const pull = async () => {
-    let after = Number(localStorage.getItem(cursor) ?? 0)
+    let after = (await readMeta<number>(cursor)) ?? 0
     for (;;) {
       const rows = await remote.pull(after, pageSize)
       live()
@@ -73,7 +73,8 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
       await receive(rows)
       live()
       after = rows.at(-1)!.seq
-      localStorage.setItem(cursor, String(after))
+      live()
+      await writeMeta(cursor, after)
       if (rows.length < pageSize) return
     }
   }
@@ -92,7 +93,11 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('online', onOnline)
 
-  void (options.firstSignIn ? queueEverything() : Promise.resolve()).then(() => schedule(0))
+  void (async () => {
+    const first = options.firstSignIn ?? (await readMeta<number>(cursor)) === undefined
+    if (first && options.mergeLocal !== false) await queueEverything()
+    schedule(0)
+  })()
 
   return {
     now: () => schedule(0),
@@ -108,11 +113,12 @@ export function startSync(remote: Remote, account: string, options: { firstSignI
 }
 
 export function cursorKey(account: string): string {
-  return `learnbefore.sync.v2.${account}`
+  return cursorPrefix + account
 }
 
 export async function signedOut(account: string): Promise<void> {
   localStorage.removeItem(cursorKey(account))
+  await writeMeta(cursorKey(account), undefined)
   await clearOutbox()
 }
 

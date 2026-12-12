@@ -4,7 +4,8 @@ import { forget } from '../books/shelf'
 import type { BookInfo, Chapter } from '../books/model'
 import { fillSenses } from '../books/picking'
 import { changes, database, request, write } from '../lib/database'
-import { merge, type CollectedWord } from '../words/record'
+import { observe } from '../lib/clock'
+import { merge, sameWord, type CollectedWord } from '../words/record'
 
 export interface SyncRecord {
   kind: string
@@ -90,31 +91,52 @@ async function read(id: string): Promise<SyncRecord | undefined> {
 
 async function apply(remote: SyncRecord): Promise<boolean> {
   if (remote.kind === 'word') {
-    const { lemma, language, state, date, box, reviewedAt } = remote.data as CollectedWord
+    const { lemma, language, state, date, box, reviewedAt, born } = remote.data as CollectedWord
     const incoming: CollectedWord = { key: remote.key, lemma, language, state, date, box, updatedAt: remote.updatedAt }
     if (reviewedAt !== undefined) incoming.reviewedAt = reviewedAt
+    if (born !== undefined) incoming.born = born
+    observe(remote.updatedAt, reviewedAt, born)
     if (remote.deleted) incoming.deleted = true
-    const local = await request<CollectedWord | undefined>('words', 'readonly', (store) => store.get(remote.key))
-    const merged = local ? merge(incoming, local) : incoming
-    if (local && JSON.stringify(merged) === JSON.stringify(local)) return false
-    await write(['words'], (transaction) => transaction.objectStore('words').put(merged))
-    return true
+    let changed = false
+    await write(['words'], (transaction) => {
+      const store = transaction.objectStore('words')
+      const found = store.get(remote.key)
+      found.onsuccess = () => {
+        const local = found.result as CollectedWord | undefined
+        const merged = local ? merge(incoming, local) : incoming
+        if (local && sameWord(merged, local)) return
+        changed = true
+        store.put(merged)
+      }
+    })
+    return changed
   }
   if (remote.kind === 'book') {
+    observe(remote.updatedAt)
     const local = await request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(remote.key))
     if (local && (local.updatedAt ?? local.added) > remote.updatedAt) return false
     const { chapters: wire, ...rest } = remote.data as Omit<BookInfo, 'id'> & { chapters: WireChapter[] }
     const chapters = remote.deleted ? [] : needsSenses(wire) ? await fillSenses(wire, bookLanguage(rest), rest.level) : (wire as Chapter[])
     const info: BookInfo = { ...rest, id: remote.key, updatedAt: remote.updatedAt, ...(remote.deleted ? { deleted: true as const } : {}) }
-    forget(remote.key)
-    await write(['shelf', 'chapters'], (transaction) => {
-      transaction.objectStore('shelf').put(info)
-      if (remote.deleted) transaction.objectStore('chapters').delete(remote.key)
-      else transaction.objectStore('chapters').put({ id: remote.key, chapters })
+    let changed = false
+    await write(['shelf', 'chapters', 'texts'], (transaction) => {
+      const found = transaction.objectStore('shelf').get(remote.key)
+      found.onsuccess = () => {
+        const current = found.result as BookInfo | undefined
+        if (current && (current.updatedAt ?? current.added) >= remote.updatedAt) return
+        changed = true
+        transaction.objectStore('shelf').put(info)
+        if (remote.deleted) {
+          transaction.objectStore('chapters').delete(remote.key)
+          transaction.objectStore('texts').delete(remote.key)
+        } else transaction.objectStore('chapters').put({ id: remote.key, chapters })
+      }
     })
-    return true
+    if (changed) forget(remote.key)
+    return changed
   }
   if (remote.kind === 'setting') {
+    observe(remote.updatedAt)
     const local = await request<Setting | undefined>('settings', 'readonly', (store) => store.get(remote.key))
     if (local && local.updatedAt > remote.updatedAt) return false
     const value = (remote.data as { value: unknown }).value

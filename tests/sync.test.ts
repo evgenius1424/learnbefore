@@ -112,13 +112,13 @@ test('signing out keeps local data and forgets the outbox and cursor', async () 
   server.online = false
   const sync = phone.startSync(server.remote, 'phone', { delay: 5 })
   await phone.words.put([phone.withState(undefined, 'en:trudge', 'known', 100)])
-  localStorage.setItem('learnbefore.sync.v2.phone', '7')
+  await phone.writeMeta('learnbefore.sync.v2.phone', 7)
 
   sync.stop()
   await phone.signedOut('phone')
 
   expect(await phone.queued()).toEqual([])
-  expect(localStorage.getItem('learnbefore.sync.v2.phone')).toBeNull()
+  expect(await phone.readMeta('learnbefore.sync.v2.phone')).toBeUndefined()
   expect(await phone.words.all()).toHaveLength(1)
 })
 
@@ -141,7 +141,26 @@ test('a sync still in flight at sign-out changes nothing afterwards', async () =
   await new Promise((resolve) => setTimeout(resolve, 20))
 
   expect(await phone.words.all()).toEqual([])
-  expect(localStorage.getItem('learnbefore.sync.v2.phone')).toBeNull()
+  expect(await phone.readMeta('learnbefore.sync.v2.phone')).toBeUndefined()
+})
+
+test("a write reads the stored word, so a stale tab keeps the other tab's change", async () => {
+  const phone = await device()
+  await phone.words.put([phone.withState(undefined, 'en:trudge', 'known', 100)])
+
+  await phone.update(['en:trudge'], (stored) => stored && { ...stored, box: 2 })
+
+  expect((await phone.words.all())[0]).toMatchObject({ state: 'known', box: 2 })
+})
+
+test('an older copy of a removed book does not bring it back', async () => {
+  const phone = await device()
+  await phone.saveBook(book('b1'))
+  await phone.removeBook('b1')
+
+  await phone.receive([{ kind: 'book', key: 'b1', data: { title: 'b1', level: 'comfortable', language: 'en', added: 1, chapters: [] }, updatedAt: 1 }])
+
+  expect(await phone.loadShelf()).toEqual([])
 })
 
 afterEach(() => {
@@ -154,13 +173,14 @@ const running: Sync[] = []
 async function device() {
   vi.resetModules()
   globalThis.indexedDB = new IDBFactory()
-  const [engine, local, store, record, library, settings] = await Promise.all([
+  const [engine, local, store, record, library, settings, db] = await Promise.all([
     import('../src/sync/engine'),
     import('../src/sync/local'),
     import('../src/words/store'),
     import('../src/words/record'),
     import('../src/books/shelf'),
     import('../src/app/settings'),
+    import('../src/lib/database'),
   ])
   return {
     startSync: (...args: Parameters<typeof engine.startSync>) => {
@@ -178,6 +198,10 @@ async function device() {
     loadShelf: library.loadShelf,
     loadBook: library.loadBook,
     saveSetting: settings.saveSetting,
+    readMeta: db.readMeta,
+    writeMeta: db.writeMeta,
+    update: store.localWords.update,
+    receive: local.receive,
   }
 }
 

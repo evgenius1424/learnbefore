@@ -46,15 +46,17 @@ do $$ begin
   assert pg_temp.word('en:tie') -> 'data' ->> 'state' = 'known', 'known beats seen on a tie';
 end $$;
 
--- a later tombstone wins and stays whole
+-- a later tombstone starts a new epoch: older reviews no longer count
 select count(*) from pg_temp.push('[{"kind":"word","key":"en:trudge","updatedAt":300,"deleted":true,
-  "data":{"lemma":"trudge","language":"en","state":"seen","date":100,"box":0}}]');
+  "data":{"lemma":"trudge","language":"en","state":"seen","date":100,"box":0,"born":300}}]');
 select count(*) from pg_temp.push('[{"kind":"word","key":"en:trudge","updatedAt":250,
   "data":{"lemma":"trudge","language":"en","state":"known","date":400,"box":5,"reviewedAt":400}}]');
 do $$ declare w jsonb := pg_temp.word('en:trudge'); begin
   assert (w ->> 'deleted')::boolean, 'later tombstone wins';
-  assert (w -> 'data' ->> 'box')::int = 0, 'tombstone keeps its own fields';
+  assert (w -> 'data' ->> 'box')::int = 0, 'review from before the tombstone is dropped';
+  assert (w -> 'data' ->> 'born')::bigint = 300, 'epoch is kept';
 end $$;
+
 
 -- other kinds: later updatedAt wins, a tie keeps the stored copy
 select count(*) from pg_temp.push('[{"kind":"setting","key":"level","updatedAt":10,"data":{"value":"comfortable"}}]');
@@ -68,10 +70,10 @@ do $$ begin
   assert (select data ->> 'value' from public.records where kind = 'setting') = 'almostFluent', 'later setting wins';
 end $$;
 
--- a clock far in the future is clamped
+-- a clock ahead is kept as sent, so devices and the account agree
 select count(*) from pg_temp.push('[{"kind":"book","key":"b1","updatedAt":99999999999999,"data":{"title":"Far"}}]');
 do $$ begin
-  assert (select updated_at from public.records where kind = 'book') < (extract(epoch from now()) * 1000)::bigint + 400000, 'future clamped';
+  assert (select updated_at from public.records where kind = 'book') = 99999999999999, 'future kept';
 end $$;
 
 -- push returns merged rows, pull pages by seq
@@ -121,6 +123,16 @@ reset role;
 do $$ begin
   assert (select count(*) from public.records where user_id = '00000000-0000-0000-0000-00000000000a') = 0, 'own rows deleted';
   assert (select count(*) from public.records where user_id = '00000000-0000-0000-0000-00000000000b') = 1, 'other rows kept';
+end $$;
+
+-- the merge gives the same result in any order
+do $$ declare
+  a public.records := row(null, 'word', 'k', '{"state":"seen","date":5,"box":1,"reviewedAt":7}', 9, false, 0);
+  b public.records := row(null, 'word', 'k', '{"state":"seen","date":3,"box":2,"reviewedAt":7}', 9, false, 0);
+  c public.records := row(null, 'word', 'k', '{"state":"seen","date":1,"box":0,"born":8}', 10, true, 0);
+begin
+  assert public.merge_word(a, b) is not distinct from public.merge_word(b, a), 'commutative on equal reviewedAt';
+  assert public.merge_word(public.merge_word(a, b), c) is not distinct from public.merge_word(a, public.merge_word(b, c)), 'associative with a tombstone';
 end $$;
 
 select 'all record tests passed';
