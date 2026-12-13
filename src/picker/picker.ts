@@ -161,7 +161,7 @@ class Picker {
       if (!isWord(word) || this.lexicon.isStopWord(word)) return
       const entry =
         this.capitalizesNouns || this.lexicon.language === 'ru'
-          ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
+          ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, this.capitalizesNouns && !opensSentence ? capitalized : undefined)
           : this.entryFor(word, token.lemma ?? undefined, tag)
       if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
     })

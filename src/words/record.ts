@@ -1,4 +1,5 @@
 import type { Language } from '../picker/lexicon'
+import { supportedLanguage } from '../books/language'
 
 export type WordState = 'seen' | 'known'
 
@@ -68,7 +69,7 @@ function later(a: number[], b: number[]): boolean {
 
 export function statesByKey(records: Iterable<CollectedWord>): Record<string, WordState> {
   const states: Record<string, WordState> = {}
-  for (const record of records) if (!record.deleted) states[record.key] = record.state
+  for (const record of records) if (!record.deleted && supportedLanguage(record.language)) states[record.key] = record.state
   return states
 }
 

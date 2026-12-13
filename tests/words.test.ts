@@ -22,6 +22,12 @@ test('clearing a word leaves a tombstone that a later mark revives', () => {
   expect(statesByKey([revived])).toEqual({ 'en:trudge': 'seen' })
 })
 
+test('unsupported synced words stay stored but out of visible word states', () => {
+  const french = withState(undefined, 'fr:bonjour', 'seen', 1)
+  const russian = withState(undefined, 'ru:сумерки', 'seen', 1)
+  expect(statesByKey([french, russian])).toEqual({ 'ru:сумерки': 'seen' })
+})
+
 test('the later change wins the state, the later review wins the box', () => {
   const phone = { ...withState(undefined, 'en:trudge', 'seen', 1), box: 3, reviewedAt: 4 }
   const web = withState(withState(undefined, 'en:trudge', 'seen', 1), 'en:trudge', 'known', 6)

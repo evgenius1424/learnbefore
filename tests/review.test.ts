@@ -67,6 +67,14 @@ test('has no deck without words', () => {
   expect(reviewDeck([], 'en', now)).toBeUndefined()
 })
 
+test('unsupported synced words stay out of review', () => {
+  expect(reviewDeck([word('bonjour', { daysAgo: 20, language: 'fr' })], 'en', now)).toBeUndefined()
+  expect(reviewDeck([word('bonjour', { daysAgo: 20, language: 'fr' }), word('linger', { daysAgo: 2 })], 'en', now)).toEqual({
+    language: 'en',
+    keys: ['en:linger'],
+  })
+})
+
 test('a recent review counts as last shown', () => {
   expect(isDue(word('linger', { daysAgo: 40, reviewedDaysAgo: 0 }), now)).toBe(false)
   expect(isDue(word('linger', { daysAgo: 40 }), now)).toBe(true)

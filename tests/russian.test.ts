@@ -96,6 +96,7 @@ test('Russian picker resolves a surface form through the forms table', async () 
   const lexicon = new Lexicon(sql, { language: 'ru', database: db.export(), stopWords: '', pronunciations: '' })
   db.close()
   expect(pickWords(lexicon, tokenize('Он звони́т.', 'ru'), 'gettingBy').map((word) => [word.lemma, word.accent])).toEqual([['звонить', 'звони́ть']])
+  expect(pickWords(lexicon, tokenize('Он Звонит, а она звонит.', 'ru'), 'gettingBy')[0]?.surface).toBe('Звонит')
 })
 
 test('filters foreign sentences from Russian without dropping Russian text', () => {

@@ -106,6 +106,33 @@ test('books and their removal reach the other device', async () => {
   await vi.waitFor(async () => expect(await phone.loadShelf()).toEqual([]))
 })
 
+test('an unsupported synced book is retained without blocking later books', async () => {
+  const phone = await device()
+  const changed = await phone.receive([
+    {
+      kind: 'book',
+      key: 'future',
+      updatedAt: 1,
+      data: {
+        title: 'Future',
+        language: 'fr',
+        level: 'comfortable',
+        added: 1,
+        chapters: [{ name: 'one', words: [{ lemma: 'bonjour', surface: 'Bonjour', partOfSpeech: 'noun' }] }],
+      },
+    },
+    { kind: 'book', key: 'current', updatedAt: 2, data: { title: 'Current', language: 'en', level: 'comfortable', added: 2, chapters: [] } },
+  ])
+
+  expect(changed.has('book')).toBe(true)
+  expect((await phone.loadShelf()).map((book) => book.id)).toEqual(['current'])
+  expect(await phone.loadBook('future')).toBeUndefined()
+  expect((await phone.outgoing([{ id: 'book:future', version: '' }]))[0]?.data).toMatchObject({
+    language: 'fr',
+    chapters: [{ words: [{ lemma: 'bonjour', surface: 'Bonjour', partOfSpeech: 'noun' }] }],
+  })
+})
+
 test('signing out keeps local data and forgets the outbox and cursor', async () => {
   const server = fakeServer()
   const phone = await device()
@@ -190,6 +217,7 @@ async function device() {
     },
     signedOut: engine.signedOut,
     queued: local.queued,
+    outgoing: local.outgoing,
     clearOutbox: local.clearOutbox,
     words: store.localWords,
     withState: record.withState,

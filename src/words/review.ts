@@ -1,5 +1,6 @@
 import type { Language } from '../picker/lexicon'
 import type { CollectedWord } from './record'
+import { supportedLanguage } from '../books/language'
 
 const day = 24 * 60 * 60 * 1000
 
@@ -21,7 +22,7 @@ export function reviewDeck(records: CollectedWord[], lastLanguage: Language, now
 }
 
 export function reviewLanguage(records: CollectedWord[], lastLanguage: Language, now = Date.now()): Language | undefined {
-  const reviewable = records.filter((record) => !record.deleted && (record.state === 'seen' || isDue(record, now)))
+  const reviewable = records.filter((record) => supportedLanguage(record.language) && !record.deleted && (record.state === 'seen' || isDue(record, now)))
   const due = new Map<string, number>()
   for (const record of reviewable) if (isDue(record, now)) due.set(record.language, (due.get(record.language) ?? 0) + 1)
   if (due.has(lastLanguage)) return lastLanguage

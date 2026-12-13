@@ -2,11 +2,12 @@ import { stamp } from '../lib/clock'
 import { request, write } from '../lib/database'
 import type { Book, BookInfo } from './model'
 import type { BookText } from './text'
+import { supportedLanguage } from './language'
 
 export async function loadShelf(): Promise<BookInfo[]> {
   await migrateFromLocalStorage()
   const shelf = await request<BookInfo[]>('shelf', 'readonly', (store) => store.getAll())
-  return shelf.filter((book) => !book.deleted).sort((a, b) => b.added - a.added)
+  return shelf.filter((book) => !book.deleted && supportedLanguage(book.language ?? 'en')).sort((a, b) => b.added - a.added)
 }
 
 export function loadBook(id: string): Promise<Book | undefined> {
@@ -16,7 +17,7 @@ export function loadBook(id: string): Promise<Book | undefined> {
     request<BookInfo | undefined>('shelf', 'readonly', (store) => store.get(id)),
     request<{ id: string; chapters: Book['chapters'] } | undefined>('chapters', 'readonly', (store) => store.get(id)),
   ]).then(([info, contents]) => {
-    if (!info || info.deleted || !contents) return undefined
+    if (!info || info.deleted || !contents || !supportedLanguage(info.language ?? 'en')) return undefined
     const book = { ...info, chapters: contents.chapters }
     settled.set(id, book)
     return book
