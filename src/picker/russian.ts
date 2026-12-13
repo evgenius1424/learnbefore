@@ -1,7 +1,6 @@
 import type { Text, Token } from './picker'
 import { cleanRussianSpelling } from './spelling'
 
-// Keep Cyrillic words intact, including combining marks and hyphenated forms.
 export function russianTokens(source: string): Text {
   const text = cleanRussianSpelling(source).replace(/\s+/g, ' ').trim()
   const sentences = splitSentences(text)

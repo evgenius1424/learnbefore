@@ -7,7 +7,6 @@ const cyrillic = /[А-Яа-яЁёѣіѳѵѢІѲѴ]/u
 const ocr: Record<string, string> = Object.fromEntries([...'aceopxyABCEHKMOPTX'].map((letter, i) => [letter, [...'асеорхуАВСЕНКМОРТХ'][i]]))
 const preReform: Record<string, string> = Object.fromEntries([...'ѣіѳѵѢІѲѴ'].map((letter, i) => [letter, [...'еифиЕИФИ'][i]]))
 
-// Match RussianSpelling.cleaned in the iOS picker before tokenization and lookup.
 export function cleanRussianSpelling(text: string): string {
   return text.replace(/[\u0301\u0300]/gu, '').replace(/[A-Za-zА-Яа-яЁёѣіѳѵѢІѲѴ]+/gu, (word) => {
     const repairOCR = cyrillic.test(word)
