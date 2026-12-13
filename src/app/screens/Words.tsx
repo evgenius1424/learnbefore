@@ -66,31 +66,31 @@ export default function Words({
       {Object.keys(words).length === 0 && <p className="muted">Words from your cards gather here.</p>}
       <div className="word-list">
         {list.map((card) => (
-          <div key={keyOf(card)} className="word-row">
+          <div key={keyOf(card)} className="word-row" tabIndex={-1}>
             <div>
               <span className="serif">
                 <Headword card={card} />
               </span>
               {shared.has(card.lemma.toLowerCase()) && <span className="language-cue">{languageNames[card.language ?? 'en']}</span>}
-              {words[keyOf(card)] === 'known' && <span className="muted small">Known</span>}
+              {words[keyOf(card)] === 'known' && <span className="muted small word-known">Known</span>}
+              <AlertDialog>
+                <AlertDialogTrigger className="word-remove" aria-label={`Remove ${card.lemma} (${languageNames[card.language ?? 'en']})`}>
+                  Remove
+                </AlertDialogTrigger>
+                <AlertDialogContent className="rounded-3xl bg-card p-7">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="font-serif text-2xl font-normal">Remove {card.lemma}?</AlertDialogTitle>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter className="mx-0 mb-0 border-0 bg-transparent p-0 pt-3">
+                    <AlertDialogCancel className="h-10 rounded-full px-5">Keep</AlertDialogCancel>
+                    <AlertDialogAction className="h-10 rounded-full px-5" onClick={() => remove(keyOf(card))}>
+                      Remove
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
             <span className="soft">{card.meaning}</span>
-            <AlertDialog>
-              <AlertDialogTrigger className="word-remove" aria-label={`Remove ${card.lemma} (${languageNames[card.language ?? 'en']})`}>
-                Remove
-              </AlertDialogTrigger>
-              <AlertDialogContent className="rounded-3xl bg-card p-7">
-                <AlertDialogHeader>
-                  <AlertDialogTitle className="font-serif text-2xl font-normal">Remove {card.lemma}?</AlertDialogTitle>
-                </AlertDialogHeader>
-                <AlertDialogFooter className="mx-0 mb-0 border-0 bg-transparent p-0 pt-3">
-                  <AlertDialogCancel className="h-10 rounded-full px-5">Keep</AlertDialogCancel>
-                  <AlertDialogAction className="h-10 rounded-full px-5" onClick={() => remove(keyOf(card))}>
-                    Remove
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
           </div>
         ))}
       </div>

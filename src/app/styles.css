@@ -978,20 +978,20 @@ a.round {
 }
 
 .word-row {
-  position: relative;
   padding: 18px 0;
-  padding-right: 68px;
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 4px;
+  outline: none;
 }
 
 .word-remove {
   position: absolute;
-  right: 0;
-  top: 14px;
-  min-height: 44px;
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 0;
+  margin: -12px 0;
   color: var(--faint);
   font-size: 13px;
   cursor: pointer;
@@ -1002,14 +1002,16 @@ a.round {
   color: var(--ink);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .word-remove {
-    opacity: 0;
-  }
-  .word-row:hover .word-remove,
-  .word-row:focus-within .word-remove {
-    opacity: 1;
-  }
+.word-row:hover .word-remove,
+.word-row:focus-within .word-remove {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.word-row:hover .word-known,
+.word-row:focus-within .word-known {
+  display: none;
 }
 
 .word-row > div {
