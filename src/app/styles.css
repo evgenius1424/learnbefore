@@ -983,6 +983,35 @@ a.round {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  outline: none;
+}
+
+.word-remove {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 0;
+  margin: -12px 0;
+  color: var(--faint);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.word-remove:hover,
+.word-remove:focus-visible {
+  color: var(--ink);
+}
+
+.word-row:hover .word-remove,
+.word-row:focus-within .word-remove {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.word-row:hover .word-known,
+.word-row:focus-within .word-known {
+  display: none;
 }
 
 .word-row > div {
