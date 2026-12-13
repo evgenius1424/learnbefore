@@ -261,6 +261,7 @@ export function App() {
               records={records}
               levels={levels}
               lastLanguage={lastLanguage}
+              remove={(key) => markWord(key, undefined)}
               review={(deck) => learn(deck, 'Enjoy your reading', screen, true)}
             />
           )}

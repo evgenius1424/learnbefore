@@ -8,6 +8,16 @@ import { keyOf, sharedSpellings, type CollectedWord, type WordState } from '../.
 import { reviewDeck } from '../../words/review'
 import type { ComfortLevels } from '../settings'
 import { Headword } from '../parts'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 
 export default function Words({
   shelf,
@@ -16,6 +26,7 @@ export default function Words({
   levels,
   lastLanguage,
   review,
+  remove,
 }: {
   shelf: BookInfo[]
   words: Record<string, WordState>
@@ -23,6 +34,7 @@ export default function Words({
   levels: ComfortLevels
   lastLanguage: Language
   review: (deck: Card[]) => void
+  remove: (key: string) => void
 }) {
   const books = useAllBooks(shelf)
   const cards = new Map<string, Card>()
@@ -63,6 +75,22 @@ export default function Words({
               {words[keyOf(card)] === 'known' && <span className="muted small">Known</span>}
             </div>
             <span className="soft">{card.meaning}</span>
+            <AlertDialog>
+              <AlertDialogTrigger className="word-remove" aria-label={`Remove ${card.lemma} (${languageNames[card.language ?? 'en']})`}>
+                Remove
+              </AlertDialogTrigger>
+              <AlertDialogContent className="rounded-3xl bg-card p-7">
+                <AlertDialogHeader>
+                  <AlertDialogTitle className="font-serif text-2xl font-normal">Remove {card.lemma}?</AlertDialogTitle>
+                </AlertDialogHeader>
+                <AlertDialogFooter className="mx-0 mb-0 border-0 bg-transparent p-0 pt-3">
+                  <AlertDialogCancel className="h-10 rounded-full px-5">Keep</AlertDialogCancel>
+                  <AlertDialogAction className="h-10 rounded-full px-5" onClick={() => remove(keyOf(card))}>
+                    Remove
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         ))}
       </div>

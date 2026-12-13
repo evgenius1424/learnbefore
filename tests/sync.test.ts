@@ -48,6 +48,23 @@ test('two devices editing the same word settle on the later change', async () =>
   expect((await laptop.words.all())[0].state).toBe('seen')
 })
 
+test('removing a word persists and syncs its tombstone to another device', async () => {
+  const server = fakeServer()
+  const laptop = await device()
+  await laptop.words.put([laptop.withState(undefined, 'en:trudge', 'known', 100)])
+  laptop.startSync(server.remote, 'laptop', { delay: 5 })
+  await vi.waitFor(() => expect(server.rows.has('word:en:trudge')).toBe(true))
+
+  const phone = await device()
+  const phoneSync = phone.startSync(server.remote, 'phone', { delay: 5 })
+  await vi.waitFor(async () => expect(await phone.words.all()).toHaveLength(1))
+  await laptop.words.update(['en:trudge'], (stored) => stored && laptop.withState(stored, 'en:trudge', undefined, 200))
+  expect((await laptop.words.all())[0].deleted).toBe(true)
+  await vi.waitFor(() => expect(server.rows.get('word:en:trudge')?.deleted).toBe(true))
+  phoneSync.now()
+  await vi.waitFor(async () => expect((await phone.words.all())[0].deleted).toBe(true))
+})
+
 test('the first sign-in merges what is on this device with the account', async () => {
   const server = fakeServer()
   const laptop = await device()

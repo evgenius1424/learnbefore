@@ -978,11 +978,38 @@ a.round {
 }
 
 .word-row {
+  position: relative;
   padding: 18px 0;
+  padding-right: 68px;
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.word-remove {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  min-height: 44px;
+  color: var(--faint);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.word-remove:hover,
+.word-remove:focus-visible {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .word-remove {
+    opacity: 0;
+  }
+  .word-row:hover .word-remove,
+  .word-row:focus-within .word-remove {
+    opacity: 1;
+  }
 }
 
 .word-row > div {
