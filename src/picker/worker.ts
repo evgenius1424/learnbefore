@@ -61,7 +61,7 @@ async function openLexicon(language: Language): Promise<Lexicon> {
     file(`lexicon-${language}.sqlite`).then((r) => r.arrayBuffer()),
     file(`stopwords-${language}.txt`).then((r) => r.text()),
     file(`pronunciations-${language}.txt`).then((r) => r.text()),
-    language === 'de' ? file('frequency-de.txt').then((r) => r.text()) : undefined,
+    language === 'de' || language === 'ru' ? file(`frequency-${language}.txt`).then((r) => r.text()) : undefined,
   ])
   return new Lexicon(sql, { language, database: new Uint8Array(database), stopWords, pronunciations, frequency })
 }
@@ -77,6 +77,7 @@ function card(word: SessionWord, language: Language): Card {
     language,
     surface: word.surface,
     ipa: word.ipa,
+    ...(word.accent ? { accent: word.accent } : {}),
     ...(word.article ? { article: word.article } : {}),
     partOfSpeech: sense?.partOfSpeech ?? '',
     meaning: sense?.meaning ?? '',

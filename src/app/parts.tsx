@@ -74,7 +74,7 @@ export function OtherSenses({ others, choose, className }: { others: CardSense[]
 }
 
 export function Headword({ card }: { card: Card }) {
-  if (!card.article) return card.lemma
+  if (!card.article) return card.accent ?? card.lemma
   return (
     <>
       <span className="article">{card.article} </span>

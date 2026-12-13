@@ -31,6 +31,7 @@ export interface SessionWord {
   lemma: string
   surface: string
   ipa: string
+  accent?: string
   article?: string
   position: number
   sense?: WordSense
@@ -158,9 +159,10 @@ class Picker {
       if (token.name && !lowercaseWords.has(word)) return
       if (!this.capitalizesNouns && capitalized && !opensSentence && !lowercaseWords.has(word)) return
       if (!isWord(word) || this.lexicon.isStopWord(word)) return
-      const entry = this.capitalizesNouns
-        ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
-        : this.entryFor(word, token.lemma ?? undefined, tag)
+      const entry =
+        this.capitalizesNouns || this.lexicon.language === 'ru'
+          ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
+          : this.entryFor(word, token.lemma ?? undefined, tag)
       if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
     })
     const scored: Scored[] = []
@@ -352,7 +354,8 @@ class Picker {
     const first = entry.senses[0]
     if (!first) return false
     const isCommon = entry.rank !== null && entry.rank <= commonRank
-    const isEveryday = entry.rank !== null && entry.rank <= (this.capitalizesNouns ? germanEverydayRank : everydayRank)[this.level]
+    const isEveryday =
+      entry.rank !== null && entry.rank <= (this.capitalizesNouns || this.lexicon.language === 'ru' ? germanEverydayRank : everydayRank)[this.level]
     return first.cefr < this.minimum || (isCommon && first.value < minimumValue) || isEveryday
   }
 
@@ -388,6 +391,7 @@ class Picker {
       lemma: found.entry.lemma,
       surface: found.surface,
       ipa: found.entry.ipa,
+      accent: found.entry.accent,
       article: found.entry.article,
       position: found.position,
       sense: resolved,

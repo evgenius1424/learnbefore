@@ -9,10 +9,12 @@ enum BookLanguage: String, Sendable {
     case spanish = "es"
     case french = "fr"
     case german = "de"
+    case russian = "ru"
 
-    static let available: Set<BookLanguage> = [.english, .german]
+    static let available: Set<BookLanguage> = [.english, .german, .russian]
 
     var capitalizesNouns: Bool { self == .german }
+    var looksUpForms: Bool { self == .german || self == .russian }
 
     var naturalLanguage: NLLanguage { NLLanguage(rawValue) }
 }
@@ -49,6 +51,7 @@ struct WordSense: Sendable, Hashable {
     var example: String? = nil
     var core: String? = nil
     var article: String? = nil
+    var accent: String? = nil
 }
 
 enum PartOfSpeech: String {
@@ -109,7 +112,7 @@ let resources = arguments[1]
 let excerpts = arguments[2]
 let output = URL(fileURLWithPath: arguments[3])
 let lexicon = try Lexicon(path: "\(resources)/lexicon-\(language.rawValue).sqlite")
-let wordList = WordList(rankedWords: language == .german ? try lines("\(resources)/frequency-de.txt") : [], stopWords: Set(try lines("\(resources)/stopwords-\(language.rawValue).txt")))
+let wordList = WordList(rankedWords: language == .german || language == .russian ? try lines("\(resources)/frequency-\(language.rawValue).txt") : [], stopWords: Set(try lines("\(resources)/stopwords-\(language.rawValue).txt")))
 
 for path in try FileManager.default.contentsOfDirectory(atPath: excerpts).filter({ $0.hasSuffix(".txt") }).sorted() {
     let text = try String(contentsOfFile: excerpts + "/" + path, encoding: .utf8)

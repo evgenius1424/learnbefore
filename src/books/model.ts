@@ -12,6 +12,7 @@ export interface Card extends CardSense {
   language?: Language
   surface: string
   ipa: string
+  accent?: string
   article?: string
   also?: CardSense[]
 }

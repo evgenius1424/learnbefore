@@ -2,8 +2,10 @@ import { expect, test } from 'vite-plus/test'
 import initSqlJs from 'sql.js'
 import { detectText, isForeign, supportedLanguage, withoutForeignSentences } from '../src/books/language'
 import { Lexicon } from '../src/picker/lexicon'
-import { normalizeSpelling } from '../src/picker/spelling'
+import { cleanRussianSpelling, normalizeSpelling } from '../src/picker/spelling'
 import { tokenize } from '../src/picker/tokens'
+import { pickWords } from '../src/picker/picker'
+import { readFileSync } from 'node:fs'
 
 test('detects Russian and preserves Ukrainian as an unsupported language', () => {
   expect(detectText('Он был в доме, и она сказала, что это не так, но они уже ушли.')).toBe('ru')
@@ -30,11 +32,11 @@ test('normalizes Russian yo only for Russian lookups', async () => {
   const db = new sql.Database()
   db.exec(`
     CREATE TABLE meta (key TEXT, value TEXT);
-    CREATE TABLE entries (id INTEGER, lemma TEXT, phrase INTEGER, separable INTEGER, rank INTEGER, flags INTEGER, gender TEXT);
+    CREATE TABLE entries (id INTEGER, lemma TEXT, phrase INTEGER, separable INTEGER, rank INTEGER, flags INTEGER, gender TEXT, accent TEXT);
     CREATE TABLE forms (form TEXT, entry_id INTEGER);
     CREATE TABLE senses (entry_id INTEGER, position INTEGER, pos TEXT, cefr INTEGER, value INTEGER, gloss TEXT, definition TEXT, example TEXT, role TEXT, core TEXT, adds TEXT);
     CREATE TABLE skips (word TEXT);
-    INSERT INTO entries VALUES (1, 'ёлка', 0, 0, 1000, 0, '');
+    INSERT INTO entries VALUES (1, 'ёлка', 0, 0, 1000, 0, '', 'ё́лка');
     INSERT INTO forms VALUES ('ёлки', 1);
     INSERT INTO skips VALUES ('всё');
   `)
@@ -42,9 +44,58 @@ test('normalizes Russian yo only for Russian lookups', async () => {
   db.close()
   expect(lexicon.entry('елка')?.lemma).toBe('ёлка')
   expect(lexicon.entry('ёлка')?.ipa).toBe('jolka')
+  expect(lexicon.entry('ёлка')?.accent).toBe('ё́лка')
   expect(lexicon.entries('елки')[0]?.lemma).toBe('ёлка')
   expect(lexicon.isStopWord('все')).toBe(true)
   expect(lexicon.isSkipped('все')).toBe(true)
+})
+
+test('matches the Swift RussianSpelling and Python fixture tokens', () => {
+  const cases = readFileSync(new URL('../parity/ru/spelling.tsv', import.meta.url), 'utf8')
+    .trimEnd()
+    .split('\n')
+    .map((line) => line.split('\t'))
+  for (const [source, expected] of cases) expect(normalizeSpelling(source, 'ru')).toBe(expected)
+  expect(cleanRussianSpelling('ЩЁЛКНУ́ЛЪ и cумеркахъ.')).toBe('ЩЁЛКНУЛ и сумерках.')
+  expect(tokenize('ВѢРА и су́мерки.', 'ru').tokens.map((token) => token.surface)).toEqual(['ВЕРА', 'и', 'сумерки'])
+})
+
+test('the committed Russian lexicon resolves inflected forms and accents', async () => {
+  const sql = await initSqlJs()
+  const files = (name: string) => readFileSync(new URL(`../public/${name}`, import.meta.url))
+  const lexicon = new Lexicon(sql, {
+    language: 'ru',
+    database: files('lexicon-ru.sqlite'),
+    stopWords: files('stopwords-ru.txt').toString(),
+    pronunciations: files('pronunciations-ru.txt').toString(),
+    frequency: files('frequency-ru.txt').toString(),
+  })
+  expect(lexicon.version).toBe('2026.12.13-ru')
+  expect(lexicon.entry('су́мерки')?.accent).toBe('су́мерки')
+  expect(lexicon.entries('сумерек').some((entry) => entry.lemma === 'сумерки')).toBe(true)
+  expect(lexicon.entries('cумеркахъ').some((entry) => entry.lemma === 'сумерки')).toBe(true)
+  const excerpt = readFileSync(new URL('../parity/ru/excerpts/toska.txt', import.meta.url), 'utf8')
+  const words = pickWords(lexicon, tokenize(excerpt, 'ru'), 'gettingBy')
+  expect(words.length).toBeGreaterThan(0)
+  expect(words.every((word) => word.lemma && word.surface)).toBe(true)
+})
+
+test('Russian picker resolves a surface form through the forms table', async () => {
+  const sql = await initSqlJs()
+  const db = new sql.Database()
+  db.exec(`
+    CREATE TABLE meta (key TEXT, value TEXT);
+    CREATE TABLE entries (id INTEGER, lemma TEXT, phrase INTEGER, separable INTEGER, rank INTEGER, flags INTEGER, gender TEXT, accent TEXT);
+    CREATE TABLE forms (form TEXT, entry_id INTEGER);
+    CREATE TABLE senses (entry_id INTEGER, position INTEGER, pos TEXT, cefr INTEGER, value INTEGER, gloss TEXT, definition TEXT, example TEXT, role TEXT, core TEXT, adds TEXT);
+    CREATE TABLE skips (word TEXT);
+    INSERT INTO entries VALUES (1, 'звонить', 0, 0, 12000, 0, '', 'звони́ть');
+    INSERT INTO forms VALUES ('звонит', 1);
+    INSERT INTO senses VALUES (1, 0, 'verb', 5, 4, '', 'Звать по телефону', '', 'expressive', '', '');
+  `)
+  const lexicon = new Lexicon(sql, { language: 'ru', database: db.export(), stopWords: '', pronunciations: '' })
+  db.close()
+  expect(pickWords(lexicon, tokenize('Он звони́т.', 'ru'), 'gettingBy').map((word) => [word.lemma, word.accent])).toEqual([['звонить', 'звони́ть']])
 })
 
 test('filters foreign sentences from Russian without dropping Russian text', () => {

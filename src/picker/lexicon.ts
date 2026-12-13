@@ -23,6 +23,7 @@ export interface Entry {
   rank: number | null
   flags: number
   ipa: string
+  accent?: string
   article?: string
   senses: Sense[]
 }
@@ -61,8 +62,10 @@ export class Lexicon {
     const rows = (query: string) => db.exec(query)[0]?.values ?? []
     this.version = String(rows("SELECT value FROM meta WHERE key = 'version'")[0]?.[0] ?? 'unknown')
     const separable = new Map<number, boolean>()
-    for (const [id, lemma, phrase, isSeparable, rank, flags, gender] of rows(
-      'SELECT id, lemma, phrase, separable, rank, flags, gender FROM entries ORDER BY id',
+    for (const [id, lemma, phrase, isSeparable, rank, flags, gender, accent] of rows(
+      this.language === 'ru'
+        ? 'SELECT id, lemma, phrase, separable, rank, flags, gender, accent FROM entries ORDER BY id'
+        : "SELECT id, lemma, phrase, separable, rank, flags, gender, '' FROM entries ORDER BY id",
     )) {
       const entry: Entry = {
         id: Number(id),
@@ -75,6 +78,7 @@ export class Lexicon {
           ipa.get(lexiconKey(String(lemma).toLowerCase().replaceAll('’', "'"), this.language)) ??
           '',
         article: articles[String(gender)],
+        accent: String(accent || '') || undefined,
         senses: [],
       }
       this.byId.set(entry.id, entry)
