@@ -1,3 +1,4 @@
+import { normalizeSpelling } from './spelling'
 import { adjectiveForms, americanSpelling, baseForms, length } from './inflections'
 import { internationalFlag, type Entry, type Lexicon, type PhrasePattern, type Sense } from './lexicon'
 
@@ -30,6 +31,7 @@ export interface SessionWord {
   lemma: string
   surface: string
   ipa: string
+  accent?: string
   article?: string
   position: number
   sense?: WordSense
@@ -128,7 +130,7 @@ class Picker {
   }
 
   pick({ sentences, tokens }: Text, excluding: Set<string>, limit: number): SessionWord[] {
-    const lowered = tokens.map((token) => normalized(token.surface))
+    const lowered = tokens.map((token) => normalizeSpelling(token.surface, this.lexicon.language))
     const lowercaseWords = new Set(lowered.filter((_, i) => !isCapitalized(tokens[i].surface)))
     const found = new Map<string, Found>()
     const inPhrase = new Set<number>()
@@ -157,9 +159,10 @@ class Picker {
       if (token.name && !lowercaseWords.has(word)) return
       if (!this.capitalizesNouns && capitalized && !opensSentence && !lowercaseWords.has(word)) return
       if (!isWord(word) || this.lexicon.isStopWord(word)) return
-      const entry = this.capitalizesNouns
-        ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, opensSentence ? undefined : capitalized)
-        : this.entryFor(word, token.lemma ?? undefined, tag)
+      const entry =
+        this.capitalizesNouns || this.lexicon.language === 'ru'
+          ? this.entryKeepingCase(word, token.lemma ?? undefined, tag, this.capitalizesNouns && !opensSentence ? capitalized : undefined)
+          : this.entryFor(word, token.lemma ?? undefined, tag)
       if (entry) this.record(entry, sentences[token.sentence], token.surface, tag, position, found)
     })
     const scored: Scored[] = []
@@ -192,18 +195,18 @@ class Picker {
 
   private entryKeepingCase(word: string, tagged: string | undefined, partOfSpeech: string | undefined, capitalized: boolean | undefined): Entry | undefined {
     const forms = this.lexicon.entries(word)
-    const candidates = forms.length || tagged === undefined ? forms : this.taggedEntries(normalized(tagged))
+    const candidates = forms.length || tagged === undefined ? forms : this.taggedEntries(normalizeSpelling(tagged, this.lexicon.language))
     const cased = candidates.filter((entry) => capitalized === undefined || isCapitalized(entry.lemma) === capitalized)
     if (!cased.length && this.lexicon.isSkipped(word)) return undefined
     if (!candidates.length && capitalized === true) return this.compoundHead(word)
-    const exact = cased.find((entry) => entry.lemma.toLowerCase() === word)
+    const exact = cased.find((entry) => normalizeSpelling(entry.lemma, this.lexicon.language) === word)
     if (exact || partOfSpeech === undefined) return exact ?? cased[0]
     return cased.find((entry) => entry.senses.some((sense) => sense.partOfSpeech === partOfSpeech)) ?? cased[0]
   }
 
   private taggedEntries(lemma: string): Entry[] {
     const participle = lemma.endsWith('end')
-    return this.lexicon.entries(lemma).filter((entry) => normalized(entry.lemma) === lemma || (participle && isVerb(entry)))
+    return this.lexicon.entries(lemma).filter((entry) => normalizeSpelling(entry.lemma, this.lexicon.language) === lemma || (participle && isVerb(entry)))
   }
 
   private compoundHead(word: string): Entry | undefined {
@@ -242,7 +245,7 @@ class Picker {
     const americanEntry = american === undefined ? undefined : this.lexicon.entry(american)
     if (americanEntry) return americanEntry
     if (this.lexicon.isSkipped(word)) return undefined
-    const lemma = tagged === undefined ? undefined : normalized(tagged)
+    const lemma = tagged === undefined ? undefined : normalizeSpelling(tagged, this.lexicon.language)
     if (lemma !== undefined && lemma !== word) {
       const taggedEntry = this.lexicon.entry(lemma)
       if (taggedEntry) return taggedEntry
@@ -351,7 +354,8 @@ class Picker {
     const first = entry.senses[0]
     if (!first) return false
     const isCommon = entry.rank !== null && entry.rank <= commonRank
-    const isEveryday = entry.rank !== null && entry.rank <= (this.capitalizesNouns ? germanEverydayRank : everydayRank)[this.level]
+    const isEveryday =
+      entry.rank !== null && entry.rank <= (this.capitalizesNouns || this.lexicon.language === 'ru' ? germanEverydayRank : everydayRank)[this.level]
     return first.cefr < this.minimum || (isCommon && first.value < minimumValue) || isEveryday
   }
 
@@ -387,6 +391,7 @@ class Picker {
       lemma: found.entry.lemma,
       surface: found.surface,
       ipa: found.entry.ipa,
+      accent: found.entry.accent,
       article: found.entry.article,
       position: found.position,
       sense: resolved,
@@ -474,10 +479,6 @@ function partOfSpeech(tag: string | null | undefined): string | undefined {
 
 function isVerb(entry: Entry): boolean {
   return entry.senses.some((sense) => sense.partOfSpeech === 'verb')
-}
-
-function normalized(word: string): string {
-  return word.toLowerCase().replaceAll('’', "'")
 }
 
 function isCapitalized(surface: string): boolean {

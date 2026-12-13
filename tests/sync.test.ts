@@ -9,8 +9,11 @@ import type { SyncRecord } from '../src/sync/local'
 import { merge, type CollectedWord } from '../src/words/record'
 
 vi.mock('../src/books/picking', async () => {
-  const [{ withSenses }, { lexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
-  return { fillSenses: async (chapters: WireChapter[], level: ComfortLevel) => withSenses(lexicon, level, chapters) }
+  const [{ withSenses }, { lexicon, russianLexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
+  return {
+    fillSenses: async (chapters: WireChapter[], language: string, level: ComfortLevel) =>
+      withSenses(language === 'ru' ? russianLexicon : lexicon, level, chapters),
+  }
 })
 
 test('changes made offline wait in the outbox and go out once online', async () => {
@@ -106,6 +109,63 @@ test('books and their removal reach the other device', async () => {
   await vi.waitFor(async () => expect(await phone.loadShelf()).toEqual([]))
 })
 
+test('Russian cards and word state round-trip between devices', async () => {
+  const server = fakeServer()
+  const laptop = await device()
+  await laptop.saveBook({
+    ...book('r1'),
+    title: 'Белые ночи',
+    language: 'ru',
+    chapters: [
+      {
+        name: 'one',
+        words: [{ lemma: 'сумерки', surface: 'сумерки', accent: 'су́мерки', ipa: '', partOfSpeech: 'noun', meaning: 'Время после заката.', example: '' }],
+      },
+    ],
+  })
+  await laptop.words.put([laptop.withState(undefined, 'ru:сумерки', 'seen', 100)])
+  const laptopSync = laptop.startSync(server.remote, 'laptop', { delay: 5 })
+  await vi.waitFor(() => expect([...server.rows.keys()].sort()).toEqual(['book:r1', 'word:ru:сумерки']))
+
+  const phone = await device()
+  phone.startSync(server.remote, 'phone', { delay: 5 })
+  await vi.waitFor(async () => expect((await phone.loadShelf()).map((book) => book.language)).toEqual(['ru']))
+  expect((await phone.loadBook('r1'))?.chapters[0].words[0]).toMatchObject({ lemma: 'сумерки', accent: 'су́мерки' })
+  await vi.waitFor(async () => expect((await phone.words.all())[0]).toMatchObject({ language: 'ru', state: 'seen' }))
+
+  await phone.update(['ru:сумерки'], (stored) => stored && phone.withState(stored, stored.key, 'known', Date.now()))
+  await vi.waitFor(() => expect(server.rows.get('word:ru:сумерки')?.data).toMatchObject({ state: 'known' }))
+  laptopSync.now()
+  await vi.waitFor(async () => expect((await laptop.words.all())[0].state).toBe('known'))
+})
+
+test('an unsupported synced book is retained without blocking later books', async () => {
+  const phone = await device()
+  const changed = await phone.receive([
+    {
+      kind: 'book',
+      key: 'future',
+      updatedAt: 1,
+      data: {
+        title: 'Future',
+        language: 'fr',
+        level: 'comfortable',
+        added: 1,
+        chapters: [{ name: 'one', words: [{ lemma: 'bonjour', surface: 'Bonjour', partOfSpeech: 'noun' }] }],
+      },
+    },
+    { kind: 'book', key: 'current', updatedAt: 2, data: { title: 'Current', language: 'en', level: 'comfortable', added: 2, chapters: [] } },
+  ])
+
+  expect(changed.has('book')).toBe(true)
+  expect((await phone.loadShelf()).map((book) => book.id)).toEqual(['current'])
+  expect(await phone.loadBook('future')).toBeUndefined()
+  expect((await phone.outgoing([{ id: 'book:future', version: '' }]))[0]?.data).toMatchObject({
+    language: 'fr',
+    chapters: [{ words: [{ lemma: 'bonjour', surface: 'Bonjour', partOfSpeech: 'noun' }] }],
+  })
+})
+
 test('signing out keeps local data and forgets the outbox and cursor', async () => {
   const server = fakeServer()
   const phone = await device()
@@ -190,6 +250,7 @@ async function device() {
     },
     signedOut: engine.signedOut,
     queued: local.queued,
+    outgoing: local.outgoing,
     clearOutbox: local.clearOutbox,
     words: store.localWords,
     withState: record.withState,

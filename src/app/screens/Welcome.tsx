@@ -23,7 +23,9 @@ export function Welcome({ add }: { add: () => void }) {
             </div>
           </PopoverContent>
         </Popover>
-        <p className="welcome-lede">Add a book in English or German. Before each chapter, meet the few words that might stop you. Then go back to the book.</p>
+        <p className="welcome-lede">
+          Add a book in English, German, or Russian. Before each chapter, meet the few words that might stop you. Then go back to the book.
+        </p>
         <button className="primary large" onClick={add}>
           Add a book
         </button>

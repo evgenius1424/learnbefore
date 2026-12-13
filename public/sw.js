@@ -1,5 +1,7 @@
-const version = 'learnbefore-v3'
-const data = ['en', 'de'].flatMap((language) => [`/lexicon-${language}.sqlite`, `/stopwords-${language}.txt`, `/pronunciations-${language}.txt`]).concat('/frequency-de.txt')
+const version = 'learnbefore-v4'
+const data = ['en', 'de', 'ru']
+  .flatMap((language) => [`/lexicon-${language}.sqlite`, `/stopwords-${language}.txt`, `/pronunciations-${language}.txt`])
+  .concat('/frequency-de.txt', '/frequency-ru.txt')
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(version).then((cache) => cache.addAll(['/', '/fonts/inter-latin.woff2', '/fonts/source-serif-latin-normal.woff2'])))

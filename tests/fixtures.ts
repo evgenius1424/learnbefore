@@ -25,8 +25,10 @@ const sql = await initSqlJs()
 
 export const lexicon = openLexicon('en')
 export const germanLexicon = openLexicon('de')
+export const russianLexicon = openLexicon('ru')
 export const goldens = readGoldens('en')
 export const germanGoldens = readGoldens('de')
+export const russianGoldens = readGoldens('ru')
 
 function openLexicon(language: Language): Lexicon {
   return new Lexicon(sql, {
@@ -34,7 +36,7 @@ function openLexicon(language: Language): Lexicon {
     database: readFileSync(`public/lexicon-${language}.sqlite`),
     stopWords: readFileSync(`public/stopwords-${language}.txt`, 'utf8'),
     pronunciations: readFileSync(`public/pronunciations-${language}.txt`, 'utf8'),
-    frequency: language === 'de' ? readFileSync('public/frequency-de.txt', 'utf8') : undefined,
+    frequency: language === 'de' || language === 'ru' ? readFileSync(`public/frequency-${language}.txt`, 'utf8') : undefined,
   })
 }
 

@@ -4,6 +4,7 @@ import type { Book, BookInfo, Card } from '../books/model'
 import { warmPicker } from '../books/picking'
 import * as preparing from '../books/preparing'
 import type { Language } from '../picker/lexicon'
+import { supportedLanguage } from '../books/language'
 import type { ComfortLevel } from '../picker/picker'
 import { Books } from './screens/Books'
 import { levelKey, loadSettings, saveSetting, type ComfortLevels } from './settings'
@@ -30,7 +31,7 @@ export function App() {
   const latestRecords = useRef(records)
   const words = useMemo(() => statesByKey(records?.values() ?? []), [records])
   const [levels, showLevels] = useState<ComfortLevels>()
-  const [lastLanguage, setLastLanguage] = useState<Language>(() => (localStorage.getItem(lastLanguageKey) === 'de' ? 'de' : 'en'))
+  const [lastLanguage, setLastLanguage] = useState<Language>(() => supportedLanguage(localStorage.getItem(lastLanguageKey)) ?? 'en')
   const [searching, setSearching] = useState<boolean>()
   const [account, setAccount] = useState<string | undefined>(savedAccount)
   const [hasStarted, setHasStarted] = useState(() => localStorage.getItem('learnbefore.started') === 'true')
@@ -285,7 +286,7 @@ export function App() {
   )
 }
 
-const languages: Language[] = ['en', 'de']
+const languages: Language[] = ['en', 'de', 'ru']
 const lastLanguageKey = 'learnbefore.lastLanguage'
 
 const [AddBook, loadAddBook] = preloadable(() => import('./screens/AddBook'))

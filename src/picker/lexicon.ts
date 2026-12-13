@@ -1,7 +1,8 @@
 import type { SqlJsStatic } from 'sql.js'
+import { normalizeSpelling } from './spelling'
 
 export type Role = 'expressive' | 'essential' | 'technical' | 'everyday'
-export type Language = 'en' | 'de'
+export type Language = 'en' | 'de' | 'ru'
 
 export interface Sense {
   partOfSpeech: string
@@ -22,6 +23,7 @@ export interface Entry {
   rank: number | null
   flags: number
   ipa: string
+  accent?: string
   article?: string
   senses: Sense[]
 }
@@ -56,12 +58,14 @@ export class Lexicon {
   constructor(sql: SqlJsStatic, files: LexiconFiles) {
     this.language = files.language
     const db = new sql.Database(files.database)
-    const ipa = pronunciations(files.pronunciations)
+    const ipa = pronunciations(files.pronunciations, this.language)
     const rows = (query: string) => db.exec(query)[0]?.values ?? []
     this.version = String(rows("SELECT value FROM meta WHERE key = 'version'")[0]?.[0] ?? 'unknown')
     const separable = new Map<number, boolean>()
-    for (const [id, lemma, phrase, isSeparable, rank, flags, gender] of rows(
-      'SELECT id, lemma, phrase, separable, rank, flags, gender FROM entries ORDER BY id',
+    for (const [id, lemma, phrase, isSeparable, rank, flags, gender, accent] of rows(
+      this.language === 'ru'
+        ? 'SELECT id, lemma, phrase, separable, rank, flags, gender, accent FROM entries ORDER BY id'
+        : "SELECT id, lemma, phrase, separable, rank, flags, gender, '' FROM entries ORDER BY id",
     )) {
       const entry: Entry = {
         id: Number(id),
@@ -69,12 +73,16 @@ export class Lexicon {
         isPhrase: phrase !== 0,
         rank: rank === null ? null : Number(rank),
         flags: Number(flags),
-        ipa: ipa.get(String(lemma).toLowerCase()) ?? ipa.get(String(lemma).toLowerCase().replaceAll('’', "'")) ?? '',
+        ipa:
+          ipa.get(lexiconKey(String(lemma).toLowerCase(), this.language)) ??
+          ipa.get(lexiconKey(String(lemma).toLowerCase().replaceAll('’', "'"), this.language)) ??
+          '',
         article: articles[String(gender)],
+        accent: String(accent || '') || undefined,
         senses: [],
       }
       this.byId.set(entry.id, entry)
-      this.byLemma.set(entry.lemma, entry)
+      this.byLemma.set(lexiconKey(entry.lemma, this.language), entry)
       separable.set(entry.id, isSeparable !== 0)
     }
     for (const [id, pos, cefr, value, gloss, meaning, example, role, core, adds] of rows(
@@ -97,19 +105,20 @@ export class Lexicon {
       const entry = this.byId.get(Number(id))
       if (!entry) continue
       formsByEntry.set(entry.id, [...(formsByEntry.get(entry.id) ?? []), String(form)])
-      const list = this.byForm.get(String(form))
+      const key = lexiconKey(String(form), this.language)
+      const list = this.byForm.get(key)
       if (list) list.push(entry)
-      else this.byForm.set(String(form), [entry])
+      else this.byForm.set(key, [entry])
     }
-    this.skips = new Set(rows('SELECT word FROM skips').map(([word]) => String(word)))
-    this.stopWords = new Set(lines(files.stopWords))
-    this.frequentWords = new Set(lines(files.frequency ?? ''))
+    this.skips = new Set(rows('SELECT word FROM skips').map(([word]) => lexiconKey(String(word), this.language)))
+    this.stopWords = new Set(lines(files.stopWords).map((word) => lexiconKey(word, this.language)))
+    this.frequentWords = new Set(lines(files.frequency ?? '').map((word) => lexiconKey(word, this.language)))
     db.close()
     for (const entry of this.byId.values()) {
       if (!entry.isPhrase) continue
       const variants = new Set([entry.lemma, ...(formsByEntry.get(entry.id) ?? [])])
       for (const variant of variants) {
-        const words = variant.split(' ').filter(Boolean)
+        const words = lexiconKey(variant, this.language).split(' ').filter(Boolean)
         if (words.length < 2) continue
         const patterns = this.phrasesByFirstWord.get(words[0]) ?? []
         patterns.push({ words, isSeparable: separable.get(entry.id)!, entryId: entry.id })
@@ -119,11 +128,12 @@ export class Lexicon {
   }
 
   entry(word: string): Entry | undefined {
-    return this.byLemma.get(word) ?? this.byForm.get(word)?.[0]
+    const key = lexiconKey(word, this.language)
+    return this.byLemma.get(key) ?? this.byForm.get(key)?.[0]
   }
 
   entries(form: string): Entry[] {
-    return this.byForm.get(form) ?? []
+    return this.byForm.get(lexiconKey(form, this.language)) ?? []
   }
 
   entryById(id: number): Entry | undefined {
@@ -131,19 +141,19 @@ export class Lexicon {
   }
 
   isSkipped(word: string): boolean {
-    return this.skips.has(word)
+    return this.skips.has(lexiconKey(word, this.language))
   }
 
   isStopWord(word: string): boolean {
-    return this.stopWords.has(word)
+    return this.stopWords.has(lexiconKey(word, this.language))
   }
 
   isFrequent(word: string): boolean {
-    return this.frequentWords.has(word)
+    return this.frequentWords.has(lexiconKey(word, this.language))
   }
 
   phrases(firstWord: string): PhrasePattern[] {
-    return this.phrasesByFirstWord.get(firstWord) ?? []
+    return this.phrasesByFirstWord.get(lexiconKey(firstWord, this.language)) ?? []
   }
 }
 
@@ -160,12 +170,12 @@ function list(text: string): string[] {
     .filter(Boolean)
 }
 
-function pronunciations(text: string): Map<string, string> {
+function pronunciations(text: string, language: Language): Map<string, string> {
   const result = new Map<string, string>()
   for (const line of text.split('\n')) {
     const [word, variants] = line.split('\t')
     const first = variants?.split(',')[0].replace(/^[/ ]+|[/ ]+$/g, '')
-    const key = word?.trim().toLowerCase()
+    const key = word && lexiconKey(word.trim().toLowerCase(), language)
     if (key && first && !result.has(key)) result.set(key, first)
   }
   return result
@@ -176,4 +186,8 @@ function lines(text: string): string[] {
     .split(/\r?\n/)
     .map((line) => line.trim().toLowerCase())
     .filter(Boolean)
+}
+
+function lexiconKey(word: string, language: Language): string {
+  return language === 'ru' ? normalizeSpelling(word, language) : word
 }

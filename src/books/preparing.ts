@@ -15,7 +15,7 @@ export interface Reader {
 export async function addBook(text: BookText, reader: Reader, onChapter: (index: number) => void = () => {}): Promise<Book> {
   if (text.chapters.length === 0) throw new Error('No text found')
   const detected = detectLanguage(text)
-  if (detected === 'other') throw new Error('Learnbefore reads English and German for now')
+  if (detected === 'other') throw new Error('Learnbefore reads English, German, and Russian for now')
   const language = detected ?? reader.lastLanguage
   const { level, chapters } = await pick(text, language, reader, onChapter)
   const book: Book = { id: crypto.randomUUID(), title: text.title, language, level, added: Date.now(), chapters }

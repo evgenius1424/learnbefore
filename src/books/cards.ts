@@ -64,6 +64,7 @@ function cardFor(lexicon: Lexicon, level: ComfortLevel, word: WireCard): Card | 
     language: lexicon.language,
     surface: word.surface,
     ipa: entry.ipa,
+    ...(entry.accent ? { accent: entry.accent } : {}),
     ...(entry.article ? { article: entry.article } : {}),
     ...cardSense(first),
     also: rest.slice(0, otherSenses).map(cardSense),

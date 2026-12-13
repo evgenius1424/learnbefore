@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vite-plus/test'
 import { chapterWordLimit, iosWordLimit, pickWords, type SessionWord } from '../src/picker/picker'
 import type { Lexicon } from '../src/picker/lexicon'
-import { germanGoldens, germanLexicon, goldens, levels, lexicon, type Golden, type GoldenPick } from './fixtures'
+import { germanGoldens, germanLexicon, goldens, levels, lexicon, russianGoldens, russianLexicon, type Golden, type GoldenPick } from './fixtures'
 
 describe('picks the same English words as the iOS LexiconPicker from the same tokens', () => matchesIos(goldens, lexicon))
 describe('picks the same German words as the iOS LexiconPicker from the same tokens', () => matchesIos(germanGoldens, germanLexicon))
+describe('picks the same Russian words as the iOS LexiconPicker from the same tokens', () => matchesIos(russianGoldens, russianLexicon))
 
 function matchesIos(all: Golden[], lexicon: Lexicon) {
   for (const golden of all) {

@@ -59,9 +59,21 @@ test('a book in no supported language falls back to the last language, an unknow
   expect(short.language).toBe('de')
   expect(picks.calls[0].level).toBe('comfortable')
 
-  await expect(addBook(french, reader())).rejects.toThrow('English and German')
+  await expect(addBook(french, reader())).rejects.toThrow('English, German, and Russian')
   await expect(addBook({ title: 'Empty', chapters: [] }, reader())).rejects.toThrow('No text found')
   expect(await library.loadShelf()).toHaveLength(1)
+})
+
+test('a Russian book uses its own level and known words', async () => {
+  const { addBook, library } = await modules()
+  const text: BookText = {
+    title: 'Дом',
+    chapters: [{ name: 'Один', text: 'Он был в доме, и она сказала, что это не так, но они уже ушли.' }],
+  }
+  const book = await addBook(text, reader({ comfortLevel: (language) => (language === 'ru' ? 'gettingBy' : undefined) }))
+  expect(book.language).toBe('ru')
+  expect(picks.calls).toEqual([{ language: 'ru', level: 'gettingBy', known: ['ru-known'] }])
+  expect(await library.loadText(book.id)).toEqual(text)
 })
 
 test('a failed pick saves neither book nor text', async () => {

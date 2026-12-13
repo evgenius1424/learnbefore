@@ -3,7 +3,11 @@ import type { BookText } from './text'
 
 export type Detected = Language | 'other' | undefined
 
-export const languageNames: Record<Language, string> = { en: 'English', de: 'German' }
+export function supportedLanguage(value: string | null): Language | undefined {
+  return value === 'en' || value === 'de' || value === 'ru' ? value : undefined
+}
+
+export const languageNames: Record<Language, string> = { en: 'English', de: 'German', ru: 'Russian' }
 
 export function detectLanguage(book: BookText): Detected {
   const sample = book.chapters
@@ -14,10 +18,14 @@ export function detectLanguage(book: BookText): Detected {
 }
 
 export function detectText(text: string): Detected {
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? []
+  const ukrainianLetters = (text.match(/[іїєґ]/giu) ?? []).length
+  const ukrainianHits = words.filter((word) => ukrainianWords.has(word)).length
+  if (ukrainianLetters >= 2 || (ukrainianLetters > 0 && ukrainianHits >= 2)) return 'other'
   const scores = functionWordScores(text)
   const [best, hits] = [...scores].sort((a, b) => b[1] - a[1])[0] ?? []
-  if (!best || !hits || hits < minimumHits) return undefined
-  return best === 'en' || best === 'de' ? best : 'other'
+  if (!best || !hits || hits < minimumHits) return words.filter((word) => /[а-яё]/iu.test(word)).length >= minimumHits ? 'other' : undefined
+  return best === 'en' || best === 'de' || best === 'ru' ? best : 'other'
 }
 
 export function withoutForeignSentences(text: string, language: Language): string {
@@ -40,13 +48,17 @@ const minimumSentenceWords = 6
 const foreignHits = 3
 const sentence = /[^.!?…\n]+[.!?…]+["”“»«’']?/gu
 
+const ukrainianWords = new Set(['і', 'й', 'та', 'що', 'це', 'він', 'вона', 'вони', 'як', 'для', 'його', 'її', 'було', 'але', 'від', 'після'])
+
 const functionWords: Record<string, Set<string>> = {
   en: new Set(['the', 'and', 'of', 'to', 'a', 'was', 'he', 'that', 'it', 'his', 'her', 'with', 'you', 'is', 'had', 'for', 'on', 'she', 'at', 'they']),
+  ru: new Set(['и', 'в', 'не', 'на', 'что', 'он', 'она', 'они', 'это', 'как', 'его', 'ее', 'был', 'была', 'из', 'по', 'с', 'но', 'для', 'когда']),
   de: new Set(['der', 'die', 'und', 'das', 'nicht', 'ist', 'ich', 'sie', 'es', 'zu', 'ein', 'mit', 'sich', 'den', 'auf', 'dem', 'er', 'war', 'eine', 'auch']),
   fr: new Set(['le', 'la', 'les', 'et', 'des', 'est', 'une', 'du', 'que', 'il', 'elle', 'pas', 'qui', 'dans', 'pour', 'sur', 'avec', 'je', 'au', 'mais']),
   es: new Set(['el', 'los', 'las', 'y', 'que', 'del', 'una', 'por', 'con', 'para', 'es', 'su', 'lo', 'como', 'pero', 'sus', 'le', 'ya', 'muy', 'yo']),
   it: new Set(['il', 'di', 'che', 'e', 'la', 'un', 'una', 'per', 'non', 'con', 'del', 'della', 'gli', 'sono', 'ma', 'mi', 'si', 'lo', 'ho', 'nel']),
   nl: new Set(['de', 'het', 'een', 'en', 'van', 'ik', 'te', 'dat', 'niet', 'zijn', 'op', 'met', 'hij', 'voor', 'maar', 'was', 'ze', 'er', 'aan', 'bij']),
+  uk: ukrainianWords,
   pt: new Set(['o', 'os', 'as', 'e', 'que', 'do', 'da', 'um', 'uma', 'não', 'com', 'para', 'por', 'se', 'ao', 'mas', 'dos', 'das', 'ele', 'ela']),
 }
 
