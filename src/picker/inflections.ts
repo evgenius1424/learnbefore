@@ -25,6 +25,11 @@ export function adjectiveForms(adverb: string): string[] {
   return forms
 }
 
+export function wordFamily(word: string): Set<string> {
+  const roots = [word, ...adjectiveForms(word), ...nounRoots(word)]
+  return new Set([...roots, ...roots.flatMap(baseForms)])
+}
+
 export function americanSpelling(word: string): string | undefined {
   const match = britishEnding.exec(word)
   if (!match || length(word.slice(0, match.index)) < 3) return undefined
@@ -36,7 +41,16 @@ export function length(text: string): number {
 }
 
 const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'y'])
+const nounSuffixes = ['ness', 'ance', 'ence', 'ment', 'ation', 'ion']
 const britishEnding = /([iy])s(e|ed|es|ing|ation|ations|er|ers)$/
+
+function nounRoots(word: string): string[] {
+  return nounSuffixes.flatMap((suffix) => {
+    const stem = stripping(suffix, word)
+    if (stem === undefined || length(stem) < 4) return []
+    return [stem, stem + 'e', ...(stem.endsWith('i') ? [stem.slice(0, -1) + 'y'] : [])]
+  })
+}
 
 function stripping(suffix: string, word: string): string | undefined {
   return word.endsWith(suffix) && length(word) > length(suffix) ? word.slice(0, -suffix.length) : undefined

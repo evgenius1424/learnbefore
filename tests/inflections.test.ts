@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test'
-import { adjectiveForms, americanSpelling, baseForms } from '../src/picker/inflections'
+import { adjectiveForms, americanSpelling, baseForms, wordFamily } from '../src/picker/inflections'
 
 test.each([
   ['lingered', 'linger'],
@@ -40,3 +40,27 @@ test('leaves short and vowelless stems alone', () => {
   expect(baseForms('seed')).toEqual([])
   expect(baseForms('string')).toEqual([])
 })
+
+test.each([
+  ['reassuring', 'reassure'],
+  ['reassuring', 'reassurance'],
+  ['fiercely', 'fierce'],
+  ['astonishingly', 'astonishment'],
+  ['weariness', 'weary'],
+  ['humiliation', 'humiliating'],
+])('%s and %s are one family', (first, second) => {
+  expect(shareFamily(first, second)).toBe(true)
+})
+
+test.each([
+  ['mutter', 'mutt'],
+  ['cadence', 'cad'],
+  ['witness', 'wit'],
+])('%s and %s are separate words', (first, second) => {
+  expect(shareFamily(first, second)).toBe(false)
+})
+
+function shareFamily(first: string, second: string): boolean {
+  const family = wordFamily(first)
+  return [...wordFamily(second)].some((word) => family.has(word))
+}

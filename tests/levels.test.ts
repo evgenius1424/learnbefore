@@ -16,3 +16,19 @@ test('phrases and phrasal verbs never get a card', () => {
   expect(lemmas(text, 'comfortable').filter((lemma) => lemma.includes(' '))).toEqual([])
   expect(pickWords(lexicon, tokenize(text), 'comfortable', { phrases: true }).map((word) => word.lemma)).toContain('barge in')
 })
+
+test('a hidden phrasal verb leaves its verb a card', () => {
+  expect(lemmas('A rat was gnawing at the wood. He barged in without knocking.', 'comfortable')).toEqual(['gnaw', 'barge'])
+})
+
+test('one text offers one word per family', () => {
+  const text = 'He tried to reassure her with a reassuring smile. Her fierce eyes looked fiercely at him, bewildered with bewilderment.'
+  const picked = lemmas(text, 'comfortable')
+  for (const stem of ['reassur', 'fierce', 'bewilder']) expect(picked.filter((lemma) => lemma.startsWith(stem))).toHaveLength(1)
+})
+
+test('mid-level readers get the words a reader missed in December', () => {
+  const text =
+    'He perched on the bed. The condemned man read his jottings by pinpricks of light. The old man tottered in. They grew chummy. It was a brutal winter.'
+  expect(lemmas(text, 'comfortable')).toEqual(['perch', 'condemned', 'jottings', 'pinprick', 'totter', 'chummy'])
+})
