@@ -1,5 +1,5 @@
 import { normalizeSpelling } from './spelling'
-import { adjectiveForms, americanSpelling, baseForms, length } from './inflections'
+import { adjectiveForms, americanSpelling, baseForms, length, wordFamily } from './inflections'
 import { internationalFlag, type Entry, type Lexicon, type PhrasePattern, type Sense } from './lexicon'
 
 export type ComfortLevel = 'gettingBy' | 'comfortable' | 'almostFluent'
@@ -143,7 +143,7 @@ class Picker {
           .map((t) => t.surface)
           .join(' ')
         this.record(entry, sentences[token.sentence], surface, undefined, position, found)
-        if (claimsWords) positions.forEach((p) => inPhrase.add(p))
+        if (claimsWords) positions.slice(isPhrasalVerb(entry) && !this.phrases ? 1 : 0).forEach((p) => inPhrase.add(p))
       }
       if (inPhrase.has(position)) return
       const word = lowered[position]
@@ -310,7 +310,7 @@ class Picker {
 
   private plainPenalty(entry: Entry): number {
     if (!this.plainWords) return 0
-    const phrase = entry.isPhrase || entry.senses.some((sense) => sense.partOfSpeech === 'phrasal verb') ? phrasePenalty : 0
+    const phrase = entry.isPhrase || isPhrasalVerb(entry) ? phrasePenalty : 0
     const meanings = new Set(entry.senses.map((sense) => sense.meaning)).size
     return phrase + Math.min(Math.max(meanings - 1, 0) * extraMeaningPenalty, maximumMeaningPenalty)
   }
@@ -334,6 +334,7 @@ class Picker {
     const pending = [...candidates]
     const chosen: Scored[] = []
     const anchors = new Set<string>()
+    const families = new Set<string>()
     while (chosen.length < limit && pending.length > 0) {
       let best = 0
       for (let i = 1; i < pending.length; i++) if (ranksBelow(pending[best], pending[i])) best = i
@@ -344,7 +345,10 @@ class Picker {
         continue
       }
       if (candidate.score < stopThresholdFor(candidate.found.entry)) continue
+      const family = this.lexicon.language === 'en' ? wordFamily(candidate.found.entry.lemma) : new Set([candidate.found.entry.lemma])
+      if ([...family].some((word) => families.has(word))) continue
       chosen.push(candidate)
+      family.forEach((word) => families.add(word))
       if (anchor !== undefined) anchors.add(anchor)
     }
     return chosen
@@ -479,6 +483,10 @@ function partOfSpeech(tag: string | null | undefined): string | undefined {
 
 function isVerb(entry: Entry): boolean {
   return entry.senses.some((sense) => sense.partOfSpeech === 'verb')
+}
+
+function isPhrasalVerb(entry: Entry): boolean {
+  return entry.senses.some((sense) => sense.partOfSpeech === 'phrasal verb')
 }
 
 function isCapitalized(surface: string): boolean {
