@@ -22,6 +22,7 @@ abandoned	əˈbændənd
 abandoning	əˈbændənɪŋ
 abandonment	əˈbændənmənt
 abandons	əˈbændənz
+abashed	əˈbæʃt
 abate	əˈbeɪt
 abated	əˈbeɪtɪd
 abatement	əˈbeɪtmənt
@@ -155,6 +156,7 @@ about	əˈbaʊt
 above	əˈbəv
 abra	ˈɑbɹə
 abracadabra	ˌæbɹəkəˈdæbɹə
+abrade	æˈbɹeɪd
 abraham	ˈeɪbɹəˌhæm
 abrahams	ˈeɪbɹəˌhæmz
 abrahamson	əˈbɹæhəmsən
@@ -177,6 +179,7 @@ abrogated	ˈæbɹəˌɡeɪtɪd
 abrogation	ˌæbɹəˈɡeɪʃən
 abrupt	əˈbɹəpt
 abruptly	əˈbɹəptɫi
+abruptness	əˈbɹəptnəs
 abruzzo	ɑˈbɹuzoʊ
 abs	ˈæbz
 absalom	ˈæbsəɫəm
@@ -362,6 +365,7 @@ accountants	əˈkaʊntənts
 accounted	əˈkaʊnəd
 accounting	əˈkaʊnɪŋ
 accounts	əˈkaʊnts
+accoutrement	əˈkutɝmənt
 accoutrements	əˈkutɝmənts
 accra	ˈɑˌkɹɑ
 accredit	əˌkɹɛdət
@@ -399,6 +403,7 @@ accuser	əkˈjuzɝ
 accusers	əkˈjuzɝz
 accuses	əkˈjuzɪz
 accusing	əkˈjuzɪŋ
+accusingly	əkˈjuzɪŋɫi
 accustom	əˈkəstəm
 accustomed	əˈkəstəmd
 accutane	ˈækjuˌteɪn
@@ -552,6 +557,7 @@ acupuncture	ˈækjuˌpəŋktʃɝ
 acura	ˈækjɝə
 acute	əkˈjut
 acutely	əkˈjutɫi
+acuteness	əkˈjutnəs
 acyclovir	əˈsɪkɫoʊˌvɪɹ
 ad	ˈæd
 ada	ˈeɪdə
@@ -1095,6 +1101,7 @@ agronomy	əˈɡɹɑnəˌmɪ
 aground	əˈɡɹaʊnd
 agua	ˈɑɡwə
 aguayo	ɑˈɡweɪoʊ
+ague	ˈeɪɡˌju
 aguero	ɑˈɡɛɹoʊ
 aguilar	ˈæɡəɫɑɹ
 aguilera	ɑɡwiˈɫɛɹə
@@ -1870,6 +1877,7 @@ amgen	ˈæmdʒɛn
 amharic	ɑmˈhɑɹɪk
 amherst	ˈæmɝst
 ami	ˈɑmi
+amiability	ˌeɪmiəˈbɪɫəti
 amiable	ˈeɪmiəbəɫ
 amiably	ˈeɪmiəbɫi
 amicable	ˈæmɪkəbəɫ
@@ -2563,6 +2571,7 @@ apparitions	ˌæpɝˈɪʃənz
 appeal	əˈpiɫ
 appealed	əˈpiɫd
 appealing	əˈpiɫɪŋ
+appealingly	əˈpiɫɪŋɫi
 appeals	əˈpiɫz
 appear	əˈpɪɹ
 appearance	əˈpɪɹəns
@@ -2663,6 +2672,7 @@ apprenticed	əˈpɹɛntəst
 apprentices	əˈpɹɛntəsɪz
 apprenticeship	əˈpɹɛntəsˌʃɪp
 apprenticeships	əˈpɹɛntəsˌʃɪps
+apprise	əˈpɹaɪz
 apprised	əˈpɹaɪzd
 approach	əˈpɹoʊtʃ
 approachable	əˈpɹoʊtʃəbəɫ
@@ -3203,6 +3213,8 @@ aspartame	ˈæspɝˌteɪm
 aspect	ˈæsˌpɛkt
 aspects	ˈæsˌpɛkts
 aspen	ˈæspən
+asperity	əˈspɛɹɪti
+aspersion	əˈspɝʒən
 aspersions	əˈspɝʒənz
 asphalt	ˈæsˌfɔɫt
 asphyxiated	æsˈfɪksiˌeɪtɪd
@@ -4911,6 +4923,7 @@ bedchamber	ˈbɛdˌtʃeɪmbɝ
 bedded	ˈbɛdɪd
 bedding	ˈbɛdɪŋ
 bede	ˈbid
+bedeck	bɪˈdɛk
 bedecked	bɪˈdɛkt
 bedell	ˈbɛdəɫ
 bedfellows	ˈbɛdˌfɛɫoʊz
@@ -5183,6 +5196,7 @@ bemoaned	bɪˈmoʊnd
 bemoaning	bɪˈmoʊnɪŋ
 bemoans	bɪˈmoʊnz
 bemused	bɪmˈjuzd
+bemusement	ˈbɛmjusmənt
 ben	ˈbɛn
 benatar	ˈbɛnətɝ
 benavides	beɪnɑˈvidɛs
@@ -5394,6 +5408,7 @@ besiege	bɪˈsidʒ
 besieged	bɪˈsidʒd
 besieging	bɪˈsidʒɪŋ
 besotted	bɪˈsɔtɪd
+bespeak	bɪˈspik
 bespectacled	bɪˈspɛktəkəɫd
 bespoke	bʊˈspoʊk
 bess	ˈbɛs
@@ -6114,6 +6129,7 @@ bloodstained	ˈbɫədˌsteɪnd
 bloodstains	ˈbɫədˌsteɪnz
 bloodstone	ˈbɫədˌstoʊn
 bloodstream	ˈbɫədˌstɹim
+bloodsucker	ˈbɫədˌsəkɝ
 bloodsuckers	ˈbɫədˌsəkɝz
 bloodsucking	ˈbɫədˌsəkɪŋ
 bloodthirsty	ˈbɫədˌθɝsti
@@ -7420,6 +7436,7 @@ broussard	bɹuˈsɑɹd
 brouwer	ˈbɹaʊwɝ
 brow	ˈbɹaʊ
 broward	ˈbɹaʊɝd
+browbeat	ˈbɹaʊˌbit
 browder	ˈbɹaʊdɝ
 browed	ˈbɹaʊd
 brower	ˈbɹaʊɝ
@@ -7767,6 +7784,7 @@ bur	ˈbɝ
 burak	ˈbjuɹək
 burbage	ˈbɝbɪdʒ
 burbank	ˈbɝˌbæŋk
+burble	ˈbɝbəɫ
 burch	ˈbɝtʃ
 burchard	bɝˈʃɑɹd
 burchell	ˈbɝkəɫ
@@ -9036,6 +9054,7 @@ catastrophes	kəˈtæstɹəfiz
 catastrophic	ˌkætəˈstɹɑfɪk
 catatonic	ˌkætəˈtɑnɪk
 catawba	kəˈtɔbə
+catcall	ˈkætˌkɔɫ
 catcalls	ˈkætˌkɔɫz
 catch	ˈkætʃ
 catchall	ˈkæˌtʃɔɫ
@@ -9168,6 +9187,7 @@ caviar	ˈkæviˌɑɹ
 caving	ˈkeɪvɪŋ
 cavities	ˈkævɪtiz
 cavity	ˈkævəti
+cavort	kəˈvɔɹt
 cavorting	kəˈvɔɹtɪŋ
 caw	ˈkɔ
 cawley	ˈkɔɫi
@@ -9781,6 +9801,7 @@ cherries	ˈtʃɛɹiz
 cherry	ˈtʃɛɹi
 chert	ˈtʃɝt
 cherub	ˈtʃɛɹəb
+cherubic	tʃɝˈubɪk
 cherubs	ˈtʃɛɹəbz
 chery	ˈtʃɛɹi
 cheryl	ˈʃɛɹəɫ
@@ -10214,6 +10235,7 @@ circumference	ˌsɝˈkəmfɹəns
 circumnavigate	ˌsɝkəmˈnævəˌɡeɪt
 circumscribed	ˌsɝkəmsˈkɹaɪbd
 circumspect	ˈsɝkəmˌspɛkt
+circumspection	ˌsɝkəmˈspɛkʃən
 circumstance	ˈsɝkəmˌstæns
 circumstances	ˈsɝkəmˌstænsəz
 circumstantial	ˌsɝkəmˈstænʃəɫ
@@ -11003,6 +11025,7 @@ colloid	ˈkɑɫɔɪd
 colloidal	kəˈɫɔɪdəɫ
 colloquial	kəˈɫoʊkwiəɫ
 colloquium	kəˈɫoʊkwiəm
+colloquy	ˈkɑɫəkwi
 collude	kəˈɫud
 colluded	kəˈɫudɪd
 colluding	kəˈɫudɪŋ
@@ -11777,6 +11800,7 @@ conifers	ˈkɑnəfɝz
 coniston	ˈkɑnəstən
 conjecture	kənˈdʒɛkʃɝ
 conjectures	kənˈdʒɛkʃɝz
+conjoin	ˌkɑnˈdʒɔɪn
 conjoined	ˌkɑnˈdʒɔɪnd
 conjugal	ˈkɑndʒəɡəɫ
 conjugate	ˈkɑndʒəˌɡeɪt
@@ -12177,6 +12201,7 @@ contusions	kənˈtuʒənz
 conundrum	kəˈnəndɹəm
 conus	ˈkoʊnəs
 convair	kɑnˈvɛɹ
+convalesce	ˌkɑnvəˈɫɛs
 convalescence	ˌkɑnvəˈɫɛsəns
 convalescent	ˌkɑnvəˈɫɛsənt
 convection	kənˈvɛkʃən
@@ -13541,6 +13566,7 @@ curled	ˈkɝɫd
 curler	ˈkɝɫɝ
 curlers	ˈkɝɫɝz
 curley	ˈkɝɫi
+curlicue	ˈkɝˌɫɪkju
 curling	ˈkɝɫɪŋ
 curls	ˈkɝɫz
 curly	ˈkɝɫi
@@ -14128,6 +14154,7 @@ deadpan	ˈdɛdˌpæn
 deadweight	ˈdɛdˌweɪt
 deadwood	ˈdɛdˌwʊd
 deaf	ˈdɛf
+deafen	ˈdɛfən
 deafening	ˈdɛfənɪŋ
 deafness	ˈdɛfnəs
 deakin	ˈdikɪn
@@ -14765,6 +14792,7 @@ demotion	dɪˈmoʊʃən
 demps	ˈdɛmps
 dempsey	ˈdɛmpsi
 dempster	ˈdɛmpstɝ
+demur	dɪˈmɝ
 demure	dɪmˈjʊɹ
 demurred	dɪˈmɝd
 demystify	diˈmɪstəˌfaɪ
@@ -14849,6 +14877,7 @@ dentsu	ˈdɛntsu
 denture	ˈdɛntʃɝ
 dentures	ˈdɛntʃɝz
 denuclearization	diˌnukɫiˌɝəˈzeɪʃən
+denude	dɪˈnud
 denuded	dɪˈnudɪd
 denunciation	dɪˌnənsiˈeɪʃən
 denunciations	dɪˌnənsiˈeɪʃənz
@@ -14943,6 +14972,7 @@ depreciated	dɪˈpɹiʃiˌeɪtɪd
 depreciates	dɪˈpɹiʃiˌeɪts
 depreciating	dɪˈpɹiʃiˌeɪtɪŋ
 depreciation	dɪˌpɹiʃiˈeɪʃən
+depredation	ˌdɛpɹəˈdeɪʃən
 depredations	ˌdɛpɹəˈdeɪʃənz
 depress	dɪˈpɹɛs
 depressant	dɪˈpɹɛsənt
@@ -15042,6 +15072,7 @@ descriptions	dɪsˈkɹɪpʃənz
 descriptive	dɪsˈkɹɪptɪv
 descriptor	dɪsˈkɹɪpˌtɝ
 descriptors	dɪsˈkɹɪpˌtɝz
+descry	dɛsˈkɹaɪ
 desecrate	dɛsəˈkɹeɪt
 desecrated	dɛsəˈkɹeɪtɪd
 desecration	dɛsəˈkɹeɪʃən
@@ -15908,6 +15939,7 @@ disfigure	dɪsˈfɪɡjɝ
 disfigured	dɪsˈfɪɡjɝd
 disfigurement	dɪsˈfɪɡjɝmɛnt
 disfiguring	dɪsˈfɪɡjɝɪŋ
+disgorge	dɪsˈɡɔɹdʒ
 disgrace	dɪsˈɡɹeɪs
 disgraced	dɪsˈɡɹeɪst
 disgraceful	dɪsˈɡɹeɪsfəɫ
@@ -15942,6 +15974,7 @@ disillusioned	ˌdɪsɪˈɫuʒənd
 disillusionment	ˌdɪsɪˈɫuʒənmənt
 disincentive	ˌdɪsɪnˈsɛntɪv
 disincentives	ˌdɪsɪnˈsɛntɪvz
+disinclination	dɪsɪnkɫəˈneɪʃən
 disinclined	ˌdɪsɪnˈkɫaɪnd
 disinfect	dɪsɪnˈfɛkt
 disinfectant	dɪsɪnˈfɛktənt
@@ -16168,6 +16201,7 @@ distant	ˈdɪstənt
 distaste	dɪˈsteɪst
 distasteful	dɪˈsteɪstfəɫ
 distemper	dɪˈstɛmpɝ
+distend	dɪˈstɛnd
 distended	dɪˈstɛndɪd
 distil	dɪˈstɪɫ
 distill	dɪˈstɪɫ
@@ -16349,6 +16383,7 @@ doc	ˈdɑk
 docent	ˈdoʊsənt
 docherty	ˈdɑtʃɝti
 docile	ˈdɑsəɫ
+docility	dɑˈsɪɫəti
 dock	ˈdɑk
 docked	ˈdɑkt
 docker	ˈdɑkɝ
@@ -17652,6 +17687,7 @@ eels	ˈiɫz
 eeo	ˈiˈiˈoʊ
 eerie	ˈɪɹi
 eerily	ˈɪɹəɫi
+efface	ɪˈfeɪs
 effacing	ɪˈfeɪsɪŋ
 effect	ˈifɛkt
 effected	ˈifɛktəd
@@ -17681,6 +17717,7 @@ effort	ˈɛfɝt
 effortless	ˈɛfɝtɫəs
 effortlessly	ˈɛfɝtɫəsɫi
 efforts	ˈɛfɝts
+effrontery	ɪˈfɹəntɝi
 effusive	ˈɛfjusɪv
 effy	ˈɛfi
 efron	ˈɛfɹən
@@ -18055,6 +18092,7 @@ emanuel	ɪˈmænjuəɫ
 emanuele	eɪmɑnuˈɛɫeɪ
 emasculate	əˈmæskjuˌɫeɪt
 emasculated	əˈmæskjuˌɫeɪtɪd
+embalm	ɛmˈbɑm
 embalmed	ɛmˈbɑmd
 embalming	ɛmˈbɑmɪŋ
 embankment	ɛmˈbæŋkmənt
@@ -18104,6 +18142,7 @@ embodying	ɪmˈbɑdiɪŋ
 embolden	ɛmˈboʊɫdən
 emboldened	ɛmˈboʊɫdənd
 embolism	ˈɛmboʊˌɫɪzəm
+emboss	ɪmˈbɔs
 embossed	ɪmˈbɔst
 embrace	ɛmˈbɹeɪs
 embraced	ɛmˈbɹeɪst
@@ -18514,6 +18553,7 @@ enlivened	ɛnˈɫaɪvənd
 enmeshed	ɛnˈmɛʃt
 enmity	ˈɛnməti
 ennis	ˈɛnɪs
+ennoble	ɪˈnoʊbəɫ
 ennobled	ɪˈnoʊbəɫd
 ennui	ɛˈnui
 eno	ˈɛnoʊ
@@ -18531,6 +18571,7 @@ enrage	ɛnˈɹeɪdʒ
 enraged	ɛnˈɹeɪdʒd
 enrages	ɛnˈɹeɪdʒəz
 enraging	ɛnˈɹeɪdʒɪŋ
+enrapture	ɛnˈɹæptʃɝ
 enraptured	ɛnˈɹæptʃɝd
 enrich	ɛnˈɹɪtʃ
 enriched	ɛnˈɹɪtʃt
@@ -18555,6 +18596,7 @@ ensemble	ɑnˈsɑmbəɫ
 ensembles	ɑnˈsɑmbəɫz
 enshrine	ɛnʃˈɹaɪn
 enshrined	ɛnʃˈɹaɪnd
+enshroud	ɪnʃˈɹaʊd
 ensign	ˈɛnsən
 enslave	ɛnˈsɫeɪv
 enslaved	ɛnˈsɫeɪvd
@@ -19285,6 +19327,7 @@ ewart	ˈjuɝt
 ewe	ˈju
 ewell	ˈjuəɫ
 ewen	ˈjuən
+ewer	ˈjuɝ
 ewers	ˈjuɝz
 ewes	ˈjuz
 ewing	ˈjuɪŋ
@@ -19591,6 +19634,7 @@ expert	ˈɛkspɝt
 expertise	ˌɛkspɝˈtiz
 expertly	ˈɛkspɝtɫi
 experts	ˈɛkspɝts
+expiate	ˈɛkspiˌeɪt
 expiration	ˌɛkspɝˈeɪʃən
 expire	ɪkˈspaɪɹ
 expired	ɪkˈspaɪɹd
@@ -20536,6 +20580,7 @@ fertilizers	ˈfɝtəˌɫaɪzɝz
 fertilizing	ˈfɝtəˌɫaɪzɪŋ
 fervent	ˈfɝvənt
 fervently	ˈfɝvəntɫi
+fervid	ˈfɝvəd
 fervor	ˈfɝvɝ
 fescue	ˈfɛsˌkju
 fess	ˈfɛs
@@ -21329,6 +21374,7 @@ fluids	ˈfɫuədz
 fluke	ˈfɫuk
 flukes	ˈfɫuks
 flume	ˈfɫum
+flummox	fɫəˈmɔks
 flummoxed	fɫəˈmɔkst
 flung	ˈfɫəŋ
 flunk	ˈfɫəŋk
@@ -21704,6 +21750,7 @@ forsberg	ˈfɔɹsbɝɡ
 forsook	fɔɹˈsʊk
 forst	ˈfɔɹst
 forster	ˈfɔɹstɝ
+forswear	fɔɹˈswɛɹ
 forsyth	ˈfɔɹˌsaɪθ
 forsythe	ˈfɔɹsaɪð
 fort	ˈfɔɹt
@@ -21764,6 +21811,7 @@ foul	ˈfaʊɫ
 fouled	ˈfaʊɫd
 fouling	ˈfaʊɫɪŋ
 foulkes	ˈfaʊɫks
+foulness	ˈfaʊɫnəs
 fouls	ˈfaʊɫz
 found	ˈfaʊnd
 foundation	faʊnˈdeɪʃən
@@ -22470,6 +22518,7 @@ gainful	ˈɡeɪnfəɫ
 gainfully	ˈɡeɪnfəɫi
 gaining	ˈɡeɪnɪŋ
 gains	ˈɡeɪnz
+gainsay	ˈɡeɪnˌseɪ
 gait	ˈɡeɪt
 gaither	ˈɡeɪθɝ
 gaithersburg	ˈɡeɪθɝzbɝɡ
@@ -22951,6 +23000,7 @@ genevieve	ˈdʒɛnəˌviv
 geng	ˈdʒɛŋ
 genghis	ˈdʒɛŋhɪs
 genial	ˈdʒinjəɫ
+geniality	ˌdʒiniˈæɫəti
 genie	ˈdʒini
 genital	ˈdʒɛnətəɫ
 genitalia	dʒɛnəˈtɑɫjə
@@ -24245,6 +24295,7 @@ grimes	ˈɡɹaɪmz
 grimly	ˈɡɹɪmɫi
 grimm	ˈɡɹɪm
 grimmer	ˈɡɹɪmɝ
+grimness	ˈɡɹɪmnəs
 grimshaw	ˈɡɹɪmˌʃɔ
 grimy	ˈɡɹaɪmi
 grin	ˈɡɹɪn
@@ -24441,6 +24492,7 @@ guarantors	ˌɡɛɹənˈtɔɹz
 guaranty	ˌɡɛɹənˈti
 guard	ˈɡɑɹd
 guarded	ˈɡɑɹdəd
+guardedly	ˈɡɑɹdɪdɫi
 guardia	ˈɡwɑɹdiə
 guardian	ˈɡɑɹdiən
 guardians	ˈɡɑɹdiənz
@@ -24684,6 +24736,7 @@ gypsies	ˈdʒɪpsiz
 gypsum	ˈdʒɪpsəm
 gypsy	ˈdʒɪpsi
 gyrating	ˈdʒaɪˌɹeɪtɪŋ
+gyration	dʒaɪˈɹeɪʃən
 gyrations	dʒaɪˈɹeɪʃənz
 gyro	ˈdʒaɪˌɹoʊ
 gyros	ˈdʒaɪˌɹoʊz
@@ -24835,6 +24888,7 @@ hales	ˈheɪɫz
 haley	ˈheɪɫi
 half	ˈhæf
 halfback	ˈhæfˌbæk
+halfhearted	ˈhæfˌhɑɹtɪd
 halford	ˈhæfɝd
 halftime	ˈhæfˌtaɪm
 halftone	ˈhæfˌtoʊn
@@ -24893,6 +24947,7 @@ halt	ˈhɔɫt
 halted	ˈhɔɫtəd
 halter	ˈhɔɫtɝ
 halting	ˈhɔɫtɪŋ
+haltingly	ˈhɔɫtɪŋɫi
 halton	ˈhæɫtən
 halts	ˈhɔɫts
 halve	ˈhæv
@@ -27886,6 +27941,7 @@ improvisations	ˌɪmpɹɑvɪˈzeɪʃənz
 improvise	ˈɪmpɹəˌvaɪz
 improvised	ˈɪmpɹəˌvaɪzd
 improvising	ˈɪmpɹəˌvaɪzɪŋ
+imprudence	ˌɪmˈpɹudəns
 imprudent	ˌɪmˈpɹudənt
 impugn	ˌɪmˈpjun
 impugned	ˌɪmˈpjund
@@ -27898,6 +27954,7 @@ impure	ˌɪmˈpjʊɹ
 impurities	ˌɪmˈpjʊɹətiz
 impurity	ˌɪmˈpjʊɹəti
 imputation	ˌɪmpjəˈteɪʃən
+impute	ˌɪmˈpjut
 imputed	ˌɪmˈpjutɪd
 imre	ˈɪmɹə
 imus	ˈaɪməs
@@ -28800,6 +28857,7 @@ insult	ˈɪnˌsəɫt
 insulted	ˌɪnˈsəɫtɪd
 insulting	ˌɪnˈsəɫtɪŋ
 insults	ˈɪnˌsəɫts
+insupportable	ˌɪnsəˈpɔɹtəbəɫ
 insurance	ˌɪnˈʃʊɹəns
 insurances	ˌɪnˈʃʊɹənsɪz
 insure	ˌɪnˈʃʊɹ
@@ -29004,6 +29062,7 @@ interpolate	ˌɪˈtɝpəˌɫeɪt
 interpolated	ˌɪˈtɝpəˌɫeɪtɪd
 interpolation	ˌɪˈtɝpəˌɫeɪʃən
 interpolations	ˌɪˈtɝpəˌɫeɪʃənz
+interpose	ˌɪntɝˈpoʊz
 interpret	ˌɪnˈtɝpɹət
 interpretation	ˌɪnˌtɝpɹɪˈteɪʃən
 interpretations	ˌɪnˌtɝpɹɪˈteɪʃənz
@@ -29093,6 +29152,7 @@ intolerable	ˌɪnˈtɑɫɝəbəɫ
 intolerance	ˌɪnˈtɑɫɝəns
 intolerant	ˌɪnˈtɑɫɝənt
 intonation	ˌɪntəˈneɪʃən
+intone	ˌɪnˈtoʊn
 intoned	ˌɪnˈtoʊnd
 intoxicated	ɪnˈtɑksəˌkeɪtɪd
 intoxicating	ˌɪnˈtɑksɪˌkeɪtɪŋ
@@ -29155,6 +29215,7 @@ inundate	ˈɪnənˌdeɪt
 inundated	ˈɪnənˌdeɪtɪd
 inundating	ˈɪnənˌdeɪtɪŋ
 inundation	ˌɪnənˈdeɪʃən
+inure	ˌɪnˈjʊɹ
 inured	ˌɪnˈjʊɹd
 invade	ˌɪnˈveɪd
 invaded	ˌɪnˈveɪdəd
@@ -32866,6 +32927,7 @@ limited	ˈɫɪmətəd
 limiting	ˈɫɪmətɪŋ
 limitless	ˈɫɪmətɫəs
 limits	ˈɫɪməts
+limn	ˈɫɪm
 limo	ˈɫɪmoʊ
 limoges	ɫəˈmoʊʒ
 limon	ˈɫɪmən
@@ -34300,6 +34362,7 @@ malden	ˈmɔɫdən
 maldives	ˈmɔɫˌdaɪvz
 maldonado	mæɫdəˈnɑdoʊ
 male	ˈmeɪɫ
+malefactor	ˈmæɫˌfæktɝ
 malek	ˈmɑɫɛk
 malena	ˈmæɫɪnə
 maler	ˈmeɪɫɝ
@@ -35105,6 +35168,7 @@ matrimonial	ˌmætɹəˈmoʊniəɫ
 matrimony	ˈmætɹəˌmoʊni
 matrix	ˈmeɪtɹɪks
 matron	ˈmeɪtɹən
+matronly	ˈmeɪtɹənɫi
 matrons	ˈmeɪtɹənz
 mats	ˈmæts
 matson	ˈmɑtsən
@@ -36549,6 +36613,7 @@ ministerial	ˌmɪnɪˈstiɹiəɫ
 ministering	ˈmɪnɪstɹɪŋ
 ministers	ˈmɪnəstɝz
 ministership	ˈmɪnɪstɝʃɪp
+ministration	ˌmɪnəˈstɹeɪʃən
 ministries	ˈmɪnɪstɹiz
 ministry	ˈmɪnəstɹi
 minivan	ˈmɪniˈvæn
@@ -38908,6 +38973,7 @@ nineveh	ˈnɪnəvə
 ning	ˈnɪŋ
 ninja	ˈnɪndʒə
 ninjas	ˈnɪndʒəz
+ninny	ˈnɪni
 nino	ˈninjoʊ
 nintendo	nɪnˈtɛndoʊ
 ninth	ˈnaɪnθ
@@ -39054,6 +39120,7 @@ nonconformity	ˌnɑnkənˈfɔɹməti
 nondescript	ˈnɑndɪsˈkɹɪpt
 nondiscrimination	nɑnˌdɪskɹɪmɪˈneɪʃən
 none	ˈnən
+nonentity	nɑˈnɛntəti
 nonessential	ˌnɑnɪˈsɛnʃəɫ
 nonetheless	ˌnənðəˈɫɛs
 nonexistent	ˌnɑnəɡˈzɪstənt
@@ -39586,6 +39653,7 @@ obtainable	əbˈteɪnəbəɫ
 obtained	əbˈteɪnd
 obtaining	əbˈteɪnɪŋ
 obtains	əbˈteɪnz
+obtrude	əbˈtɹud
 obtrusive	əbˈtɹusɪv
 obtuse	ɑbˈtus
 obverse	əbˈvɝs
@@ -41055,6 +41123,7 @@ palomino	ˌpæɫəˈminoʊ
 palos	ˈpɑɫoʊz
 palpable	ˈpæɫpəbəɫ
 palpably	ˈpæɫpəbɫi
+palpitate	ˈpæɫpəteɪt
 palpitations	ˌpæɫpɪˈteɪʃənz
 pals	ˈpæɫz
 palsy	ˈpɔɫzi
@@ -41837,6 +41906,7 @@ peeters	ˈpitɝz
 peeve	ˈpiv
 peeved	ˈpivd
 peeves	ˈpivz
+peevish	ˈpivɪʃ
 peewee	ˈpiˌwi
 peg	ˈpɛɡ
 pegasus	ˈpɛɡəsəs
@@ -42522,6 +42592,7 @@ phony	ˈfoʊni
 phosphate	ˈfɑsfeɪt
 phosphates	ˈfɑsfeɪts
 phosphor	ˈfɑsˌfɔɹ
+phosphorescence	ˌfɑsfɝˈɛsəns
 phosphoric	ˈfɑsfɝɪk
 phosphorous	ˈfɑsfɝəs
 phosphors	ˈfɑsˌfɔɹz
@@ -43732,6 +43803,7 @@ pote	ˈpoʊt
 potemkin	pəˈtɛmkɪn
 potency	ˈpoʊtənsi
 potent	ˈpoʊtənt
+potentate	ˈpoʊtənˌteɪt
 potential	pəˈtɛnʃəɫ
 potentially	pəˈtɛnʃəɫi
 potentials	pəˈtɛnʃəɫz
@@ -44265,6 +44337,7 @@ priestly	ˈpɹistɫi
 priests	ˈpɹists
 prieta	ˈpɹitə
 prieto	ˈpɹitoʊ
+prig	ˈpɹɪɡ
 prim	ˈpɹɪm
 prima	ˈpɹimə
 primacy	ˈpɹaɪməsi
@@ -44287,6 +44360,7 @@ priming	ˈpɹaɪmɪŋ
 primitive	ˈpɹɪmətɪv
 primo	ˈpɹiˌmoʊ
 primordial	pɹaɪˈmɔɹdiəɫ
+primp	ˈpɹɪmp
 primrose	ˈpɹɪmˌɹoʊz
 primus	ˈpɹaɪməs
 prince	ˈpɹɪns
@@ -44667,6 +44741,7 @@ proposing	pɹəˈpoʊzɪŋ
 proposition	ˌpɹɑpəˈzɪʃən
 propositioned	ˌpɹɑpəˈzɪʃənd
 propositions	ˌpɹɑpəˈzɪʃənz
+propound	pɹəˈpaʊnd
 propounded	pɹəˈpaʊndɪd
 propped	ˈpɹɑpt
 propping	ˈpɹɑpɪŋ
@@ -44681,6 +44756,7 @@ propylene	pɹoʊpəˈɫin
 prorated	ˈpɹoʊˌɹeɪtɪd
 pros	ˈpɹoʊz
 prosaic	pɹoʊˈzeɪɪk
+proscribe	pɹoʊsˈkɹaɪb
 proscribed	pɹoʊsˈkɹaɪbd
 proscription	pɹoʊsˈkɹɪpʃən
 prose	ˈpɹoʊz
@@ -45022,6 +45098,7 @@ punches	ˈpəntʃɪz
 punching	ˈpəntʃɪŋ
 punchline	ˈpəntʃˌɫaɪn
 punchy	ˈpəntʃi
+punctilious	pəŋkˈtɪɫiəs
 punctual	ˈpəŋktʃuəɫ
 punctuality	ˌpəŋktʃuˈæɫɪti
 punctuate	ˈpəŋktʃuˌeɪt
@@ -45108,6 +45185,7 @@ puritanical	ˌpjʊɹəˈtænɪkəɫ
 puritanism	ˈpjʊɹətəˌnɪzəm
 puritans	ˈpjʊɹətənz
 purity	ˈpjʊɹəti
+purloin	pɝˈɫɔɪn
 purloined	pɝˈɫɔɪnd
 purnell	ˈpɝnəɫ
 purple	ˈpɝpəɫ
@@ -45321,9 +45399,11 @@ quasi	ˈkwɑsi
 quasimodo	kæziˈmoʊdoʊ
 quaternary	ˈkwɑtɝˌnɛɹi
 quattro	ˈkwɔtɹoʊ
+quaver	ˈkweɪvɝ
 quay	ˈkeɪ
 quayle	ˈkweɪɫ
 que	ˈkju
+queasiness	ˈkwizinəs
 queasy	ˈkwizi
 quebec	kwəˈbɛk
 quebecois	ˈkwɛbəˌswɑ
@@ -45344,6 +45424,7 @@ quenching	ˈkwɛntʃɪŋ
 quentin	ˈkwɛntɪn
 queried	ˈkwɪɹid
 queries	ˈkwɪɹiz
+querulous	ˈkwɛɹəɫəs
 query	ˈkwiɹi
 ques	ˈkjuz
 quesada	kweɪˈsɑdə
@@ -45811,6 +45892,7 @@ rankin	ˈɹæŋkɪn
 rankine	ˈɹæŋˌkaɪn
 ranking	ˈɹæŋkɪŋ
 rankings	ˈɹæŋkɪŋz
+rankle	ˈɹæŋkəɫ
 rankled	ˈɹæŋkəɫd
 ranks	ˈɹæŋks
 rann	ˈɹæn
@@ -46373,6 +46455,8 @@ reconnect	ɹikəˈnɛkt
 reconnected	ɹikəˈnɛktɪd
 reconnecting	ɹikəˈnɛktɪŋ
 reconnects	ɹikəˈnɛkts
+reconnoiter	ˌɹikəˈnɔɪtɝ
+reconnoitre	ˌɹikəˈnɔɪtɝ
 reconsider	ˌɹikənˈsɪdɝ
 reconsideration	ɹikənˌsɪdɝˈeɪʃən
 reconsidered	ˌɹikənˈsɪdɝd
@@ -47827,9 +47911,11 @@ revelation	ˌɹɛvəˈɫeɪʃən
 revelations	ˌɹɛvəˈɫeɪʃənz
 revelatory	ɹɪˈvɛɫəˌtɔɹi
 reveled	ˈɹɛvəɫd
+reveler	ˈɹɛvəɫɝ
 revelers	ˈɹɛvəɫɝz
 reveling	ˈɹɛvəɫɪŋ
 revell	ɹeɪˈveɪɫ
+reveller	ˈɹɛvəɫɝ
 revellers	ˈɹɛvəɫɝz
 revelry	ˈɹɛvəɫɹi
 revels	ˈɹɛvəɫz
@@ -48124,6 +48210,7 @@ rife	ˈɹaɪf
 riff	ˈɹɪf
 riffing	ˈɹɪfɪŋ
 riffle	ˈɹɪfəɫ
+riffraff	ˈɹɪˌfɹæf
 riffs	ˈɹɪfs
 rifkin	ˈɹɪfkɪn
 rifkind	ˈɹɪfkɪnd
@@ -49788,6 +49875,7 @@ scampering	ˈskæmpɝɪŋ
 scams	ˈskæmz
 scan	ˈskæn
 scandal	ˈskændəɫ
+scandalize	ˈskændəˌɫaɪz
 scandalized	ˈskændəˌɫaɪzd
 scandalous	ˈskændəɫəs
 scandals	ˈskændəɫz
@@ -50995,6 +51083,7 @@ sham	ˈʃæm
 shaman	ˈʃeɪmən
 shamanism	ˈʃeɪməˌnɪzm
 shamans	ˈʃeɪmənz
+shamble	ˈʃæmbəɫ
 shambles	ˈʃæmbəɫz
 shame	ˈʃeɪm
 shamed	ˈʃeɪmd
@@ -51819,6 +51908,7 @@ simons	ˈsaɪmənz
 simonsen	ˈsɪmənsən
 simonson	ˈsɪmənsən
 simonton	ˈsaɪməntən
+simper	ˈsɪmpɝ
 simpkins	ˈsɪmpkɪnz
 simple	ˈsɪmpəɫ
 simpler	ˈsɪmpəɫɝ
@@ -52419,6 +52509,7 @@ smiled	ˈsmaɪɫd
 smiles	ˈsmaɪɫz
 smiley	ˈsmaɪɫi
 smiling	ˈsmaɪɫɪŋ
+smilingly	ˈsmaɪɫɪŋɫi
 smirk	ˈsmɝk
 smirking	ˈsmɝkɪŋ
 smirks	ˈsmɝks
@@ -52562,6 +52653,7 @@ sniffle	ˈsnɪfəɫ
 sniffles	ˈsnɪfəɫz
 sniffling	ˈsnɪfɫɪŋ
 sniffs	ˈsnɪfs
+snifter	ˈsnɪftɝ
 snip	ˈsnɪp
 snipe	ˈsnaɪp
 sniped	ˈsnaɪpt
@@ -52796,6 +52888,7 @@ solicitor	səˈɫɪsətɝ
 solicitors	səˈɫɪsətɝz
 solicitous	səˈɫɪsətəs
 solicits	səˈɫɪsəts
+solicitude	səˈɫɪsɪˌtud
 solid	ˈsɑɫəd
 solidarity	ˌsɑɫəˈdɛɹəti
 solidified	səˈɫɪdəˌfaɪd
@@ -52875,6 +52968,7 @@ sommer	ˈsəmɝ
 sommerfeld	ˈsɑmɝfɛɫd
 sommers	ˈsəmɝɹz
 sommerville	ˈsɑmɝvɪɫ
+somnolent	ˈsɑmnəɫənt
 somoza	səˈmoʊzə
 son	ˈsən
 sonar	ˈsoʊnɑɹ
@@ -54168,6 +54262,7 @@ sternberg	ˈstɝnbɝɡ
 sterne	ˈstɝn
 sterner	ˈstɝnɝ
 sternly	ˈstɝnɫi
+sternness	ˈstɝnəs
 sterns	ˈstɝnz
 steroid	stɝˈɔɪd
 steroids	ˈstɛɹɔɪdz
@@ -54452,6 +54547,7 @@ straddling	ˈstɹædɫɪŋ
 stradivarius	ˌstɹædɪˈvɛɹiəs
 strafe	ˈstɹeɪf
 strafing	ˈstɹeɪfɪŋ
+straggle	ˈstɹæɡəɫ
 straggler	ˈstɹæɡɫɝ
 stragglers	ˈstɹæɡɫɝz
 strahan	ˈstɹæhən
@@ -55515,6 +55611,7 @@ swapo	ˈswɑpoʊ
 swapped	ˈswɑpt
 swapping	ˈswɑpɪŋ
 swaps	ˈswɑps
+sward	ˈswɔɹd
 swarm	ˈswɔɹm
 swarmed	ˈswɔɹmd
 swarming	ˈswɔɹmɪŋ
@@ -56070,6 +56167,7 @@ tanning	ˈtænɪŋ
 tans	ˈtænz
 tansy	ˈtænzi
 tant	ˈtænt
+tantalize	ˈtænəˌɫaɪz
 tantalizing	ˈtænəˌɫaɪzɪŋ
 tantalizingly	ˈtænəˌɫaɪzɪŋɫi
 tantalum	ˈtæntəɫəm
@@ -56868,6 +56966,7 @@ thier	ˈθiɝ
 thierry	θɪˈɹi
 thies	ˈθiz
 thiessen	ˈθisən
+thieve	ˈθiv
 thievery	ˈθivɝi
 thieves	ˈθivz
 thieving	ˈθivɪŋ
@@ -57235,6 +57334,7 @@ timmy	ˈtɪmi
 timon	ˈtaɪmən
 timor	tiˈmɔɹ
 timorese	ˌtimɔˈɹiz
+timorous	ˈtɪmɝəs
 timothy	ˈtɪməθi
 timpani	ˈtɪmpəˌni
 timpson	ˈtɪmpsən
@@ -57590,6 +57690,7 @@ torp	ˈtɔɹp
 torpedo	tɔɹˈpiˌdoʊ
 torpedoed	tɔɹˈpiˌdoʊd
 torpedoes	tɔɹˈpidoʊz
+torpid	ˈtɔɹpəd
 torpor	ˈtɔɹpɝ
 torque	ˈtɔɹk
 torr	ˈtɔɹ
@@ -58902,6 +59003,7 @@ unaudited	əˈnɔdətɪd
 unauthorized	əˈnɔθɝˌaɪzd
 unavailability	ənəˌveɪɫəˈbɪɫɪti
 unavailable	ˌənəˈveɪɫəbəɫ
+unavailing	ˌənəˈveɪɫɪŋ
 unavoidable	ˌənəˈvɔɪdəbəɫ
 unavoidably	ˌənəˈvɔɪdəbɫi
 unaware	ˌənəˈwɛɹ
@@ -58965,6 +59067,7 @@ unclear	ənˈkɫɪɹ
 uncles	ˈəŋkəɫz
 uncluttered	ənˈkɫətɝd
 uncoated	ənˈkoʊtɪd
+uncoil	ˌənˈkɔɪɫ
 uncollected	ənkəˈɫɛktɪd
 uncomfortable	ənˈkəmfɝtəbəɫ
 uncomfortably	ənˈkəmftəbɫi
@@ -58976,6 +59079,7 @@ uncompetitive	ənkəmˈpɛtətɪv
 uncompleted	ˌənkəmˈpɫitɪd
 uncomplicated	ənˈkɑmpɫəˌkeɪtɪd
 uncompromising	ənˈkɑmpɹəmaɪzɪŋ
+unconcern	ˌənkənˈsɝn
 unconcerned	ˌənkənˈsɝnd
 unconditional	ˌənkənˈdɪʃənəɫ
 unconditionally	ˌənkənˈdɪʃənəɫi
@@ -59304,8 +59408,10 @@ unheard	ənˈhɝd
 unheeded	ənˈhidɪd
 unhelpful	ənˈhɛɫpfəɫ
 unheralded	ənˈhɛɹəɫdɪd
+unhesitatingly	ənˈhɛzɪˌteɪtɪŋɫi
 unhindered	ənˈhɪndɝd
 unhinged	ənˈhɪndʒd
+unhitch	ənˈhɪtʃ
 unholy	ənˈhoʊɫi
 unhook	ənˈhʊk
 unhurried	ənˈhɝid
@@ -59526,6 +59632,7 @@ unreality	ˌənɹiˈæɫəti
 unrealized	ənˈɹiəˌɫaɪzd
 unreasonable	ənˈɹiznəbəɫ
 unreasonably	ənˈɹizənəbɫi
+unreasoning	ənˈɹiznɪŋ
 unrecognizable	ənˌɹɛkəɡˈnaɪzəbəɫ
 unrecognized	ənˈɹɛkəɡˌnaɪzd
 unrecorded	ˌənɹɪˈkɔɹdɪd
@@ -59591,6 +59698,7 @@ unsightly	ənˈsaɪtɫi
 unsigned	ənˈsaɪnd
 unsinkable	ənˈsɪŋkəbəɫ
 unskilled	ənˈskɪɫd
+unsmiling	ənsˈmaɪɫɪŋ
 unsold	ənˈsoʊɫd
 unsolicited	ˌənsəˈɫɪsɪtɪd
 unsolvable	ənˈsɑɫvəbəɫ
@@ -59711,6 +59819,7 @@ unzip	ənˈzɪp
 unzipped	ənˈzɪpt
 up	ˈəp
 upbeat	ˈəpˌbit
+upbraid	ˈəpˌbɹeɪd
 upbringing	ˈəpˌbɹɪŋɪŋ
 upcoming	ˈəpˌkəmɪŋ
 update	ˈəpˌdeɪt
@@ -59939,6 +60048,7 @@ vaccination	væksəˈneɪʃən
 vaccinations	ˌvæksəˈneɪʃənz
 vaccine	ˌvækˈsin
 vaccines	ˌvækˈsinz
+vacillate	ˈvæsəˌɫeɪt
 vacillating	ˈvæsəˌɫeɪtɪŋ
 vaclav	ˈvæˌkɫɑv
 vacuous	ˈvækjuəs
@@ -61337,6 +61447,7 @@ way	ˈweɪ
 wayans	ˈhweɪənz
 waylaid	ˈweɪˌɫeɪd
 wayland	ˈweɪɫənd
+waylay	ˈweɪˌɫeɪ
 waylon	ˈweɪˌɫɑn
 wayman	ˈweɪmən
 wayne	ˈweɪn
@@ -62035,6 +62146,7 @@ willoughby	ˈwɪɫəbi
 willow	ˈwɪˌɫoʊ
 willowbrook	ˈwɪɫoʊˌbɹʊk
 willows	ˈwɪˌɫoʊz
+willowy	ˈwɪɫəwi
 willpower	ˈwɪɫˌpaʊɝ
 wills	ˈwɪɫz
 willson	ˈwɪɫsən
@@ -62187,6 +62299,7 @@ wis	ˈwɪs
 wisconsin	wɪˈskɑnsən
 wisdom	ˈwɪzdəm
 wise	ˈwaɪz
+wisecrack	ˈwaɪzˌkɹæk
 wisecracking	ˈwaɪzˌkɹækɪŋ
 wisecracks	ˈwaɪzˌkɹæks
 wised	ˈwaɪzd
@@ -62212,6 +62325,7 @@ wisp	ˈwɪsp
 wispy	ˈwɪspi
 wistful	ˈwɪstfəɫ
 wistfully	ˈwɪstfəɫi
+wistfulness	ˈwɪstfəɫnəs
 wit	ˈwɪt
 witch	ˈwɪtʃ
 witchcraft	ˈwɪtʃˌkɹæft
@@ -62847,6 +62961,7 @@ yoho	ˈjoʊhoʊ
 yoichi	joʊˈitʃi
 yoke	ˈjoʊk
 yoked	ˈjoʊkt
+yokel	ˈjoʊkɛɫ
 yokes	ˈjoʊks
 yoko	ˈjoʊkoʊ
 yokohama	ˌjoʊkəˈhɑmə
