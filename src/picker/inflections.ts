@@ -15,6 +15,14 @@ export function baseForms(word: string): string[] {
   return forms.filter(isPlausibleStem)
 }
 
+export function rareBaseForms(word: string): string[] {
+  return ['ing', 'ed'].flatMap((suffix) => unsuffixed(suffix, word))
+}
+
+export function positiveForms(word: string): string[] {
+  return ['est', 'er'].flatMap((suffix) => unsuffixed(suffix, word))
+}
+
 export function adjectiveForms(adverb: string): string[] {
   if (!adverb.endsWith('ly') || length(adverb) < 6) return []
   const stem = adverb.slice(0, -2)
@@ -54,6 +62,15 @@ function nounRoots(word: string): string[] {
 
 function stripping(suffix: string, word: string): string | undefined {
   return word.endsWith(suffix) && length(word) > length(suffix) ? word.slice(0, -suffix.length) : undefined
+}
+
+function unsuffixed(suffix: string, word: string): string[] {
+  const stem = stripping(suffix, word)
+  if (stem === undefined) return []
+  const forms = [stem, stem + 'e']
+  if (stem.endsWith('i')) forms.push(stem.slice(0, -1) + 'y')
+  if (endsInConsonant(stem) && stem.at(-1) === stem.at(-2)) forms.push(stem.slice(0, -1))
+  return forms.filter(isPlausibleStem)
 }
 
 function endsInConsonant(stem: string): boolean {

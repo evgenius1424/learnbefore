@@ -16,6 +16,19 @@ test('picks mostly the same Russian words as iOS from raw text', () => {
   expect(sharedPicks(russianGoldens, russianLexicon, 'ru')).toBeGreaterThan(0.93)
 })
 
+test('finds the word behind every form', () => {
+  expect(picked('She was his staunchest friend. The soldiers plodded home. Curtains draped the windows.')).toEqual(['staunch', 'plod', 'drape'])
+})
+
+test('reads a capitalized word opening a sentence as a word, unless the text uses it as a name', () => {
+  expect(picked('Clumps of grass lined the path.')).toContain('clump')
+  expect(picked('Clumps smiled. We all liked Clumps.')).not.toContain('clump')
+})
+
+function picked(text: string): string[] {
+  return pickWords(lexicon, tokenize(text), 'comfortable').map((pick) => pick.lemma)
+}
+
 function sharedPicks(all: Golden[], lexicon: Lexicon, language: Language): number {
   let shared = 0
   let total = 0
