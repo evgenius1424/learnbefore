@@ -1,5 +1,5 @@
 import { normalizeSpelling } from './spelling'
-import { adjectiveForms, americanSpelling, baseForms, length, wordFamily } from './inflections'
+import { adjectiveForms, americanSpelling, baseForms, length, positiveForms, rareBaseForms, wordFamily } from './inflections'
 import { internationalFlag, type Entry, type Lexicon, type PhrasePattern, type Sense } from './lexicon'
 
 export type ComfortLevel = 'gettingBy' | 'comfortable' | 'almostFluent'
@@ -239,7 +239,7 @@ class Picker {
   }
 
   private lookedUpEntry(word: string, tagged: string | undefined, partOfSpeech: string | undefined): Entry | undefined {
-    const entry = this.lexicon.entry(word)
+    const entry = this.entryWithForm(word, partOfSpeech)
     if (entry) return (partOfSpeech ?? 'verb') === 'verb' ? (this.irregularVerb(word, entry) ?? entry) : entry
     const american = americanSpelling(word)
     const americanEntry = american === undefined ? undefined : this.lexicon.entry(american)
@@ -250,15 +250,27 @@ class Picker {
       const taggedEntry = this.lexicon.entry(lemma)
       if (taggedEntry) return taggedEntry
     }
-    for (const form of baseForms(word)) {
+    for (const form of [...baseForms(word), ...rareBaseForms(word)]) {
       const base = this.lexicon.entry(form)
       if (base) return base
     }
-    return this.adjectiveOfAdverb(word)
+    const isDegree = word.endsWith('est') || partOfSpeech === 'adjective'
+    return this.adjective([...adjectiveForms(word), ...(isDegree ? positiveForms(word) : [])])
   }
 
-  private adjectiveOfAdverb(word: string): Entry | undefined {
-    for (const form of adjectiveForms(word)) {
+  private entryWithForm(word: string, partOfSpeech: string | undefined): Entry | undefined {
+    const entry = this.lexicon.entry(word)
+    if (!entry || entry.lemma === word) return entry
+    const forms = this.lexicon.entries(word)
+    const inflecting = forms.filter((candidate) => canInflect(candidate, word))
+    const entries = inflecting.length ? inflecting : forms
+    const roots = entries.filter((candidate) => !entries.some((other) => isDerived(candidate, other)))
+    const wanted = partOfSpeech === 'noun' || partOfSpeech === 'verb' ? partOfSpeech : undefined
+    return roots.find(({ senses }) => senses.some((sense) => sense.partOfSpeech === wanted)) ?? roots[0] ?? entry
+  }
+
+  private adjective(forms: string[]): Entry | undefined {
+    for (const form of forms) {
       const entry = this.lexicon.entry(form)
       if (entry?.senses.some((sense) => sense.partOfSpeech === 'adjective')) return entry
     }
@@ -269,7 +281,10 @@ class Picker {
     const regular = new Set(baseForms(word))
     return this.lexicon
       .entries(word)
-      .find((other) => other.id !== besides.id && !regular.has(other.lemma) && other.senses.some((sense) => sense.partOfSpeech === 'verb'))
+      .find(
+        (other) =>
+          other.id !== besides.id && !regular.has(other.lemma) && !isDerived(other, besides) && other.senses.some((sense) => sense.partOfSpeech === 'verb'),
+      )
   }
 
   private phraseMatches(position: number, words: string[], tokens: Token[]): { entry: Entry; positions: number[] }[] {
@@ -432,6 +447,10 @@ function isTaggedOutside(token: Token): boolean {
   const tag = token.tag
   if (!tag || tag === 'OtherWord') return false
   return !nounPhraseTags.has(tag)
+}
+
+function isDerived(entry: Entry, from: Entry): boolean {
+  return baseForms(entry.lemma).includes(from.lemma)
 }
 
 function canInflect(entry: Entry, word: string): boolean {

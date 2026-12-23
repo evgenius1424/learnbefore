@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test'
-import { adjectiveForms, americanSpelling, baseForms, wordFamily } from '../src/picker/inflections'
+import { adjectiveForms, americanSpelling, baseForms, positiveForms, rareBaseForms, wordFamily } from '../src/picker/inflections'
 
 test.each([
   ['lingered', 'linger'],
@@ -34,6 +34,24 @@ test.each([
 test('leaves words without a British ending alone', () => {
   expect(americanSpelling('rise')).toBeUndefined()
   expect(americanSpelling('scrutinize')).toBeUndefined()
+})
+
+test.each([
+  ['swivelled', 'swivel'],
+  ['wearying', 'weary'],
+  ['haloed', 'halo'],
+  ['tingeing', 'tinge'],
+])('offers the dictionary form of the rare spelling %s', (word, base) => {
+  expect(rareBaseForms(word)).toContain(base)
+})
+
+test.each([
+  ['staunchest', 'staunch'],
+  ['haughtier', 'haughty'],
+  ['dimmer', 'dim'],
+  ['sparser', 'sparse'],
+])('offers the positive of %s', (word, positive) => {
+  expect(positiveForms(word)).toContain(positive)
 })
 
 test('leaves short and vowelless stems alone', () => {

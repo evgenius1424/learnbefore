@@ -32,7 +32,7 @@ function englishTokens(text: string): Text {
       })
     })
   })
-  return { sentences, tokens }
+  return { sentences, tokens: withoutFalseNames(tokens) }
 }
 
 const nlp = winkNLP(model, ['sbd', 'pos'])
@@ -62,6 +62,17 @@ const lexicalClasses: Record<string, string | undefined> = {
   INTJ: 'Interjection',
 }
 const modifierOpeners = new Set(['DET', 'NUM', 'ADJ', 'ADP', 'CCONJ', 'PUNCT'])
+
+function withoutFalseNames(tokens: Token[]): Token[] {
+  const opensSentence = (position: number) => tokens[position - 1]?.sentence !== tokens[position].sentence
+  const names = new Set(tokens.filter((token, position) => token.name && !opensSentence(position)).map((token) => token.surface))
+  return tokens.map((token, position) => {
+    const next = tokens[position + 1]
+    const isInLongerName = next?.name && next.sentence === token.sentence
+    if (!token.name || !opensSentence(position) || names.has(token.surface) || isInLongerName) return token
+    return { ...token, name: false, pos: undefined, tag: 'OtherWord' }
+  })
+}
 
 function isParticipleBeforeNoun(tagged: { surface: string; pos: string }[], position: number): boolean {
   const token = tagged[position]
