@@ -1434,6 +1434,23 @@ a.round {
   text-wrap: pretty;
 }
 
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+}
+
+.welcome-actions a {
+  color: var(--soft);
+  text-decoration: underline var(--faint);
+  text-underline-offset: 0.2em;
+}
+
+.welcome-actions a:hover {
+  color: var(--ink);
+}
+
 .welcome-aside {
   margin: 8px 0 0;
   padding-top: 14px;

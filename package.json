@@ -12,6 +12,7 @@
     "perf": "vp build && node scripts/perf.mjs",
     "check": "vp check",
     "fix": "vp check --fix",
+    "classics": "node scripts/classics.mjs",
     "golden": "parity/swift/golden.sh"
   },
   "dependencies": {
@@ -44,7 +45,8 @@
     "shadcn": "^4.24.1",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
-    "vite-plus": "1.9.0"
+    "vite-plus": "1.9.0",
+    "wordnet-db": "^3.1.14"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"

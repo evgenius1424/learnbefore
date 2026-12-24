@@ -50,7 +50,7 @@ export function readable(ipa: string): string {
     }
     stressed = false
   }
-  return text
+  return text.replaceAll('ːː', 'ː')
 }
 
 export function useSense(card: Card): [CardSense, CardSense[], (meaning: CardSense) => void] {

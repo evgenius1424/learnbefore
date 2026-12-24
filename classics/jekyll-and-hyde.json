@@ -1,0 +1,671 @@
+[
+ {
+  "name": "Story of the Door",
+  "words": [
+   {
+    "lemma": "eminently",
+    "surface": "eminently",
+    "ipa": "ˈɛmənəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "To a very great degree.",
+    "sentence": "At friendly meetings, and when the wine was to his taste, something eminently human beaconed from his eye; something indeed which never found its way into his talk, but …"
+   },
+   {
+    "lemma": "misdeed",
+    "surface": "misdeeds",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "An action that is bad, dishonest, or morally wrong.",
+    "sentence": "… sometimes wondering, almost with envy, at the high pressure of spirits involved in their misdeeds; and in any extremity inclined to help rather than to reprove."
+   },
+   {
+    "lemma": "reprove",
+    "surface": "reprove",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Tell someone firmly that their behaviour was wrong or unacceptable.",
+    "sentence": "… of spirits involved in their misdeeds; and in any extremity inclined to help rather than to reprove."
+   },
+   {
+    "lemma": "reputable",
+    "surface": "reputable",
+    "ipa": "ˈɹɛpjətəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Generally considered honest, reliable, or worthy of respect.",
+    "sentence": "In this character, it was frequently his fortune to be the last reputable acquaintance and the last good influence in the lives of downgoing men."
+   },
+   {
+    "lemma": "demeanour",
+    "surface": "demeanour",
+    "ipa": "dɪˈminɝ",
+    "partOfSpeech": "noun",
+    "meaning": "The way a person looks and behaves, especially in public.",
+    "sentence": "And to such as these, so long as they came about his chambers, he never marked a shade of change in his demeanour."
+   },
+   {
+    "lemma": "feat",
+    "surface": "feat",
+    "ipa": "ˈfit",
+    "partOfSpeech": "noun",
+    "meaning": "An act that shows great skill, strength or courage.",
+    "sentence": "No doubt the feat was easy to Mr. Utterson; for he was undemonstrative at the best, and even his friendship seemed to be founded in a similar catholicity of good-nature."
+   },
+   {
+    "lemma": "kinsman",
+    "surface": "kinsman",
+    "ipa": "ˈkɪnzˌmæn",
+    "partOfSpeech": "noun",
+    "meaning": "A man who belongs to the same family or kin group.",
+    "sentence": "Hence, no doubt the bond that united him to Mr. Richard Enfield, his distant kinsman, the well-known man about town."
+   },
+   {
+    "lemma": "singularly",
+    "surface": "singularly",
+    "ipa": "ˈsɪŋɡjəɫɝɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is especially noticeable or unusual.",
+    "sentence": "It was reported by those who encountered them in their Sunday walks, that they said nothing, looked singularly dull and would hail with obvious relief the appearance of a friend."
+   },
+   {
+    "lemma": "coquetry",
+    "surface": "coquetry",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Playful flirting meant to attract attention or romantic interest without commitment.",
+    "sentence": "… and all emulously hoping to do better still, and laying out the surplus of their gains in coquetry; so that the shop fronts stood along that thoroughfare with an air of invitation, like rows of …"
+   },
+   {
+    "lemma": "loathing",
+    "surface": "loathing",
+    "ipa": "ˈɫoʊθɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A very strong feeling of dislike or disgust.",
+    "sentence": "I had taken a loathing to my gentleman at first sight."
+   }
+  ]
+ },
+ {
+  "name": "Search for Mr. Hyde",
+  "words": [
+   {
+    "lemma": "benefactor",
+    "surface": "benefactor",
+    "ipa": "ˈbɛnəˌfæktɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who gives money or help to others.",
+    "sentence": "… L.L.D., F.R.S., etc., all his possessions were to pass into the hands of his “friend and benefactor Edward Hyde,” but that in case of Dr. Jekyll’s “disappearance or unexplained absence for any …"
+   },
+   {
+    "lemma": "eyesore",
+    "surface": "eyesore",
+    "ipa": "ˈaɪˌsɔɹ",
+    "partOfSpeech": "noun",
+    "meaning": "Something unpleasant or ugly to look at.",
+    "sentence": "This document had long been the lawyer’s eyesore."
+   },
+   {
+    "lemma": "hitherto",
+    "surface": "hitherto",
+    "ipa": "ˈhɪˌðɝˈtu",
+    "partOfSpeech": "adverb",
+    "meaning": "Up to this point in time.",
+    "sentence": "And hitherto it was his ignorance of Mr. Hyde that had swelled his indignation; now, by a sudden turn, it was his knowledge."
+   },
+   {
+    "lemma": "indignation",
+    "surface": "indignation",
+    "ipa": "ˌɪndɪɡˈneɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "Anger caused by something that seems unfair or insulting.",
+    "sentence": "And hitherto it was his ignorance of Mr. Hyde that had swelled his indignation; now, by a sudden turn, it was his knowledge."
+   },
+   {
+    "lemma": "citadel",
+    "surface": "citadel",
+    "ipa": "ˈsɪtəˌdɛɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A strong building or area built to protect a city.",
+    "sentence": "… out his candle, put on a greatcoat, and set forth in the direction of Cavendish Square, that citadel of medicine, where his friend, the great Dr. Lanyon, had his house and received his crowding …"
+   },
+   {
+    "lemma": "dapper",
+    "surface": "dapper",
+    "ipa": "ˈdæpɝ",
+    "partOfSpeech": "adjective",
+    "meaning": "Neat and stylish in appearance, especially in clothing.",
+    "sentence": "This was a hearty, healthy, dapper, red-faced gentleman, with a shock of hair prematurely white, and a boisterous and decided manner."
+   },
+   {
+    "lemma": "geniality",
+    "surface": "geniality",
+    "ipa": "ˌdʒiniˈæɫəti",
+    "partOfSpeech": "noun",
+    "meaning": "A warm, cheerful friendliness that makes others feel at ease.",
+    "sentence": "The geniality, as was the way of the man, was somewhat theatrical to the eye; but it reposed on genuine feeling."
+   },
+   {
+    "lemma": "unscientific",
+    "surface": "unscientific",
+    "ipa": "ənˌsaɪənˈtɪfɪk",
+    "partOfSpeech": "adjective",
+    "meaning": "Not using careful tests or evidence to reach conclusions.",
+    "sentence": "Such unscientific balderdash,” added the doctor, flushing suddenly purple, “would have estranged Damon and Pythias.”"
+   },
+   {
+    "lemma": "composure",
+    "surface": "composure",
+    "ipa": "kəmˈpoʊʒɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A calm state in which feelings remain under control.",
+    "sentence": "He gave his friend a few seconds to recover his composure, and then approached the question he had come to put."
+   },
+   {
+    "lemma": "dwelling",
+    "surface": "dwelling",
+    "ipa": "ˈdwɛɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A house, flat or other place where people live.",
+    "sentence": "Six o’clock struck on the bells of the church that was so conveniently near to Mr. Utterson’s dwelling, and still he was digging at the problem."
+   }
+  ]
+ },
+ {
+  "name": "Dr. Jekyll Was Quite at Ease",
+  "words": [
+   {
+    "lemma": "fortnight",
+    "surface": "fortnight",
+    "ipa": "ˈfɔɹtˌnaɪt",
+    "partOfSpeech": "noun",
+    "meaning": "A period of fourteen days.",
+    "sentence": "A fortnight later, by excellent good fortune, the doctor gave one of his pleasant dinners to some five or …"
+   },
+   {
+    "lemma": "crony",
+    "surface": "cronies",
+    "ipa": "ˈkɹoʊni",
+    "partOfSpeech": "noun",
+    "meaning": "A friend, especially one who gets favors through personal ties.",
+    "sentence": "… by excellent good fortune, the doctor gave one of his pleasant dinners to some five or six old cronies, all intelligent, reputable men and all judges of good wine; and Mr. Utterson so contrived that …"
+   },
+   {
+    "lemma": "unobtrusive",
+    "surface": "unobtrusive",
+    "ipa": "ˌənəbˈtɹusɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Not attracting attention or disturbing others.",
+    "sentence": "… and loose-tongued had already their foot on the threshold; they liked to sit a while in his unobtrusive company, practising for solitude, sobering their minds in the man’s rich silence after the …"
+   },
+   {
+    "lemma": "cherish",
+    "surface": "cherished",
+    "ipa": "ˈtʃɛɹɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To love and care for something deeply.",
+    "sentence": "… cast perhaps, but every mark of capacity and kindness—you could see by his looks that he cherished for Mr. Utterson a sincere and warm affection."
+   },
+   {
+    "lemma": "ruthlessly",
+    "surface": "ruthlessly",
+    "ipa": "ˈɹuθɫəsɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows no pity or concern for others.",
+    "sentence": "“You know I never approved of it,” pursued Utterson, ruthlessly disregarding the fresh topic."
+   },
+   {
+    "lemma": "irrepressible",
+    "surface": "irrepressible",
+    "ipa": "ˌɪɹəˈpɹɛsəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Too lively or strong to be held back or controlled.",
+    "sentence": "Utterson heaved an irrepressible sigh."
+   }
+  ]
+ },
+ {
+  "name": "The Carew Murder Case",
+  "words": [
+   {
+    "lemma": "ferocity",
+    "surface": "ferocity",
+    "ipa": "fɝˈɑsəti",
+    "partOfSpeech": "noun",
+    "meaning": "Wild and violent force or intensity.",
+    "sentence": "Nearly a year later, in the month of October, 18—, London was startled by a crime of singular ferocity and rendered all the more notable by the high position of the victim."
+   },
+   {
+    "lemma": "madman",
+    "surface": "madman",
+    "ipa": "ˈmædˌmæn",
+    "partOfSpeech": "noun",
+    "meaning": "A man who behaves in a wildly unreasonable or dangerous way.",
+    "sentence": "And then all of a sudden he broke out in a great flame of anger, stamping with his foot, brandishing the cane, and carrying on (as the maid described it) like a madman."
+   },
+   {
+    "lemma": "audibly",
+    "surface": "audibly",
+    "ipa": "ˈɑdəbɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that can be heard by other people.",
+    "sentence": "And next moment, with ape-like fury, he was trampling his victim under foot and hailing down a storm of blows, under which the bones were audibly shattered and the body jumped upon the roadway."
+   },
+   {
+    "lemma": "behold",
+    "surface": "beheld",
+    "ipa": "bɪˈhoʊɫd",
+    "partOfSpeech": "verb",
+    "meaning": "To see or look at something, especially something remarkable.",
+    "sentence": "… routing these embattled vapours; so that as the cab crawled from street to street, Mr. Utterson beheld a marvelous number of degrees and hues of twilight; for here it would be dark like the back-end …"
+   },
+   {
+    "lemma": "conflagration",
+    "surface": "conflagration",
+    "ipa": "ˌkɑnfɫəˈɡɹeɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A very large fire that causes great damage.",
+    "sentence": "… of evening; and there would be a glow of a rich, lurid brown, like the light of some strange conflagration; and here, for a moment, the fog would be quite broken up, and a haggard shaft of daylight …"
+   },
+   {
+    "lemma": "afresh",
+    "surface": "afresh",
+    "ipa": "əˈfɹɛʃ",
+    "partOfSpeech": "adverb",
+    "meaning": "Again, but with a fresh start or different approach.",
+    "sentence": "… and slatternly passengers, and its lamps, which had never been extinguished or had been kindled afresh to combat this mournful reinvasion of darkness, seemed, in the lawyer’s eyes, like a district of …"
+   },
+   {
+    "lemma": "odious",
+    "surface": "odious",
+    "ipa": "ˈoʊdiəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Extremely unpleasant and deserving strong dislike.",
+    "sentence": "A flash of odious joy appeared upon the woman’s face."
+   },
+   {
+    "lemma": "connoisseur",
+    "surface": "connoisseur",
+    "ipa": "ˌkɑnəˈsɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person with expert knowledge and taste in an art or subject.",
+    "sentence": "… hung upon the walls, a gift (as Utterson supposed) from Henry Jekyll, who was much of a connoisseur; and the carpets were of many piles and agreeable in colour."
+   }
+  ]
+ },
+ {
+  "name": "Incident of the Letter",
+  "words": [
+   {
+    "lemma": "gaunt",
+    "surface": "gaunt",
+    "ipa": "ˈɡɔnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very thin and bony, often from illness or hunger.",
+    "sentence": "… sense of strangeness as he crossed the theatre, once crowded with eager students and now lying gaunt and silent, the tables laden with chemical apparatus, the floor strewn with crates and littered …"
+   },
+   {
+    "lemma": "solemnly",
+    "surface": "solemnly",
+    "ipa": "ˈsɔɫəmɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious manner, without joking or smiling.",
+    "sentence": "“I have had what is far more to the purpose,” returned the doctor solemnly: “I have had a lesson—O God, Utterson, what a lesson I have had!”"
+   },
+   {
+    "lemma": "hoarse",
+    "surface": "hoarse",
+    "ipa": "ˈhɔɹs",
+    "partOfSpeech": "adjective",
+    "meaning": "Sounding rough and low, often from shouting or illness.",
+    "sentence": "The newsboys, as he went, were crying themselves hoarse along the footways: “Special edition."
+   },
+   {
+    "lemma": "oration",
+    "surface": "oration",
+    "ipa": "ɔˈɹeɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A serious speech given to an audience on an important occasion.",
+    "sentence": "Shocking murder of an M.P.” That was the funeral oration of one friend and client; and he could not help a certain apprehension lest the good name of …"
+   },
+   {
+    "lemma": "resemblance",
+    "surface": "resemblance",
+    "ipa": "ɹiˈzɛmbɫəns",
+    "partOfSpeech": "noun",
+    "meaning": "The way two people or things look or seem alike.",
+    "sentence": "“Well, sir,” returned the clerk, “there’s a rather singular resemblance; the two hands are in many points identical: only differently sloped.”"
+   }
+  ]
+ },
+ {
+  "name": "Incident of Dr. Lanyon",
+  "words": [
+   {
+    "lemma": "disreputable",
+    "surface": "disreputable",
+    "ipa": "dɪsˈɹɛpjətəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Known for dishonesty or behavior that others do not respect.",
+    "sentence": "Much of his past was unearthed, indeed, and all disreputable: tales came out of the man’s cruelty, at once so callous and violent; of his vile life, of …"
+   },
+   {
+    "lemma": "whereabouts",
+    "surface": "whereabouts",
+    "ipa": "ˈhwɛɹəˌbaʊts",
+    "partOfSpeech": "noun",
+    "meaning": "The place where a person or thing is, or might be found.",
+    "sentence": "… associates, of the hatred that seemed to have surrounded his career; but of his present whereabouts, not a whisper."
+   },
+   {
+    "lemma": "inseparable",
+    "surface": "inseparable",
+    "ipa": "ˌɪnˈsɛpɝəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So close that two people or things are rarely apart.",
+    "sentence": "… the face of the host had looked from one to the other as in the old days when the trio were inseparable friends."
+   },
+   {
+    "lemma": "allusion",
+    "surface": "allusion",
+    "ipa": "əˈɫuʒən",
+    "partOfSpeech": "noun",
+    "meaning": "A hint about a person, story, or event without naming it directly.",
+    "sentence": "“I am quite done with that person; and I beg that you will spare me any allusion to one whom I regard as dead.”"
+   },
+   {
+    "lemma": "tut",
+    "surface": "Tut",
+    "ipa": "ˈtət",
+    "partOfSpeech": "interjection",
+    "meaning": "A sound made to show annoyance or disappointment.",
+    "sentence": "“Tut, tut!”"
+   },
+   {
+    "lemma": "henceforth",
+    "surface": "henceforth",
+    "ipa": "ˈhɛnsˈfɔɹθ",
+    "partOfSpeech": "adverb",
+    "meaning": "From this time onward.",
+    "sentence": "I mean from henceforth to lead a life of extreme seclusion; you must not be surprised, nor must you doubt my friendship, if my door is often shut even to you."
+   },
+   {
+    "lemma": "emphatically",
+    "surface": "emphatically",
+    "ipa": "ɛmˈfætɪkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows strong feeling or certainty.",
+    "sentence": "“PRIVATE: for the hands of G. J. Utterson ALONE, and in case of his predecease to be destroyed unread,” so it was emphatically superscribed; and the lawyer dreaded to behold the contents."
+   },
+   {
+    "lemma": "stringent",
+    "surface": "stringent",
+    "ipa": "ˈstɹɪndʒənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very strict and requiring close attention to rules.",
+    "sentence": "… to the bottom of these mysteries; but professional honour and faith to his dead friend were stringent obligations; and the packet slept in the inmost corner of his private safe."
+   },
+   {
+    "lemma": "inscrutable",
+    "surface": "inscrutable",
+    "ipa": "ˌɪnsˈkɹutəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Difficult to understand or read from someone's face or actions.",
+    "sentence": "… than to be admitted into that house of voluntary bondage, and to sit and speak with its inscrutable recluse."
+   }
+  ]
+ },
+ {
+  "name": "The Last Night",
+  "words": [
+   {
+    "lemma": "doggedly",
+    "surface": "doggedly",
+    "ipa": "ˈdɔɡədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a determined way, refusing to stop or give up.",
+    "sentence": "“I’ve been afraid for about a week,” returned Poole, doggedly disregarding the question, “and I can bear it no more.”"
+   },
+   {
+    "lemma": "exertion",
+    "surface": "exertion",
+    "ipa": "ɪɡˈzɝʃən",
+    "partOfSpeech": "noun",
+    "meaning": "The use of strength or effort to do something.",
+    "sentence": "But for all the hurry of his coming, these were not the dews of exertion that he wiped away, but the moisture of some strangling anguish; for his face was white and his …"
+   },
+   {
+    "lemma": "unseemly",
+    "surface": "unseemly",
+    "ipa": "ənˈsimɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Not suitable or polite for a particular situation.",
+    "sentence": "“Very irregular, very unseemly; your master would be far from pleased.”"
+   },
+   {
+    "lemma": "weep",
+    "surface": "wept",
+    "ipa": "ˈwip",
+    "partOfSpeech": "verb",
+    "meaning": "To cry, usually quietly and because of strong sadness.",
+    "sentence": "Blank silence followed, no one protesting; only the maid lifted her voice and now wept loudly."
+   },
+   {
+    "lemma": "recollect",
+    "surface": "recollected",
+    "ipa": "ˌɹɛkəˈɫɛkt",
+    "partOfSpeech": "verb",
+    "meaning": "To bring a past fact or experience back to mind.",
+    "sentence": "… at this unlooked-for termination, gave a jerk that nearly threw him from his balance; but he recollected his courage and followed the butler into the laboratory building through the surgical …"
+   },
+   {
+    "lemma": "smuggle",
+    "surface": "smuggled",
+    "ipa": "ˈsməɡəɫ",
+    "partOfSpeech": "verb",
+    "meaning": "To take goods or people somewhere illegally and secretly.",
+    "sentence": "We’ve had nothing else this week back; nothing but papers, and a closed door, and the very meals left there to be smuggled in when nobody was looking."
+   },
+   {
+    "lemma": "sulkily",
+    "surface": "sulkily",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "In a silent, bad-tempered way after feeling hurt or annoyed.",
+    "sentence": "“I thought it looked like it,” said the servant rather sulkily; and then, with another voice, “But what matters hand of write?”"
+   },
+   {
+    "lemma": "avoidance",
+    "surface": "avoidance",
+    "ipa": "əˈvɔɪdəns",
+    "partOfSpeech": "noun",
+    "meaning": "The act of staying away from something or someone on purpose.",
+    "sentence": "… the sufferer; hence, for aught I know, the alteration of his voice; hence the mask and the avoidance of his friends; hence his eagerness to find this drug, by means of which the poor soul retains …"
+   },
+   {
+    "lemma": "exorbitant",
+    "surface": "exorbitant",
+    "ipa": "ɪɡˈzɔɹbɪtənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Much higher than a fair or usual amount, especially in price.",
+    "sentence": "There is my explanation; it is sad enough, Poole, ay, and appalling to consider; but it is plain and natural, hangs well together, and delivers us from all exorbitant alarms.”"
+   },
+   {
+    "lemma": "pallor",
+    "surface": "pallor",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "An unhealthy, washed-out paleness of the face, from fear, illness or shock.",
+    "sentence": "“Sir,” said the butler, turning to a sort of mottled pallor, “that thing was not my master, and there’s the truth."
+   }
+  ]
+ },
+ {
+  "name": "Dr. Lanyon’s Narrative",
+  "words": [
+   {
+    "lemma": "dishonourable",
+    "surface": "dishonourable",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Behaving in a way that shows no honesty or moral respect.",
+    "sentence": "You might suppose, after this preface, that I am going to ask you for something dishonourable to grant."
+   },
+   {
+    "lemma": "await",
+    "surface": "awaiting",
+    "ipa": "əˈweɪt",
+    "partOfSpeech": "verb",
+    "meaning": "To be waiting for someone, or to be about to happen to them.",
+    "sentence": "The butler was awaiting my arrival; he had received by the same post as mine a registered letter of instruction, and had sent at once for a locksmith and a carpenter."
+   },
+   {
+    "lemma": "abruptly",
+    "surface": "abruptly",
+    "ipa": "əˈbɹəptɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Very suddenly, often in a surprising or rude way.",
+    "sentence": "These covered a period of many years, but I observed that the entries ceased nearly a year ago and quite abruptly."
+   },
+   {
+    "lemma": "sanity",
+    "surface": "sanity",
+    "ipa": "ˈsænəti",
+    "partOfSpeech": "noun",
+    "meaning": "The ability to think and behave in a reasonable way.",
+    "sentence": "How could the presence of these articles in my house affect either the honour, the sanity, or the life of my flighty colleague?"
+   },
+   {
+    "lemma": "incipient",
+    "surface": "incipient",
+    "ipa": "ˌɪnˈsɪpiənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Starting to appear or develop, but not yet fully formed.",
+    "sentence": "This bore some resemblance to incipient rigour, and was accompanied by a marked sinking of the pulse."
+   },
+   {
+    "lemma": "idiosyncratic",
+    "surface": "idiosyncratic",
+    "ipa": "ˌɪdioʊˌsɪnˈkɹætɪk",
+    "partOfSpeech": "adjective",
+    "meaning": "Different from what is usual because of one person's character.",
+    "sentence": "At the time, I set it down to some idiosyncratic, personal distaste, and merely wondered at the acuteness of the symptoms; but I have since …"
+   },
+   {
+    "lemma": "distaste",
+    "surface": "distaste",
+    "ipa": "dɪˈsteɪst",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of dislike for something unpleasant or offensive.",
+    "sentence": "At the time, I set it down to some idiosyncratic, personal distaste, and merely wondered at the acuteness of the symptoms; but I have since had reason to believe …"
+   },
+   {
+    "lemma": "accoutrement",
+    "surface": "accoutrement",
+    "ipa": "əˈkutɝmənt",
+    "partOfSpeech": "noun",
+    "meaning": "Equipment or dress that goes with a particular role or activity.",
+    "sentence": "Strange to relate, this ludicrous accoutrement was far from moving me to laughter."
+   },
+   {
+    "lemma": "disparity",
+    "surface": "disparity",
+    "ipa": "dɪˈspɛɹəti",
+    "partOfSpeech": "noun",
+    "meaning": "A significant difference between things that are being compared.",
+    "sentence": "… of the creature that now faced me—something seizing, surprising and revolting—this fresh disparity seemed but to fit in with and to reinforce it; so that to my interest in the man’s nature and …"
+   },
+   {
+    "lemma": "civilly",
+    "surface": "civilly",
+    "ipa": "ˈsɪvɪɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a manner showing respect and good behavior.",
+    "sentence": "“I beg your pardon, Dr. Lanyon,” he replied civilly enough."
+   }
+  ]
+ },
+ {
+  "name": "Henry Jekyll’s Full Statement of the Case",
+  "words": [
+   {
+    "lemma": "imperious",
+    "surface": "imperious",
+    "ipa": "ˌɪmˈpɪɹiəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Expecting others to obey, and giving orders without kindness.",
+    "sentence": "… such as has made the happiness of many, but such as I found it hard to reconcile with my imperious desire to carry my head high, and wear a more than commonly grave countenance before the …"
+   },
+   {
+    "lemma": "hypocrite",
+    "surface": "hypocrite",
+    "ipa": "ˈhɪpəˌkɹɪt",
+    "partOfSpeech": "noun",
+    "meaning": "Someone who claims to have principles they do not follow.",
+    "sentence": "Though so profound a double-dealer, I was in no sense a hypocrite; both sides of me were in dead earnest; I was no more myself when I laid aside restraint and …"
+   },
+   {
+    "lemma": "incongruous",
+    "surface": "incongruous",
+    "ipa": "ˌɪŋˈkɔŋɹuəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Strange because it does not fit its surroundings or situation.",
+    "sentence": "Others will follow, others will outstrip me on the same lines; and I hazard the guess that man will be ultimately known for a mere polity of multifarious, incongruous and independent denizens."
+   },
+   {
+    "lemma": "radically",
+    "surface": "radically",
+    "ipa": "ˈɹædɪkɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very thorough way that changes the basic nature of something.",
+    "sentence": "… of my consciousness, even if I could rightly be said to be either, it was only because I was radically both; and from an early date, even before the course of my scientific discoveries had begun to …"
+   },
+   {
+    "lemma": "steadfastly",
+    "surface": "steadfastly",
+    "ipa": "ˈstɛdˌfæstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a firm way that does not weaken or change.",
+    "sentence": "… delivered from the aspirations and remorse of his more upright twin; and the just could walk steadfastly and securely on his upward path, doing the good things in which he found his pleasure, and no …"
+   },
+   {
+    "lemma": "pavilion",
+    "surface": "pavilion",
+    "ipa": "pəˈvɪɫjən",
+    "partOfSpeech": "noun",
+    "meaning": "A light, decorative building in a park or garden.",
+    "sentence": "Certain agents I found to have the power to shake and pluck back that fleshly vestment, even as a wind might toss the curtains of a pavilion."
+   },
+   {
+    "lemma": "alas",
+    "surface": "alas",
+    "ipa": "əˈɫæs",
+    "partOfSpeech": "interjection",
+    "meaning": "Used to show sadness or regret about something that has happened.",
+    "sentence": "Second, because, as my narrative will make, alas!"
+   },
+   {
+    "lemma": "dethrone",
+    "surface": "dethroned",
+    "ipa": "diˈθɹoʊn",
+    "partOfSpeech": "verb",
+    "meaning": "To take a ruler or leader out of their position.",
+    "sentence": "… powers that made up my spirit, but managed to compound a drug by which these powers should be dethroned from their supremacy, and a second form and countenance substituted, none the less natural to …"
+   },
+   {
+    "lemma": "supremacy",
+    "surface": "supremacy",
+    "ipa": "səˈpɹɛməsi",
+    "partOfSpeech": "noun",
+    "meaning": "The state of having more power or authority than anyone else.",
+    "sentence": "… my spirit, but managed to compound a drug by which these powers should be dethroned from their supremacy, and a second form and countenance substituted, none the less natural to me because they were …"
+   },
+   {
+    "lemma": "potion",
+    "surface": "potion",
+    "ipa": "ˈpoʊʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A drink or liquid mixture, often believed to have magical power.",
+    "sentence": "… the glass, and when the ebullition had subsided, with a strong glow of courage, drank off the potion."
+   }
+  ]
+ }
+]

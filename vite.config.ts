@@ -1,9 +1,10 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite-plus'
+import { staticPages } from './scripts/static-pages'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), staticPages()],
   resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
   worker: { format: 'es' },
   test: { testTimeout: 60_000 },
@@ -26,6 +27,6 @@ export default defineConfig({
     singleQuote: true,
     semi: false,
     printWidth: 160,
-    ignorePatterns: ['public/**', 'parity/*/golden/**', 'tests/books/**'],
+    ignorePatterns: ['public/**', 'classics/**', 'parity/*/golden/**', 'tests/books/**'],
   },
 })

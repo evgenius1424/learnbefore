@@ -1,0 +1,263 @@
+[
+ {
+  "name": "Part 1",
+  "words": [
+   {
+    "lemma": "erwachen",
+    "surface": "erwachte",
+    "ipa": "ɛɐ̯ˈvaxn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Aus dem Schlaf kommen oder wieder bewusst und lebendig werden.",
+    "sentence": "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt."
+   },
+   {
+    "lemma": "Ungeziefer",
+    "surface": "Ungeziefer",
+    "article": "das",
+    "ipa": "ˈʊnɡəˌt͡siːfɐ",
+    "partOfSpeech": "noun",
+    "meaning": "Kleine Tiere, die Menschen als schädlich oder widerlich empfinden.",
+    "sentence": "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt."
+   },
+   {
+    "lemma": "gewölbt",
+    "surface": "gewölbten",
+    "ipa": "ɡəˈvœlpt",
+    "partOfSpeech": "adjective",
+    "meaning": "So gebogen, dass die Mitte höher oder weiter außen liegt.",
+    "sentence": "Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, …"
+   },
+   {
+    "lemma": "kläglich",
+    "surface": "kläglich",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So schlecht oder schwach, dass es Mitleid oder Verachtung weckt.",
+    "sentence": "Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen."
+   },
+   {
+    "lemma": "flimmern",
+    "surface": "flimmerten",
+    "ipa": "ˈflɪmɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Mit wechselndem, schwachem Licht leuchten oder vor den Augen verschwimmen.",
+    "sentence": "Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen."
+   },
+   {
+    "lemma": "melancholisch",
+    "surface": "melancholisch",
+    "ipa": "melaŋˈkoːlɪʃ",
+    "partOfSpeech": "adjective",
+    "meaning": "Traurig und nachdenklich, oft ohne klaren Grund.",
+    "sentence": "Gregors Blick richtete sich dann zum Fenster, und das trübe Wetter – man hörte Regentropfen auf das Fensterblech aufschlagen – machte ihn ganz melancholisch."
+   },
+   {
+    "lemma": "Aufregung",
+    "surface": "Aufregungen",
+    "article": "die",
+    "ipa": "ˈaʊ̯fʁeːɡʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Zustand großer Gefühle oder Nervosität.",
+    "sentence": "Die geschäftlichen Aufregungen sind viel größer, als im eigentlichen Geschäft zu Hause, und außerdem ist mir noch diese …"
+   },
+   {
+    "lemma": "gleiten",
+    "surface": "glitt",
+    "ipa": "ˈɡlaɪ̯tən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich ruhig und ohne sichtbare Anstrengung über eine Fläche oder durch die Luft bewegen.",
+    "sentence": "Er glitt wieder in seine frühere Lage zurück."
+   },
+   {
+    "lemma": "blödsinnig",
+    "surface": "blödsinnig",
+    "ipa": "ˈbløːtzɪnɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas ist so dumm, dass es keinen Sinn ergibt.",
+    "sentence": "»Dies frühzeitige Aufstehen«, dachte er, »macht einen ganz blödsinnig."
+   },
+   {
+    "lemma": "sonderbar",
+    "surface": "sonderbare",
+    "ipa": "ˈzɔndəʁˌbaːʁ",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas wirkt ungewöhnlich und lässt einen staunen oder zweifeln.",
+    "sentence": "Es ist auch eine sonderbare Art, sich auf das Pult zu setzen und von der Höhe herab mit dem Angestellten zu reden, der überdies wegen der Schwerhörigkeit des Chefs ganz nahe herantreten muß."
+   }
+  ]
+ },
+ {
+  "name": "Part 2",
+  "words": [
+   {
+    "lemma": "Abenddämmerung",
+    "surface": "Abenddämmerung",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Die Zeit am Abend, in der es langsam dunkel wird.",
+    "sentence": "Erst in der Abenddämmerung erwachte Gregor aus seinem schweren ohnmachtähnlichen Schlaf."
+   },
+   {
+    "lemma": "flüchtig",
+    "surface": "flüchtiger",
+    "ipa": "ˈflʏçtɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Nur kurz da oder ohne genaue Aufmerksamkeit gemacht.",
+    "sentence": "… er fühlte sich genügend ausgeruht und ausgeschlafen, doch schien es ihm, als hätte ihn ein flüchtiger Schritt und ein vorsichtiges Schließen der zum Vorzimmer führenden Tür geweckt."
+   },
+   {
+    "lemma": "bleich",
+    "surface": "bleich",
+    "ipa": "blaɪ̯ç",
+    "partOfSpeech": "adjective",
+    "meaning": "Ein Gesicht hat wenig Farbe, oft weil jemand krank oder erschrocken ist.",
+    "sentence": "Der Schein der elektrischen Straßenbahn lag bleich hier und da auf der Zimmerdecke und auf den höheren Teilen der Möbel, aber unten bei Gregor war es finster."
+   },
+   {
+    "lemma": "finster",
+    "surface": "finster",
+    "ipa": "ˈfɪnstɐ",
+    "partOfSpeech": "adjective",
+    "meaning": "So dunkel oder bedrohlich, dass es Angst machen kann.",
+    "sentence": "Der Schein der elektrischen Straßenbahn lag bleich hier und da auf der Zimmerdecke und auf den höheren Teilen der Möbel, aber unten bei Gregor war es finster."
+   },
+   {
+    "lemma": "Fühler",
+    "surface": "Fühlern",
+    "article": "der",
+    "ipa": "ˈfyːlɐ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein bewegliches Organ, mit dem Tiere ihre Umgebung ertasten.",
+    "sentence": "Langsam schob er sich, noch ungeschickt mit seinen Fühlern tastend, die er jetzt erst schätzen lernte, zur Türe hin, um nachzusehen, was dort geschehen war."
+   },
+   {
+    "lemma": "tasten",
+    "surface": "tastend",
+    "ipa": "ˈtastən",
+    "partOfSpeech": "verb",
+    "meaning": "Mit den Händen suchen, weil man etwas nicht sehen kann.",
+    "sentence": "Langsam schob er sich, noch ungeschickt mit seinen Fühlern tastend, die er jetzt erst schätzen lernte, zur Türe hin, um nachzusehen, was dort geschehen war."
+   },
+   {
+    "lemma": "schleppen",
+    "surface": "schleppte",
+    "ipa": "ˈʃlɛpən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas Schweres mit Mühe über eine Strecke tragen oder ziehen.",
+    "sentence": "Ein Beinchen war übrigens im Laufe der vormittägigen Vorfälle schwer verletzt worden – es war fast ein Wunder, daß nur eines verletzt worden war – und schleppte leblos nach."
+   },
+   {
+    "lemma": "leblos",
+    "surface": "leblos",
+    "ipa": "ˈleːploːs",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne Bewegung oder Zeichen von Leben; auch ohne Gefühl.",
+    "sentence": "Ein Beinchen war übrigens im Laufe der vormittägigen Vorfälle schwer verletzt worden – es war fast ein Wunder, daß nur eines verletzt worden war – und schleppte leblos nach."
+   },
+   {
+    "lemma": "heikel",
+    "surface": "heiklen",
+    "ipa": "ˈhaɪ̯kəl",
+    "partOfSpeech": "adjective",
+    "meaning": "So schwierig oder empfindlich, dass man vorsichtig sein muss.",
+    "sentence": "Aber bald zog er ihn enttäuscht wieder zurück; nicht nur, daß ihm das Essen wegen seiner heiklen linken Seite Schwierigkeiten machte – und er konnte nur essen, wenn der ganze Körper schnaufend …"
+   },
+   {
+    "lemma": "schnaufen",
+    "surface": "schnaufend",
+    "ipa": "ˈʃnaʊ̯fən",
+    "partOfSpeech": "verb",
+    "meaning": "Schwer und hörbar atmen, besonders nach Anstrengung.",
+    "sentence": "… heiklen linken Seite Schwierigkeiten machte – und er konnte nur essen, wenn der ganze Körper schnaufend mitarbeitete –, so schmeckte ihm überdies die Milch, die sonst sein Lieblingsgetränk war und …"
+   }
+  ]
+ },
+ {
+  "name": "Part 3",
+  "words": [
+   {
+    "lemma": "gewissermaßen",
+    "surface": "gewissermaßen",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Nicht ganz genau so, aber ungefähr oder teilweise so.",
+    "sentence": "… Wohnzimmer aus unsichtbar, die ganze Familie beim beleuchteten Tische sehen und ihre Reden, gewissermaßen mit allgemeiner Erlaubnis, also ganz anders als früher, anhören durfte."
+   },
+   {
+    "lemma": "freilich",
+    "surface": "Freilich",
+    "ipa": "ˈfʁaɪ̯lɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Fügt einen Einwand oder eine Einschränkung hinzu.",
+    "sentence": "Freilich waren es nicht mehr die lebhaften Unterhaltungen der früheren Zeiten, an die Gregor in den …"
+   },
+   {
+    "lemma": "Stille",
+    "surface": "Stille",
+    "article": "die",
+    "ipa": "ˈʃtɪlə",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Zustand, in dem kaum etwas zu hören ist.",
+    "sentence": "… bald nach dem Nachtessen in seinem Sessel ein; die Mutter und Schwester ermahnten einander zur Stille; die Mutter nähte, weit über das Licht vorgebeugt, feine Wäsche für ein Modengeschäft; die …"
+   },
+   {
+    "lemma": "Eigensinn",
+    "surface": "Eigensinn",
+    "article": "der",
+    "ipa": "ˈaɪ̯ɡn̩zɪn",
+    "partOfSpeech": "noun",
+    "meaning": "Der feste Wunsch, den eigenen Weg zu gehen und sich nicht umstimmen zu lassen.",
+    "sentence": "Mit einer Art Eigensinn weigerte sich der Vater, auch zu Hause seine Dieneruniform abzulegen; und während der …"
+   },
+   {
+    "lemma": "fleckig",
+    "surface": "fleckige",
+    "ipa": "ˈflɛkɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit vielen kleinen Stellen, die anders aussehen oder gefärbt sind.",
+    "sentence": "… und Schwester an Reinlichkeit, und Gregor sah oft ganze Abende lang auf dieses über und über fleckige, mit seinen stets geputzten Goldknöpfen leuchtende Kleid, in dem der alte Mann höchst unbequem …"
+   },
+   {
+    "lemma": "leuchtend",
+    "surface": "leuchtende",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas gibt viel Licht ab oder hat eine starke, klare Farbe.",
+    "sentence": "… ganze Abende lang auf dieses über und über fleckige, mit seinen stets geputzten Goldknöpfen leuchtende Kleid, in dem der alte Mann höchst unbequem und doch ruhig schlief."
+   },
+   {
+    "lemma": "ergreifen",
+    "surface": "ergriffen",
+    "ipa": "ɛʁˈɡʁaɪfən",
+    "partOfSpeech": "verb",
+    "meaning": "Ein Gefühl kommt stark über jemanden und lässt ihn kaum ruhig bleiben.",
+    "sentence": "Aber in dem Eigensinn, der ihn, seitdem er Diener war, ergriffen hatte, bestand er immer darauf, noch länger bei Tisch zu bleiben, trotzdem er regelmäßig …"
+   },
+   {
+    "lemma": "umständlich",
+    "surface": "umständlich",
+    "ipa": "ˈʊmˌʃtɛntlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So schwierig oder lang, dass es mehr Mühe als nötig macht.",
+    "sentence": "Und auf die beiden Frauen gestützt, erhob er sich, umständlich, als sei er für sich selbst die größte Last, ließ sich von den Frauen bis zur Türe führen, …"
+   },
+   {
+    "lemma": "übermüden",
+    "surface": "übermüdeten",
+    "ipa": "ˌyːbɐˈmyːdən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem so viel abverlangen, dass er sehr müde wird.",
+    "sentence": "Wer hatte in dieser abgearbeiteten und übermüdeten Familie Zeit, sich um Gregor mehr zu kümmern, als unbedingt nötig war?"
+   },
+   {
+    "lemma": "knochig",
+    "surface": "knochige",
+    "ipa": "ˈknɔxɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So dünn, dass die Knochen deutlich unter der Haut zu sehen sind.",
+    "sentence": "… wurde immer mehr eingeschränkt; das Dienstmädchen wurde nun doch entlassen; eine riesige knochige Bedienerin mit weißem, den Kopf umflatterndem Haar kam des Morgens und des Abends, um die …"
+   }
+  ]
+ }
+]

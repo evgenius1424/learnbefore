@@ -1,0 +1,2069 @@
+[
+ {
+  "name": "Preface",
+  "words": [
+   {
+    "lemma": "tact",
+    "surface": "tact",
+    "ipa": "ˈtækt",
+    "partOfSpeech": "noun",
+    "meaning": "The ability to speak or act without upsetting people.",
+    "sentence": "To my Publishers, for the aid their tact, their energy, their practical sense and frank liberality have afforded an unknown and unrecommended Author."
+   },
+   {
+    "lemma": "cordially",
+    "surface": "cordially",
+    "ipa": "ˈkɔɹdʒəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a friendly and polite way.",
+    "sentence": "… a struggling stranger; to them, i.e., to my Publishers and the select Reviewers, I say cordially, Gentlemen, I thank you from my heart."
+   },
+   {
+    "lemma": "timorous",
+    "surface": "timorous",
+    "ipa": "ˈtɪmɝəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Easily frightened or nervous; lacking courage.",
+    "sentence": "I mean the timorous or carping few who doubt the tendency of such books as “Jane Eyre:” in whose eyes whatever is …"
+   },
+   {
+    "lemma": "bigotry",
+    "surface": "bigotry",
+    "ipa": "ˈbɪɡətɹi",
+    "partOfSpeech": "noun",
+    "meaning": "Strong, unfair dislike of people with different beliefs or backgrounds.",
+    "sentence": "… Eyre:” in whose eyes whatever is unusual is wrong; whose ears detect in each protest against bigotry—that parent of crime—an insult to piety, that regent of God on earth."
+   },
+   {
+    "lemma": "piety",
+    "surface": "piety",
+    "ipa": "ˈpaɪəti",
+    "partOfSpeech": "noun",
+    "meaning": "Strong respect for God and careful obedience to religious beliefs.",
+    "sentence": "… is wrong; whose ears detect in each protest against bigotry—that parent of crime—an insult to piety, that regent of God on earth."
+   },
+   {
+    "lemma": "diametrically",
+    "surface": "diametrically",
+    "ipa": "ˌdaɪəˈmɛtɹɪkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is completely opposite.",
+    "sentence": "These things and deeds are diametrically opposed: they are as distinct as is vice from virtue."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 1",
+  "words": [
+   {
+    "lemma": "chide",
+    "surface": "chidings",
+    "ipa": "ˈtʃaɪd",
+    "partOfSpeech": "verb",
+    "meaning": "Speak to someone angrily or disapprovingly about their behavior.",
+    "sentence": "… the coming home in the raw twilight, with nipped fingers and toes, and a heart saddened by the chidings of Bessie, the nurse, and humbled by the consciousness of my physical inferiority to Eliza, …"
+   },
+   {
+    "lemma": "sprightly",
+    "surface": "sprightly",
+    "ipa": "ˈspɹaɪtɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Active and cheerful, especially despite being old or tired.",
+    "sentence": "… in good earnest to acquire a more sociable and childlike disposition, a more attractive and sprightly manner—something lighter, franker, more natural, as it were—she really must exclude me from …"
+   },
+   {
+    "lemma": "afar",
+    "surface": "Afar",
+    "ipa": "əˈfɑɹ",
+    "partOfSpeech": "adverb",
+    "meaning": "At or from a great distance.",
+    "sentence": "Afar, it offered a pale blank of mist and cloud; near a scene of wet lawn and storm-beat shrub, with ceaseless rain sweeping away wildly before a long and lamentable blast."
+   },
+   {
+    "lemma": "ceaseless",
+    "surface": "ceaseless",
+    "ipa": "ˈsisɫɪs",
+    "partOfSpeech": "adjective",
+    "meaning": "Continuing without pause or end.",
+    "sentence": "Afar, it offered a pale blank of mist and cloud; near a scene of wet lawn and storm-beat shrub, with ceaseless rain sweeping away wildly before a long and lamentable blast."
+   },
+   {
+    "lemma": "lamentable",
+    "surface": "lamentable",
+    "ipa": "ɫəˈmɛntəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So bad or sad that it deserves regret.",
+    "sentence": "Afar, it offered a pale blank of mist and cloud; near a scene of wet lawn and storm-beat shrub, with ceaseless rain sweeping away wildly before a long and lamentable blast."
+   },
+   {
+    "lemma": "promontory",
+    "surface": "promontories",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A high piece of land that sticks out into water.",
+    "sentence": "They were those which treat of the haunts of sea-fowl; of “the solitary rocks and promontories” by them only inhabited; of the coast of Norway, studded with isles from its southern …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 2",
+  "words": [
+   {
+    "lemma": "ignominy",
+    "surface": "ignominy",
+    "ipa": "ˈɪɡnoʊˌmɪni",
+    "partOfSpeech": "noun",
+    "meaning": "Public shame or disgrace, especially after a humiliating failure.",
+    "sentence": "This preparation for bonds, and the additional ignominy it inferred, took a little of the excitement out of me."
+   },
+   {
+    "lemma": "incredulous",
+    "surface": "incredulous",
+    "ipa": "ˌɪnˈkɹɛdʒəɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing that you find something too surprising to believe.",
+    "sentence": "… then she and Miss Abbot stood with folded arms, looking darkly and doubtfully on my face, as incredulous of my sanity."
+   },
+   {
+    "lemma": "sanity",
+    "surface": "sanity",
+    "ipa": "ˈsænəti",
+    "partOfSpeech": "noun",
+    "meaning": "The ability to think and behave in a reasonable way.",
+    "sentence": "… Abbot stood with folded arms, looking darkly and doubtfully on my face, as incredulous of my sanity."
+   },
+   {
+    "lemma": "influx",
+    "surface": "influx",
+    "ipa": "ˈɪnˌfɫəks",
+    "partOfSpeech": "noun",
+    "meaning": "A sudden arrival of many people or things.",
+    "sentence": "… was a square chamber, very seldom slept in, I might say never, indeed, unless when a chance influx of visitors at Gateshead Hall rendered it necessary to turn to account all the accommodation it …"
+   },
+   {
+    "lemma": "divers",
+    "surface": "divers",
+    "ipa": "ˈdaɪvɝz",
+    "partOfSpeech": "determiner",
+    "meaning": "Several different; of many kinds.",
+    "sentence": "… visited it to review the contents of a certain secret drawer in the wardrobe, where were stored divers parchments, her jewel-casket, and a miniature of her deceased husband; and in those last words …"
+   },
+   {
+    "lemma": "involuntarily",
+    "surface": "involuntarily",
+    "ipa": "ˌɪnˌvɑɫənˈtɝəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without meaning or choosing to do something.",
+    "sentence": "Returning, I had to cross before the looking-glass; my fascinated glance involuntarily explored the depth it revealed."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 3",
+  "words": [
+   {
+    "lemma": "tenderly",
+    "surface": "tenderly",
+    "ipa": "ˈtɛndɝɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a kind, soft, and caring way.",
+    "sentence": "Ere long, I became aware that some one was handling me; lifting me up and supporting me in a sitting posture, and that more tenderly than I had ever been raised or upheld before."
+   },
+   {
+    "lemma": "bewilderment",
+    "surface": "bewilderment",
+    "ipa": "bɪˈwɪɫdɝmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A state of being unable to understand what is happening.",
+    "sentence": "In five minutes more the cloud of bewilderment dissolved: I knew quite well that I was in my own bed, and that the red glare was the nursery fire."
+   },
+   {
+    "lemma": "apothecary",
+    "surface": "apothecary",
+    "ipa": "əˈpɑθəˌkɛɹi",
+    "partOfSpeech": "noun",
+    "meaning": "A person who prepared and sold medicines, especially in earlier times.",
+    "sentence": "… would have been), I scrutinised the face of the gentleman: I knew him; it was Mr. Lloyd, an apothecary, sometimes called in by Mrs. Reed when the servants were ailing: for herself and the children …"
+   },
+   {
+    "lemma": "befriend",
+    "surface": "befriended",
+    "ipa": "bɪˈfɹɛnd",
+    "partOfSpeech": "verb",
+    "meaning": "To act kindly toward someone and make them a friend.",
+    "sentence": "… that he should call again the next day, he departed; to my grief: I felt so sheltered and befriended while he sat in the chair near my pillow; and as he closed the door after him, all the room …"
+   },
+   {
+    "lemma": "embolden",
+    "surface": "emboldened",
+    "ipa": "ɛmˈboʊɫdən",
+    "partOfSpeech": "verb",
+    "meaning": "To give someone the confidence to act more boldly.",
+    "sentence": "It emboldened me to ask a question."
+   },
+   {
+    "lemma": "rend",
+    "surface": "rending",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To tear something apart with great force.",
+    "sentence": "… pangs of mental suffering, but I ought to forgive you, for you knew not what you did: while rending my heart-strings, you thought you were only uprooting my bad propensities."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 4",
+  "words": [
+   {
+    "lemma": "suffice",
+    "surface": "suffice",
+    "ipa": "səˈfaɪs",
+    "partOfSpeech": "verb",
+    "meaning": "To be enough for a particular purpose.",
+    "sentence": "… and from the above reported conference between Bessie and Abbot, I gathered enough of hope to suffice as a motive for wishing to get well: a change seemed near,—I desired and waited it in silence."
+   },
+   {
+    "lemma": "allusion",
+    "surface": "allusion",
+    "ipa": "əˈɫuʒən",
+    "partOfSpeech": "noun",
+    "meaning": "A hint about a person, story, or event without naming it directly.",
+    "sentence": "It tarried, however: days and weeks passed: I had regained my normal state of health, but no new allusion was made to the subject over which I brooded."
+   },
+   {
+    "lemma": "instinctive",
+    "surface": "instinctive",
+    "ipa": "ˌɪnˈstɪŋktɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Done without thought, from a natural feeling or reaction.",
+    "sentence": "Not a hint, however, did she drop about sending me to school: still I felt an instinctive certainty that she would not long endure me under the same roof with her; for her glance, now …"
+   },
+   {
+    "lemma": "desist",
+    "surface": "desist",
+    "ipa": "dɪˈsɪst",
+    "partOfSpeech": "verb",
+    "meaning": "To stop doing something, especially when asked or told to.",
+    "sentence": "… deep ire and desperate revolt which had stirred my corruption before, he thought it better to desist, and ran from me uttering execrations, and vowing I had burst his nose."
+   },
+   {
+    "lemma": "inflict",
+    "surface": "inflict",
+    "ipa": "ˌɪnˈfɫɪkt",
+    "partOfSpeech": "verb",
+    "meaning": "To make someone suffer pain, damage or something unpleasant.",
+    "sentence": "I had indeed levelled at that prominent feature as hard a blow as my knuckles could inflict; and when I saw that either that or my look daunted him, I had the greatest inclination to …"
+   },
+   {
+    "lemma": "daunt",
+    "surface": "daunted",
+    "ipa": "ˈdɔnt",
+    "partOfSpeech": "verb",
+    "meaning": "To make someone lose courage or feel less willing to continue.",
+    "sentence": "… feature as hard a blow as my knuckles could inflict; and when I saw that either that or my look daunted him, I had the greatest inclination to follow up my advantage to purpose; but he was already …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 5",
+  "words": [
+   {
+    "lemma": "sodden",
+    "surface": "sodden",
+    "ipa": "ˈsɑdən",
+    "partOfSpeech": "adjective",
+    "meaning": "Completely wet, often after being left in rain or water.",
+    "sentence": "The moon was set, and it was very dark; Bessie carried a lantern, whose light glanced on wet steps and gravel road sodden by a recent thaw."
+   },
+   {
+    "lemma": "deem",
+    "surface": "deemed",
+    "ipa": "ˈdim",
+    "partOfSpeech": "verb",
+    "meaning": "To think that someone or something has a particular quality.",
+    "sentence": "Thus was I severed from Bessie and Gateshead; thus whirled away to unknown, and, as I then deemed, remote and mysterious regions."
+   },
+   {
+    "lemma": "mortally",
+    "surface": "mortally",
+    "ipa": "ˈmɔɹtəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that causes death or extreme harm.",
+    "sentence": "Here I walked about for a long time, feeling very strange, and mortally apprehensive of some one coming in and kidnapping me; for I believed in kidnappers, their …"
+   },
+   {
+    "lemma": "kidnapper",
+    "surface": "kidnappers",
+    "ipa": "ˈkɪdˌnæpɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who takes someone away by force and holds them.",
+    "sentence": "… strange, and mortally apprehensive of some one coming in and kidnapping me; for I believed in kidnappers, their exploits having frequently figured in Bessie’s fireside chronicles."
+   },
+   {
+    "lemma": "stow",
+    "surface": "stowed",
+    "ipa": "ˈstoʊ",
+    "partOfSpeech": "verb",
+    "meaning": "To place something carefully in a particular spot for later use.",
+    "sentence": "At last the guard returned; once more I was stowed away in the coach, my protector mounted his own seat, sounded his hollow horn, and away we rattled over the “stony street” of L——."
+   },
+   {
+    "lemma": "cessation",
+    "surface": "cessation",
+    "ipa": "ˌsɛˈseɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "The act of bringing something to an end.",
+    "sentence": "Lulled by the sound, I at last dropped asleep; I had not long slumbered when the sudden cessation of motion awoke me; the coach-door was open, and a person like a servant was standing at it: I …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 6",
+  "words": [
+   {
+    "lemma": "perish",
+    "surface": "perish",
+    "ipa": "ˈpɛɹɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To die, especially in a disaster or through great hardship.",
+    "sentence": "Before the long hour and a half of prayers and Bible-reading was over, I felt ready to perish with cold."
+   },
+   {
+    "lemma": "hitherto",
+    "surface": "hitherto",
+    "ipa": "ˈhɪˌðɝˈtu",
+    "partOfSpeech": "adverb",
+    "meaning": "Up to this point in time.",
+    "sentence": "… was enrolled a member of the fourth class, and regular tasks and occupations were assigned me: hitherto, I had only been a spectator of the proceedings at Lowood; I was now to become an actor …"
+   },
+   {
+    "lemma": "therein",
+    "surface": "therein",
+    "ipa": "ðɛˈɹɪn",
+    "partOfSpeech": "adverb",
+    "meaning": "In the place, document, or thing just mentioned.",
+    "sentence": "… I had only been a spectator of the proceedings at Lowood; I was now to become an actor therein."
+   },
+   {
+    "lemma": "sundry",
+    "surface": "sundry",
+    "ipa": "ˈsəndɹi",
+    "partOfSpeech": "determiner",
+    "meaning": "Several things of different kinds, not named separately.",
+    "sentence": "The lesson had comprised part of the reign of Charles I., and there were sundry questions about tonnage and poundage and ship-money, which most of them appeared unable to …"
+   },
+   {
+    "lemma": "unavailing",
+    "surface": "unavailing",
+    "ipa": "ˌənəˈveɪɫɪŋ",
+    "partOfSpeech": "adjective",
+    "meaning": "Achieving nothing despite effort; futile and wasted.",
+    "sentence": "… I paused from my sewing, because my fingers quivered at this spectacle with a sentiment of unavailing and impotent anger, not a feature of her pensive face altered its ordinary expression."
+   },
+   {
+    "lemma": "gleeful",
+    "surface": "gleeful",
+    "ipa": "ˈɡɫifəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing great pleasure, often in a lively or excited way.",
+    "sentence": "… against the lower panes; putting my ear close to the window, I could distinguish from the gleeful tumult within, the disconsolate moan of the wind outside."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 7",
+  "words": [
+   {
+    "lemma": "irksome",
+    "surface": "irksome",
+    "ipa": "ˈɝksəm",
+    "partOfSpeech": "adjective",
+    "meaning": "So tiresome or tedious that it becomes irritating.",
+    "sentence": "My first quarter at Lowood seemed an age; and not the golden age either; it comprised an irksome struggle with difficulties in habituating myself to new rules and unwonted tasks."
+   },
+   {
+    "lemma": "unwonted",
+    "surface": "unwonted",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Not usual or customary; strange because unfamiliar or unexpected.",
+    "sentence": "My first quarter at Lowood seemed an age; and not the golden age either; it comprised an irksome struggle with difficulties in habituating myself to new rules and unwonted tasks."
+   },
+   {
+    "lemma": "impassable",
+    "surface": "impassable",
+    "ipa": "ˌɪmˈpæsəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Too blocked or difficult for anyone to pass through.",
+    "sentence": "… January, February, and part of March, the deep snows, and, after their melting, the almost impassable roads, prevented our stirring beyond the garden walls, except to go to church; but within …"
+   },
+   {
+    "lemma": "flay",
+    "surface": "flayed",
+    "ipa": "ˈfɫeɪ",
+    "partOfSpeech": "verb",
+    "meaning": "To remove the skin from an animal or person.",
+    "sentence": "At the close of the afternoon service we returned by an exposed and hilly road, where the bitter winter wind, blowing over a range of snowy summits to the north, almost flayed the skin from our faces."
+   },
+   {
+    "lemma": "bounteous",
+    "surface": "bounteous",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Giving or providing in large amounts, often with warmth and generosity.",
+    "sentence": "I generally contrived to reserve a moiety of this bounteous repast for myself; but the remainder I was invariably obliged to part with."
+   },
+   {
+    "lemma": "invariably",
+    "surface": "invariably",
+    "ipa": "ˌɪnˈvɛɹiəbɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Always, or almost always, in the same way.",
+    "sentence": "I generally contrived to reserve a moiety of this bounteous repast for myself; but the remainder I was invariably obliged to part with."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 8",
+  "words": [
+   {
+    "lemma": "weep",
+    "surface": "wept",
+    "ipa": "ˈwip",
+    "partOfSpeech": "verb",
+    "meaning": "To cry, usually quietly and because of strong sadness.",
+    "sentence": "Now I wept: Helen Burns was not here; nothing sustained me; left to myself I abandoned myself, and my tears watered the boards."
+   },
+   {
+    "lemma": "despise",
+    "surface": "despise",
+    "ipa": "dɪˈspaɪz",
+    "partOfSpeech": "verb",
+    "meaning": "To dislike someone or something intensely and have no respect for them.",
+    "sentence": "The eighty I know despise me.”"
+   },
+   {
+    "lemma": "especial",
+    "surface": "especial",
+    "ipa": "əˈspɛʃəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Particularly important or unusual.",
+    "sentence": "Had he treated you as an especial favourite, you would have found enemies, declared or covert, all around you; as it is, the greater number would offer you sympathy if they dared."
+   },
+   {
+    "lemma": "persevere",
+    "surface": "persevere",
+    "ipa": "pɝsəˈvɪɹ",
+    "partOfSpeech": "verb",
+    "meaning": "To keep trying even when something is hard or slow.",
+    "sentence": "… on you for a day or two, but friendly feelings are concealed in their hearts; and if you persevere in doing well, these feelings will ere long appear so much the more evidently for their …"
+   },
+   {
+    "lemma": "intricate",
+    "surface": "intricate",
+    "ipa": "ˈɪntɹəkət",
+    "partOfSpeech": "adjective",
+    "meaning": "Having many small parts that fit together in a detailed way.",
+    "sentence": "We went; following the superintendent’s guidance, we had to thread some intricate passages, and mount a staircase before we reached her apartment; it contained a good fire, and looked cheerful."
+   },
+   {
+    "lemma": "resentment",
+    "surface": "resentment",
+    "ipa": "ɹɪˈzɛnmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A bitter feeling after being treated unfairly.",
+    "sentence": "… when it developed that sad theme; and mindful of Helen’s warnings against the indulgence of resentment, I infused into the narrative far less of gall and wormwood than ordinary."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 9",
+  "words": [
+   {
+    "lemma": "turbid",
+    "surface": "turbid",
+    "ipa": "ˈtɝbɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Clouded or thick with dirt or sediment; unclear.",
+    "sentence": "That beck itself was then a torrent, turbid and curbless: it tore asunder the wood, and sent a raving sound through the air, often thickened …"
+   },
+   {
+    "lemma": "gale",
+    "surface": "gales",
+    "ipa": "ˈɡeɪɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A very strong wind, especially one that can damage ships or trees.",
+    "sentence": "April advanced to May: a bright serene May it was; days of blue sky, placid sunshine, and soft western or southern gales filled up its duration."
+   },
+   {
+    "lemma": "profusely",
+    "surface": "profusely",
+    "ipa": "pɹəfˈjusɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very large amount or to a very great degree.",
+    "sentence": "… great elm, ash, and oak skeletons were restored to majestic life; woodland plants sprang up profusely in its recesses; unnumbered varieties of moss filled its hollows, and it made a strange …"
+   },
+   {
+    "lemma": "assuredly",
+    "surface": "Assuredly",
+    "ipa": "əˈʃʊɹədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows confidence or certainty.",
+    "sentence": "Assuredly, pleasant enough: but whether healthy or not is another question."
+   },
+   {
+    "lemma": "vainly",
+    "surface": "vainly",
+    "ipa": "ˈveɪnɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without achieving what one wants or hopes to achieve.",
+    "sentence": "… while its rooms and passages steamed with hospital smells, the drug and the pastille striving vainly to overcome the effluvia of mortality, that bright May shone unclouded over the bold hills and …"
+   },
+   {
+    "lemma": "fragrant",
+    "surface": "fragrant",
+    "ipa": "ˈfɹeɪɡɹənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Having a strong, pleasant smell.",
+    "sentence": "… the sweetbriars gave out, morning and evening, their scent of spice and apples; and these fragrant treasures were all useless for most of the inmates of Lowood, except to furnish now and then a …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 10",
+  "words": [
+   {
+    "lemma": "indignation",
+    "surface": "indignation",
+    "ipa": "ˌɪndɪɡˈneɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "Anger caused by something that seems unfair or insulting.",
+    "sentence": "Inquiry was made into the origin of the scourge, and by degrees various facts came out which excited public indignation in a high degree."
+   },
+   {
+    "lemma": "governess",
+    "surface": "governess",
+    "ipa": "ˈɡəvɝnəs",
+    "partOfSpeech": "noun",
+    "meaning": "A woman hired to teach and care for children in a home.",
+    "sentence": "… friendship and society had been my continual solace; she had stood me in the stead of mother, governess, and, latterly, companion."
+   },
+   {
+    "lemma": "await",
+    "surface": "awaited",
+    "ipa": "əˈweɪt",
+    "partOfSpeech": "verb",
+    "meaning": "To be waiting for someone, or to be about to happen to them.",
+    "sentence": "… real world was wide, and that a varied field of hopes and fears, of sensations and excitements, awaited those who had courage to go forth into its expanse, to seek real knowledge of life amidst its …"
+   },
+   {
+    "lemma": "elapse",
+    "surface": "elapsed",
+    "ipa": "ɪˈɫæps",
+    "partOfSpeech": "verb",
+    "meaning": "For a period of time to pass, especially before something happens.",
+    "sentence": "… that very road in a coach; I remembered descending that hill at twilight; an age seemed to have elapsed since the day which brought me first to Lowood, and I had never quitted it since."
+   },
+   {
+    "lemma": "servitude",
+    "surface": "servitude",
+    "ipa": "ˈsɝvəˌtud",
+    "partOfSpeech": "noun",
+    "meaning": "A condition in which someone is forced to serve another.",
+    "sentence": "I abandoned it and framed a humbler supplication; for change, stimulus: that petition, too, seemed swept off into vague space: “Then,” I cried, half desperate, “grant me at least a new servitude!”"
+   },
+   {
+    "lemma": "inventive",
+    "surface": "inventive",
+    "ipa": "ˌɪnˈvɛntɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Able to think of clever and original ways to do things.",
+    "sentence": "It seemed as if, could I but go back to the idea which had last entered my mind as I stood at the window, some inventive suggestion would rise for my relief."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 11",
+  "words": [
+   {
+    "lemma": "abruptly",
+    "surface": "abruptly",
+    "ipa": "əˈbɹəptɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Very suddenly, often in a surprising or rude way.",
+    "sentence": "said the man rather abruptly when he saw me, pointing to my trunk in the passage."
+   },
+   {
+    "lemma": "spurn",
+    "surface": "spurned",
+    "ipa": "ˈspɝn",
+    "partOfSpeech": "verb",
+    "meaning": "To refuse someone or something with clear dislike.",
+    "sentence": "At Lowood, indeed, I took that resolution, kept it, and succeeded in pleasing; but with Mrs. Reed, I remember my best was always spurned with scorn."
+   },
+   {
+    "lemma": "verily",
+    "surface": "verily",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "In truth; used to add force to a statement.",
+    "sentence": "… night misty; my conductor let his horse walk all the way, and the hour and a half extended, I verily believe, to two hours; at last he turned in his seat and said— “You’re noan so far fro’ …"
+   },
+   {
+    "lemma": "considerate",
+    "surface": "considerate",
+    "ipa": "kənˈsɪdɝət",
+    "partOfSpeech": "adjective",
+    "meaning": "Careful not to upset or inconvenience other people.",
+    "sentence": "I thanked her for her considerate choice, and as I really felt fatigued with my long journey, expressed my readiness to retire."
+   },
+   {
+    "lemma": "pervade",
+    "surface": "pervaded",
+    "ipa": "pɝˈveɪd",
+    "partOfSpeech": "verb",
+    "meaning": "To spread through every part of something.",
+    "sentence": "A very chill and vault-like air pervaded the stairs and gallery, suggesting cheerless ideas of space and solitude; and I was glad, when …"
+   },
+   {
+    "lemma": "implore",
+    "surface": "implore",
+    "ipa": "ˌɪmˈpɫɔɹ",
+    "partOfSpeech": "verb",
+    "meaning": "To ask someone earnestly and with strong feeling.",
+    "sentence": "… at the bedside, and offered up thanks where thanks were due; not forgetting, ere I rose, to implore aid on my further path, and the power of meriting the kindness which seemed so frankly offered …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 12",
+  "words": [
+   {
+    "lemma": "wayward",
+    "surface": "wayward",
+    "ipa": "ˈweɪwɝd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not doing what is expected or wanted; hard to guide.",
+    "sentence": "My pupil was a lively child, who had been spoilt and indulged, and therefore was sometimes wayward; but as she was committed entirely to my care, and no injudicious interference from any quarter …"
+   },
+   {
+    "lemma": "vivacious",
+    "surface": "vivacious",
+    "ipa": "vəˈveɪʃəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Full of energy and showing a happy, lively spirit.",
+    "sentence": "She made reasonable progress, entertained for me a vivacious, though perhaps not very profound, affection; and by her simplicity, gay prattle, and efforts …"
+   },
+   {
+    "lemma": "solicitude",
+    "surface": "solicitude",
+    "ipa": "səˈɫɪsɪˌtud",
+    "partOfSpeech": "noun",
+    "meaning": "Careful, anxious concern for another person's comfort, health or welfare.",
+    "sentence": "I felt a conscientious solicitude for Adèle’s welfare and progress, and a quiet liking for her little self: just as I cherished …"
+   },
+   {
+    "lemma": "cherish",
+    "surface": "cherished",
+    "ipa": "ˈtʃɛɹɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To love and care for something deeply.",
+    "sentence": "… solicitude for Adèle’s welfare and progress, and a quiet liking for her little self: just as I cherished towards Mrs. Fairfax a thankfulness for her kindness, and a pleasure in her society …"
+   },
+   {
+    "lemma": "behold",
+    "surface": "behold",
+    "ipa": "bɪˈhoʊɫd",
+    "partOfSpeech": "verb",
+    "meaning": "To see or look at something, especially something remarkable.",
+    "sentence": "I valued what was good in Mrs. Fairfax, and what was good in Adèle; but I believed in the existence of other and more vivid kinds of goodness, and what I believed in I wished to behold."
+   },
+   {
+    "lemma": "exultant",
+    "surface": "exultant",
+    "ipa": "ɪɡˈzəɫtənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Feeling or showing great joy because of a success.",
+    "sentence": "… rose before it—and, certainly, they were many and glowing; to let my heart be heaved by the exultant movement, which, while it swelled it in trouble, expanded it with life; and, best of all, to …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 13",
+  "words": [
+   {
+    "lemma": "discern",
+    "surface": "discerned",
+    "ipa": "dɪˈsɝn",
+    "partOfSpeech": "verb",
+    "meaning": "To notice or understand something that is not obvious.",
+    "sentence": "I discerned in the course of the morning that Thornfield Hall was a changed place: no longer silent as a …"
+   },
+   {
+    "lemma": "keepsake",
+    "surface": "keepsake",
+    "ipa": "ˈkipˌseɪk",
+    "partOfSpeech": "noun",
+    "meaning": "An object kept because it reminds someone of a person or time.",
+    "sentence": "I had a single little pearl ornament which Miss Temple gave me as a parting keepsake: I put it on, and then we went downstairs."
+   },
+   {
+    "lemma": "caprice",
+    "surface": "caprice",
+    "ipa": "kəˈpɹis",
+    "partOfSpeech": "noun",
+    "meaning": "A sudden, unusual change in someone's wishes or behavior.",
+    "sentence": "… I could not have returned or repaid it by answering grace and elegance on my part; but harsh caprice laid me under no obligation; on the contrary, a decent quiescence, under the freak of manner, …"
+   },
+   {
+    "lemma": "trite",
+    "surface": "trite",
+    "ipa": "ˈtɹaɪt",
+    "partOfSpeech": "adjective",
+    "meaning": "So often repeated that it seems dull and unoriginal.",
+    "sentence": "Kindly, as usual—and, as usual, rather trite—she condoled with him on the pressure of business he had had all day; on the annoyance it must …"
+   },
+   {
+    "lemma": "assiduous",
+    "surface": "assiduous",
+    "ipa": "əˈsɪdwəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing careful, steady effort and close attention to one's work.",
+    "sentence": "She hastened to ring the bell; and when the tray came, she proceeded to arrange the cups, spoons, &c., with assiduous celerity."
+   },
+   {
+    "lemma": "celerity",
+    "surface": "celerity",
+    "ipa": "səˈɫɛɹəti",
+    "partOfSpeech": "noun",
+    "meaning": "Speed of movement or action.",
+    "sentence": "She hastened to ring the bell; and when the tray came, she proceeded to arrange the cups, spoons, &c., with assiduous celerity."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 14",
+  "words": [
+   {
+    "lemma": "disembowel",
+    "surface": "disembowelling",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To cut open a body and remove its internal organs, usually in violence.",
+    "sentence": "… at last: take it into a corner, you genuine daughter of Paris, and amuse yourself with disembowelling it,” said the deep and rather sarcastic voice of Mr. Rochester, proceeding from the depths …"
+   },
+   {
+    "lemma": "entrails",
+    "surface": "entrails",
+    "ipa": "ˈɛntɹəɫz",
+    "partOfSpeech": "noun",
+    "meaning": "The organs inside a person's or animal's body.",
+    "sentence": "… bother me with any details of the anatomical process, or any notice of the condition of the entrails: let your operation be conducted in silence: tiens-toi tranquille, enfant; comprends-tu?”"
+   },
+   {
+    "lemma": "brusque",
+    "surface": "brusque",
+    "ipa": "ˈbɹəsk",
+    "partOfSpeech": "adjective",
+    "meaning": "Using few words in a way that seems rude or unfriendly.",
+    "sentence": "… which you are obliged to reply, you rap out a round rejoinder, which, if not blunt, is at least brusque."
+   },
+   {
+    "lemma": "repartee",
+    "surface": "repartee",
+    "ipa": "ˌɹɛpɝˈti",
+    "partOfSpeech": "noun",
+    "meaning": "Quick, clever exchange of witty replies, typically in conversation.",
+    "sentence": "“Mr. Rochester, allow me to disown my first answer: I intended no pointed repartee: it was only a blunder.”"
+   },
+   {
+    "lemma": "demeanour",
+    "surface": "demeanour",
+    "ipa": "dɪˈminɝ",
+    "partOfSpeech": "noun",
+    "meaning": "The way a person looks and behaves, especially in public.",
+    "sentence": "… him an ugly man; yet there was so much unconscious pride in his port; so much ease in his demeanour; such a look of complete indifference to his own external appearance; so haughty a reliance on …"
+   },
+   {
+    "lemma": "complacent",
+    "surface": "complacent",
+    "ipa": "kəmˈpɫeɪsənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Too pleased with yourself to notice danger or problems.",
+    "sentence": "Instead of speaking, I smiled; and not a very complacent or submissive smile either."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 15",
+  "words": [
+   {
+    "lemma": "boudoir",
+    "surface": "boudoir",
+    "ipa": "ˈbuˌdɔɪɹ",
+    "partOfSpeech": "noun",
+    "meaning": "A woman's private bedroom or dressing room.",
+    "sentence": "… but it was a warm night, and I was tired with strolling through Paris, so I sat down in her boudoir; happy to breathe the air consecrated so lately by her presence."
+   },
+   {
+    "lemma": "sanctity",
+    "surface": "sanctity",
+    "ipa": "ˈsæŋktɪti",
+    "partOfSpeech": "noun",
+    "meaning": "The quality of being holy or deserving great respect.",
+    "sentence": "No,—I exaggerate; I never thought there was any consecrating virtue about her: it was rather a sort of pastille perfume she had left; a scent of musk and amber, than an odour of sanctity."
+   },
+   {
+    "lemma": "ensue",
+    "surface": "ensued",
+    "ipa": "ɪnˈsu",
+    "partOfSpeech": "verb",
+    "meaning": "To happen after something else, often because of it.",
+    "sentence": "Here ensued a pause, filled up by the producing and lighting of a cigar; having placed it to his lips and …"
+   },
+   {
+    "lemma": "craggy",
+    "surface": "craggy",
+    "ipa": "ˈkɹæɡi",
+    "partOfSpeech": "adjective",
+    "meaning": "Having a rough, steep surface with many rocks or sharp edges.",
+    "sentence": "But I tell you—and you may mark my words—you will come some day to a craggy pass in the channel, where the whole of life’s stream will be broken up into whirl and tumult, …"
+   },
+   {
+    "lemma": "paramount",
+    "surface": "paramount",
+    "ipa": "ˈpɛɹəˌmaʊnt",
+    "partOfSpeech": "adjective",
+    "meaning": "More important than anything else.",
+    "sentence": "Wild was the wrestle which should be paramount; but another feeling rose and triumphed: something hard and cynical: self-willed and resolute: …"
+   },
+   {
+    "lemma": "memento",
+    "surface": "memento",
+    "ipa": "mɪˈmɛntoʊ",
+    "partOfSpeech": "noun",
+    "meaning": "An object kept to help someone remember a person or event.",
+    "sentence": "she said, lifting her finger; and then she wrote in the air a memento, which ran in lurid hieroglyphics all along the house-front, between the upper and lower row of windows, ‘Like it if you can!"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 16",
+  "words": [
+   {
+    "lemma": "staid",
+    "surface": "staid",
+    "ipa": "ˈsteɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Calm and serious, with little excitement or imagination.",
+    "sentence": "There she sat, staid and taciturn-looking, as usual, in her brown stuff gown, her check apron, white handkerchief, and cap."
+   },
+   {
+    "lemma": "perpetrate",
+    "surface": "perpetrate",
+    "ipa": "ˈpɝpəˌtɹeɪt",
+    "partOfSpeech": "verb",
+    "meaning": "To do something harmful or wrong.",
+    "sentence": "… her last night to her lair, and (as I believed), charged her with the crime she wished to perpetrate."
+   },
+   {
+    "lemma": "fixedly",
+    "surface": "fixedly",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Looking steadily at something with unmoving eyes, not glancing away.",
+    "sentence": "I said, in a low voice: then, looking at her fixedly—“Did Mr. Rochester wake nobody?"
+   },
+   {
+    "lemma": "warily",
+    "surface": "warily",
+    "ipa": "ˈwɛɹəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a careful way because danger or trouble may be near.",
+    "sentence": "She seemed to examine me warily; then she answered— “The servants sleep so far off, you know, Miss, they would not be likely to hear."
+   },
+   {
+    "lemma": "discreetly",
+    "surface": "discreetly",
+    "ipa": "dɪsˈkɹitɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a careful way that avoids being noticed or causing embarrassment.",
+    "sentence": "A deal of people, Miss, are for trusting all to Providence; but I say Providence will not dispense with the means, though He often blesses them when they are used discreetly.”"
+   },
+   {
+    "lemma": "inscrutable",
+    "surface": "inscrutable",
+    "ipa": "ˌɪnsˈkɹutəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Difficult to understand or read from someone's face or actions.",
+    "sentence": "I still stood absolutely dumfoundered at what appeared to me her miraculous self-possession and most inscrutable hypocrisy, when the cook entered."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 17",
+  "words": [
+   {
+    "lemma": "recollect",
+    "surface": "recollecting",
+    "ipa": "ˌɹɛkəˈɫɛkt",
+    "partOfSpeech": "verb",
+    "meaning": "To bring a past fact or experience back to mind.",
+    "sentence": "… myself to experience a sickening sense of disappointment; but rallying my wits, and recollecting my principles, I at once called my sensations to order; and it was wonderful how I got over …"
+   },
+   {
+    "lemma": "ponder",
+    "surface": "pondering",
+    "ipa": "ˈpɑndɝ",
+    "partOfSpeech": "verb",
+    "meaning": "To think carefully about something for a long time.",
+    "sentence": "… of reasons why I should quit Thornfield; and I kept involuntarily framing advertisements and pondering conjectures about new situations: these thoughts I did not think to check; they might …"
+   },
+   {
+    "lemma": "fortnight",
+    "surface": "fortnight",
+    "ipa": "ˈfɔɹtˌnaɪt",
+    "partOfSpeech": "noun",
+    "meaning": "A period of fourteen days.",
+    "sentence": "Mr. Rochester had been absent upwards of a fortnight, when the post brought Mrs. Fairfax a letter."
+   },
+   {
+    "lemma": "peruse",
+    "surface": "perused",
+    "ipa": "pɝˈuz",
+    "partOfSpeech": "verb",
+    "meaning": "To read something carefully, often to learn or check details.",
+    "sentence": "And while she broke the seal and perused the document, I went on taking my coffee (we were at breakfast): it was hot, and I attributed to that circumstance a fiery glow which suddenly rose to my face."
+   },
+   {
+    "lemma": "exonerate",
+    "surface": "exonerated",
+    "ipa": "ɪɡˈzɑnɝˌeɪt",
+    "partOfSpeech": "verb",
+    "meaning": "To show that someone is not guilty or responsible.",
+    "sentence": "From school duties she was exonerated: Mrs. Fairfax had pressed me into her service, and I was all day in the storeroom, helping (or …"
+   },
+   {
+    "lemma": "portent",
+    "surface": "portents",
+    "ipa": "ˈpɔɹtɛnt",
+    "partOfSpeech": "noun",
+    "meaning": "A sign or warning that something important, usually ominous, is about to happen.",
+    "sentence": "Still, now and then, I received a damping check to my cheerfulness; and was, in spite of myself, thrown back on the region of doubts and portents, and dark conjectures."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 18",
+  "words": [
+   {
+    "lemma": "envelop",
+    "surface": "enveloped",
+    "ipa": "ɪnˈvɛɫəp",
+    "partOfSpeech": "verb",
+    "meaning": "To cover or surround someone or something completely.",
+    "sentence": "… arch, the bulky figure of Sir George Lynn, whom Mr. Rochester had likewise chosen, was seen enveloped in a white sheet: before him, on a table, lay open a large book; and at his side stood Amy …"
+   },
+   {
+    "lemma": "magnificent",
+    "surface": "magnificent",
+    "ipa": "mæɡˈnɪfəsənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Extremely beautiful, grand and impressive in a way that fills people with admiration.",
+    "sentence": "Then appeared the magnificent figure of Miss Ingram, clad in white, a long veil on her head, and a wreath of roses round …"
+   },
+   {
+    "lemma": "swarthy",
+    "surface": "swarthy",
+    "ipa": "ˈswɔɹði",
+    "partOfSpeech": "adjective",
+    "meaning": "Having a dark complexion; a word found mostly in older fiction.",
+    "sentence": "His dark eyes and swarthy skin and Paynim features suited the costume exactly: he looked the very model of an Eastern emir, an agent or a victim of the bowstring."
+   },
+   {
+    "lemma": "astonishment",
+    "surface": "astonishment",
+    "ipa": "əˈstɑnɪʃmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of very great surprise.",
+    "sentence": "… then produced a casket, opened it and showed magnificent bracelets and earrings; she acted astonishment and admiration; kneeling, he laid the treasure at her feet; incredulity and delight were …"
+   },
+   {
+    "lemma": "incredulity",
+    "surface": "incredulity",
+    "ipa": "ˌɪnkɹəˈduɫɪti",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling that something is too surprising or unlikely to be true.",
+    "sentence": "… earrings; she acted astonishment and admiration; kneeling, he laid the treasure at her feet; incredulity and delight were expressed by her looks and gestures; the stranger fastened the bracelets on …"
+   },
+   {
+    "lemma": "alas",
+    "surface": "Alas",
+    "ipa": "əˈɫæs",
+    "partOfSpeech": "interjection",
+    "meaning": "Used to show sadness or regret about something that has happened.",
+    "sentence": "“Alas!"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 19",
+  "words": [
+   {
+    "lemma": "crone",
+    "surface": "crone",
+    "ipa": "ˈkɹoʊn",
+    "partOfSpeech": "noun",
+    "meaning": "An old woman, usually shown as ugly or unpleasant.",
+    "sentence": "The old crone “nichered” a laugh under her bonnet and bandage; she then drew out a short black pipe, and lighting it began to smoke."
+   },
+   {
+    "lemma": "bliss",
+    "surface": "bliss",
+    "ipa": "ˈbɫɪs",
+    "partOfSpeech": "noun",
+    "meaning": "A state of complete and peaceful joy.",
+    "sentence": "Chance laid them somewhat apart; let them be once approached and bliss results.”"
+   },
+   {
+    "lemma": "illumine",
+    "surface": "illumined",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To light up a place or a face, often in a poetic way.",
+    "sentence": "She stirred the fire, so that a ripple of light broke from the disturbed coal: the glare, however, as she sat, only threw her face into deeper shadow: mine, it illumined."
+   },
+   {
+    "lemma": "courtship",
+    "surface": "courtship",
+    "ipa": "ˈkɔɹˌtʃɪp",
+    "partOfSpeech": "noun",
+    "meaning": "The period when someone tries to win another person's love.",
+    "sentence": "They generally run on the same theme—courtship; and promise to end in the same catastrophe—marriage.”"
+   },
+   {
+    "lemma": "ingenious",
+    "surface": "ingenious",
+    "ipa": "ˌɪnˈdʒinjəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Very clever at finding new and effective ways to solve problems.",
+    "sentence": "A most ingenious quibble!"
+   },
+   {
+    "lemma": "witty",
+    "surface": "witty",
+    "ipa": "ˈwɪti",
+    "partOfSpeech": "adjective",
+    "meaning": "Clever and amusing in the way someone speaks or writes.",
+    "sentence": "He must love such a handsome, noble, witty, accomplished lady; and probably she loves him, or, if not his person, at least his purse."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 20",
+  "words": [
+   {
+    "lemma": "casement",
+    "surface": "casement",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A window that opens on hinges attached to its frame.",
+    "sentence": "… and bright (for the night was fine), came in her course to that space in the sky opposite my casement, and looked in at me through the unveiled panes, her glorious gaze roused me."
+   },
+   {
+    "lemma": "twain",
+    "surface": "twain",
+    "ipa": "ˈtweɪn",
+    "partOfSpeech": "noun",
+    "meaning": "Two people or things considered together.",
+    "sentence": "The night—its silence—its rest, was rent in twain by a savage, a sharp, a shrilly sound that ran from end to end of Thornfield Hall."
+   },
+   {
+    "lemma": "dowager",
+    "surface": "dowagers",
+    "ipa": "ˈdaʊədʒɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A widow who holds a title or wealth from her late husband.",
+    "sentence": "“But don’t pull me down or strangle me,” he replied: for the Misses Eshton were clinging about him now; and the two dowagers, in vast white wrappers, were bearing down on him like ships in full sail."
+   },
+   {
+    "lemma": "evince",
+    "surface": "evincing",
+    "ipa": "ɪˈvɪns",
+    "partOfSpeech": "verb",
+    "meaning": "Show a quality or feeling through words or actions.",
+    "sentence": "Miss Ingram, I am sure you will not fail in evincing superiority to idle terrors."
+   },
+   {
+    "lemma": "spellbound",
+    "surface": "spellbound",
+    "ipa": "ˈspɛɫˌbaʊnd",
+    "partOfSpeech": "adjective",
+    "meaning": "So interested that you cannot look away or think of anything else.",
+    "sentence": "But since Mr. Rochester’s visit it seemed spellbound: all the night I heard but three sounds at three long intervals,—a step creak, a momentary …"
+   },
+   {
+    "lemma": "momentary",
+    "surface": "momentary",
+    "ipa": "ˈmoʊmənˌtɛɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Lasting for only a very short time.",
+    "sentence": "… spellbound: all the night I heard but three sounds at three long intervals,—a step creak, a momentary renewal of the snarling, canine noise, and a deep human groan."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 21",
+  "words": [
+   {
+    "lemma": "presentiment",
+    "surface": "Presentiments",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A strong feeling that something bad is about to happen.",
+    "sentence": "Presentiments are strange things!"
+   },
+   {
+    "lemma": "notwithstanding",
+    "surface": "notwithstanding",
+    "ipa": "ˌnɑtwɪθˈstændɪŋ",
+    "partOfSpeech": "preposition",
+    "meaning": "Despite something that might have prevented what happened.",
+    "sentence": "… (for instance, between far-distant, long-absent, wholly estranged relatives asserting, notwithstanding their alienation, the unity of the source to which each traces his origin) whose workings …"
+   },
+   {
+    "lemma": "recurrence",
+    "surface": "recurrence",
+    "ipa": "ɹiˈkɝəns",
+    "partOfSpeech": "noun",
+    "meaning": "The return of something that happened or appeared before.",
+    "sentence": "I did not like this iteration of one idea—this strange recurrence of one image, and I grew nervous as bedtime approached and the hour of the vision drew near."
+   },
+   {
+    "lemma": "companionship",
+    "surface": "companionship",
+    "ipa": "kəmˈpænjənˌʃɪp",
+    "partOfSpeech": "noun",
+    "meaning": "The comfort of being with someone and sharing time together.",
+    "sentence": "It was from companionship with this baby-phantom I had been roused on that moonlight night when I heard the cry; and …"
+   },
+   {
+    "lemma": "thither",
+    "surface": "thither",
+    "ipa": "ˈðɪˌθɝ",
+    "partOfSpeech": "adverb",
+    "meaning": "Toward the place being spoken about.",
+    "sentence": "On repairing thither, I found a man waiting for me, having the appearance of a gentleman’s servant: he was dressed in deep mourning, and the hat he held in his hand was surrounded with a crape band."
+   },
+   {
+    "lemma": "tidings",
+    "surface": "tidings",
+    "ipa": "ˈtaɪdɪŋz",
+    "partOfSpeech": "noun",
+    "meaning": "News, especially news about an important or recent event.",
+    "sentence": "I was silent: the tidings were frightful."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 22",
+  "words": [
+   {
+    "lemma": "entreat",
+    "surface": "entreated",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To ask someone with urgent feeling to do or give something.",
+    "sentence": "I wished to leave immediately after the funeral, but Georgiana entreated me to stay till she could get off to London, whither she was now at last invited by her uncle, …"
+   },
+   {
+    "lemma": "interment",
+    "surface": "interment",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "The act of placing a dead person in the ground.",
+    "sentence": "… she was now at last invited by her uncle, Mr. Gibson, who had come down to direct his sister’s interment and settle the family affairs."
+   },
+   {
+    "lemma": "transitory",
+    "surface": "transitory",
+    "ipa": "ˈtɹænzəˌtɔɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Continuing for only a short time before ending or changing.",
+    "sentence": "It is only because our connection happens to be very transitory, and comes at a peculiarly mournful season, that I consent thus to render it so patient and compliant on my part.”"
+   },
+   {
+    "lemma": "unmolested",
+    "surface": "unmolested",
+    "ipa": "ˌənməˈɫɛstɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not touched, harmed, or bothered by anyone.",
+    "sentence": "I shall take up my abode in a religious house near Lisle—a nunnery you would call it; there I shall be quiet and unmolested."
+   },
+   {
+    "lemma": "tenet",
+    "surface": "tenets",
+    "ipa": "ˈtɛnət",
+    "partOfSpeech": "noun",
+    "meaning": "A belief or idea that guides a group or person.",
+    "sentence": "… best calculated to ensure the doing of all things decently and in order, I shall embrace the tenets of Rome and probably take the veil.”"
+   },
+   {
+    "lemma": "dissuade",
+    "surface": "dissuade",
+    "ipa": "dɪˈsweɪd",
+    "partOfSpeech": "verb",
+    "meaning": "To persuade someone not to do something.",
+    "sentence": "I neither expressed surprise at this resolution nor attempted to dissuade her from it."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 23",
+  "words": [
+   {
+    "lemma": "entice",
+    "surface": "enticed",
+    "ipa": "ɪnˈtaɪs",
+    "partOfSpeech": "verb",
+    "meaning": "To persuade someone to do something by making it seem appealing.",
+    "sentence": "… for ever; but in threading the flower and fruit parterres at the upper part of the enclosure, enticed there by the light the now rising moon cast on this more open quarter, my step is stayed—not by …"
+   },
+   {
+    "lemma": "flee",
+    "surface": "flee",
+    "ipa": "ˈfɫi",
+    "partOfSpeech": "verb",
+    "meaning": "To run away from danger or a bad place, usually in fear.",
+    "sentence": "I hear a nightingale warbling in a wood half a mile off; no moving form is visible, no coming step audible; but that perfume increases: I must flee."
+   },
+   {
+    "lemma": "eventide",
+    "surface": "eventide",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "The time toward evening, as daylight fades.",
+    "sentence": "But no—eventide is as pleasant to him as to me, and this antique garden as attractive; and he strolls on, now …"
+   },
+   {
+    "lemma": "pebbly",
+    "surface": "pebbly",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Strewn or covered with many small, rounded stones.",
+    "sentence": "I trode on an edging of turf that the crackle of the pebbly gravel might not betray me: he was standing among the beds at a yard or two distant from where I …"
+   },
+   {
+    "lemma": "roam",
+    "surface": "roamed",
+    "ipa": "ˈɹoʊm",
+    "partOfSpeech": "verb",
+    "meaning": "To move around freely without a fixed destination.",
+    "sentence": "The moth roamed away."
+   },
+   {
+    "lemma": "sheepishly",
+    "surface": "sheepishly",
+    "ipa": "ˈʃipɪʃɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows embarrassment or mild shame.",
+    "sentence": "I was sheepishly retreating also; but Mr. Rochester followed me, and when we reached the wicket, he said— “Turn …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 24",
+  "words": [
+   {
+    "lemma": "delude",
+    "surface": "deluding",
+    "ipa": "dɪˈɫud",
+    "partOfSpeech": "verb",
+    "meaning": "To lead someone to believe something that is not true.",
+    "sentence": "“I will make the world acknowledge you a beauty, too,” he went on, while I really became uneasy at the strain he had adopted, because I felt he was either deluding himself or trying to delude me."
+   },
+   {
+    "lemma": "ado",
+    "surface": "ado",
+    "ipa": "əˈdu",
+    "partOfSpeech": "noun",
+    "meaning": "A lot of activity or worry about something unimportant.",
+    "sentence": "… turn cool; and then you will be capricious; and then you will be stern, and I shall have much ado to please you: but when you get well used to me, you will perhaps like me again,—like me, I say, …"
+   },
+   {
+    "lemma": "eloquent",
+    "surface": "eloquent",
+    "ipa": "ˈɛɫəkwənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Able to express ideas clearly and powerfully.",
+    "sentence": "… triviality, and perhaps imbecility, coarseness, and ill-temper: but to the clear eye and eloquent tongue, to the soul made of fire, and the character that bends but does not break—at once …"
+   },
+   {
+    "lemma": "silken",
+    "surface": "silken",
+    "ipa": "ˈsɪɫkən",
+    "partOfSpeech": "adjective",
+    "meaning": "Made of silk or smooth and soft like silk.",
+    "sentence": "… seem to submit, and I like the sense of pliancy you impart; and while I am twining the soft, silken skein round my finger, it sends a thrill up my arm to my heart."
+   },
+   {
+    "lemma": "inexplicable",
+    "surface": "inexplicable",
+    "ipa": "ˌɪnəksˈpɫɪsəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Impossible to understand or explain.",
+    "sentence": "What does that inexplicable, that uncanny turn of countenance mean?”"
+   },
+   {
+    "lemma": "suitor",
+    "surface": "suitors",
+    "ipa": "ˈsutɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person seeking someone's love or marriage.",
+    "sentence": "However, had they been married, they would no doubt by their severity as husbands have made up for their softness as suitors; and so will you, I fear."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 25",
+  "words": [
+   {
+    "lemma": "ghostly",
+    "surface": "ghostly",
+    "ipa": "ˈɡoʊstɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Pale or strange in a way that seems connected with the dead.",
+    "sentence": "I shut the closet to conceal the strange, wraith-like apparel it contained; which, at this evening hour—nine o’clock—gave out certainly a most ghostly shimmer through the shadow of my apartment."
+   },
+   {
+    "lemma": "steadfastly",
+    "surface": "steadfastly",
+    "ipa": "ˈstɛdˌfæstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a firm way that does not weaken or change.",
+    "sentence": "… subsiding as night drew on, it seemed to augment its rush and deepen its roar: the trees blew steadfastly one way, never writhing round, and scarcely tossing back their boughs once in an hour; so …"
+   },
+   {
+    "lemma": "writhe",
+    "surface": "writhing",
+    "ipa": "ˈɹɪθ",
+    "partOfSpeech": "verb",
+    "meaning": "To twist your body repeatedly because of pain or strong distress.",
+    "sentence": "… it seemed to augment its rush and deepen its roar: the trees blew steadfastly one way, never writhing round, and scarcely tossing back their boughs once in an hour; so continuous was the strain …"
+   },
+   {
+    "lemma": "bough",
+    "surface": "boughs",
+    "ipa": "ˈbaʊ",
+    "partOfSpeech": "noun",
+    "meaning": "A thick branch growing from the main trunk of a tree.",
+    "sentence": "… roar: the trees blew steadfastly one way, never writhing round, and scarcely tossing back their boughs once in an hour; so continuous was the strain bending their branchy heads northward—the clouds …"
+   },
+   {
+    "lemma": "overhear",
+    "surface": "overheard",
+    "ipa": "ˈoʊvɝˈhiɹ",
+    "partOfSpeech": "verb",
+    "meaning": "To hear what others are saying without joining their conversation.",
+    "sentence": "or you have overheard the servants talk?"
+   },
+   {
+    "lemma": "hoarse",
+    "surface": "hoarse",
+    "ipa": "ˈhɔɹs",
+    "partOfSpeech": "adjective",
+    "meaning": "Sounding rough and low, often from shouting or illness.",
+    "sentence": "It struck twelve—I waited till the time-piece had concluded its silver chime, and the clock its hoarse, vibrating stroke, and then I proceeded."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 26",
+  "words": [
+   {
+    "lemma": "keenly",
+    "surface": "keenly",
+    "ipa": "ˈkinɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With strong interest, feeling, or awareness.",
+    "sentence": "He took me into the dining-room, surveyed me keenly all over, pronounced me “fair as a lily, and not only the pride of his life, but the desire of …"
+   },
+   {
+    "lemma": "footman",
+    "surface": "footman",
+    "ipa": "ˈfʊtmən",
+    "partOfSpeech": "noun",
+    "meaning": "A male servant who attended guests and helped in a large home.",
+    "sentence": "One of his lately hired servants, a footman, answered it."
+   },
+   {
+    "lemma": "earnestly",
+    "surface": "earnestly",
+    "ipa": "ˈɝnəstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very serious and sincere way.",
+    "sentence": "By Mr. Rochester they were not observed; he was earnestly looking at my face, from which the blood had, I daresay, momentarily fled: for I felt my forehead dewy, and my cheeks and lips cold."
+   },
+   {
+    "lemma": "dewy",
+    "surface": "dewy",
+    "ipa": "ˈdui",
+    "partOfSpeech": "adjective",
+    "meaning": "Wet with tiny drops of water, especially in the morning.",
+    "sentence": "By Mr. Rochester they were not observed; he was earnestly looking at my face, from which the blood had, I daresay, momentarily fled: for I felt my forehead dewy, and my cheeks and lips cold."
+   },
+   {
+    "lemma": "slay",
+    "surface": "slain",
+    "ipa": "ˈsɫeɪ",
+    "partOfSpeech": "verb",
+    "meaning": "To kill someone or something with force, especially in a battle.",
+    "sentence": "… old time-stained marble tomb, where a kneeling angel guarded the remains of Damer de Rochester, slain at Marston Moor in the time of the civil wars, and of Elizabeth, his wife."
+   },
+   {
+    "lemma": "thou",
+    "surface": "thou",
+    "ipa": "ˈðaʊ",
+    "partOfSpeech": "pronoun",
+    "meaning": "An old word for you, used when speaking to one person.",
+    "sentence": "… his hand was already stretched towards Mr. Rochester, as his lips unclosed to ask, “Wilt thou have this woman for thy wedded wife?”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 27",
+  "words": [
+   {
+    "lemma": "ruthless",
+    "surface": "ruthless",
+    "ipa": "ˈɹuθɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing no pity or care when pursuing what one wants.",
+    "sentence": "I rose up suddenly, terror-struck at the solitude which so ruthless a judge haunted,—at the silence which so awful a voice filled."
+   },
+   {
+    "lemma": "forsake",
+    "surface": "forsakes",
+    "ipa": "fɔɹˈseɪk",
+    "partOfSpeech": "verb",
+    "meaning": "Leave someone or something behind, especially when they need you.",
+    "sentence": "“Friends always forget those whom fortune forsakes,” I murmured, as I undrew the bolt and passed out."
+   },
+   {
+    "lemma": "outstretched",
+    "surface": "outstretched",
+    "ipa": "aʊtˈstɹɛtʃt",
+    "partOfSpeech": "adjective",
+    "meaning": "Stretched out fully, usually an arm or hand reaching toward someone.",
+    "sentence": "I fell, but not on to the ground: an outstretched arm caught me."
+   },
+   {
+    "lemma": "upbraid",
+    "surface": "upbraided",
+    "ipa": "ˈəpˌbɹeɪd",
+    "partOfSpeech": "verb",
+    "meaning": "Criticise or scold someone angrily for a fault or wrong they have committed.",
+    "sentence": "I would rather you had come and upbraided me with vehemence."
+   },
+   {
+    "lemma": "scoundrel",
+    "surface": "scoundrel",
+    "ipa": "ˈskaʊndɹəɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who behaves badly or dishonestly.",
+    "sentence": "“You know I am a scoundrel, Jane?”"
+   },
+   {
+    "lemma": "wistfully",
+    "surface": "wistfully",
+    "ipa": "ˈwɪstfəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows sadness for something desired or missed.",
+    "sentence": "ere long he inquired wistfully—wondering, I suppose, at my continued silence and tameness, the result rather of weakness than of will."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 28",
+  "words": [
+   {
+    "lemma": "unfounded",
+    "surface": "unfounded",
+    "ipa": "ənˈfaʊndɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not supported by facts or good reasons.",
+    "sentence": "Finding my apprehensions unfounded, however, and calmed by the deep silence that reigned as evening declined at nightfall, I took confidence."
+   },
+   {
+    "lemma": "nightfall",
+    "surface": "nightfall",
+    "ipa": "ˈnaɪtˌfɔɫ",
+    "partOfSpeech": "noun",
+    "meaning": "The time when night begins and daylight disappears.",
+    "sentence": "Finding my apprehensions unfounded, however, and calmed by the deep silence that reigned as evening declined at nightfall, I took confidence."
+   },
+   {
+    "lemma": "chasm",
+    "surface": "chasm",
+    "ipa": "ˈkæzəm",
+    "partOfSpeech": "noun",
+    "meaning": "A very deep, steep-sided opening in the ground or rock.",
+    "sentence": "I looked at the sky; it was pure: a kindly star twinkled just above the chasm ridge."
+   },
+   {
+    "lemma": "propitious",
+    "surface": "propitious",
+    "ipa": "pɹəˈpɪʃəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Suggesting that circumstances are likely to bring success or good fortune.",
+    "sentence": "The dew fell, but with propitious softness; no breeze whispered."
+   },
+   {
+    "lemma": "blissful",
+    "surface": "blissful",
+    "ipa": "ˈbɫɪsfəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Filled with perfect happiness and peace.",
+    "sentence": "My rest might have been blissful enough, only a sad heart broke it."
+   },
+   {
+    "lemma": "bemoan",
+    "surface": "bemoaned",
+    "ipa": "bɪˈmoʊn",
+    "partOfSpeech": "verb",
+    "meaning": "To express sorrow or dissatisfaction about something.",
+    "sentence": "It trembled for Mr. Rochester and his doom; it bemoaned him with bitter pity; it demanded him with ceaseless longing; and, impotent as a bird with both …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 29",
+  "words": [
+   {
+    "lemma": "benefactor",
+    "surface": "benefactors",
+    "ipa": "ˈbɛnəˌfæktɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who gives money or help to others.",
+    "sentence": "I felt ashamed to appear before my benefactors so clad."
+   },
+   {
+    "lemma": "relent",
+    "surface": "relent",
+    "ipa": "ɹɪˈɫɛnt",
+    "partOfSpeech": "verb",
+    "meaning": "To become less severe or give in after refusing.",
+    "sentence": "Hannah had been cold and stiff, indeed, at the first: latterly she had begun to relent a little; and when she saw me come in tidy and well-dressed, she even smiled."
+   },
+   {
+    "lemma": "bluntly",
+    "surface": "bluntly",
+    "ipa": "ˈbɫəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a direct way that may seem rude or harsh.",
+    "sentence": "Turning to me, as she took some loaves from the oven, she asked bluntly— “Did you ever go a-begging afore you came here?”"
+   },
+   {
+    "lemma": "impostor",
+    "surface": "impostor",
+    "ipa": "ˌɪmˈpɔstɝ",
+    "partOfSpeech": "noun",
+    "meaning": "Someone who deceives others by claiming to be somebody else.",
+    "sentence": "… I’ll tell you why—not so much because you refused to give me shelter, or regarded me as an impostor, as because you just now made it a species of reproach that I had no ‘brass’ and no house."
+   },
+   {
+    "lemma": "gentry",
+    "surface": "gentry",
+    "ipa": "ˈdʒɛntɹi",
+    "partOfSpeech": "noun",
+    "meaning": "People of high social rank, especially those who own land.",
+    "sentence": "But she could remember Bill Oliver’s father a journeyman needlemaker; and th’ Rivers wor gentry i’ th’ owd days o’ th’ Henrys, as onybody might see by looking into th’ registers i’ Morton …"
+   },
+   {
+    "lemma": "mutely",
+    "surface": "mutely",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Without saying anything, in silence.",
+    "sentence": "Mr. St. John—sitting as still as one of the dusty pictures on the walls, keeping his eyes fixed on the page he perused, and his lips mutely sealed—was easy enough to examine."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 30",
+  "words": [
+   {
+    "lemma": "dwelling",
+    "surface": "dwelling",
+    "ipa": "ˈdwɛɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A house, flat or other place where people live.",
+    "sentence": "They clung to the purple moors behind and around their dwelling—to the hollow vale into which the pebbly bridle-path leading from their gate descended, and …"
+   },
+   {
+    "lemma": "vale",
+    "surface": "vale",
+    "ipa": "ˈveɪɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A low stretch of land between hills.",
+    "sentence": "They clung to the purple moors behind and around their dwelling—to the hollow vale into which the pebbly bridle-path leading from their gate descended, and which wound between …"
+   },
+   {
+    "lemma": "locality",
+    "surface": "locality",
+    "ipa": "ɫoʊˈkæɫəti",
+    "partOfSpeech": "noun",
+    "meaning": "A small area and the places and people close to it.",
+    "sentence": "I saw the fascination of the locality."
+   },
+   {
+    "lemma": "dell",
+    "surface": "dell",
+    "ipa": "ˈdɛɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A small, quiet valley with trees growing in it.",
+    "sentence": "… my eye feasted on the outline of swell and sweep—on the wild colouring communicated to ridge and dell by moss, by heath-bell, by flower-sprinkled turf, by brilliant bracken, and mellow granite crag."
+   },
+   {
+    "lemma": "affluence",
+    "surface": "affluence",
+    "ipa": "ˈæfɫuəns",
+    "partOfSpeech": "noun",
+    "meaning": "A state of having a great deal of money and comfort.",
+    "sentence": "In her animal spirits there was an affluence of life and certainty of flow, such as excited my wonder, while it baffled my comprehension."
+   },
+   {
+    "lemma": "vivacity",
+    "surface": "vivacity",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Lively, sparkling energy and high spirits in a person.",
+    "sentence": "I could talk a while when the evening commenced, but the first gush of vivacity and fluency gone, I was fain to sit on a stool at Diana’s feet, to rest my head on her knee, …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 31",
+  "words": [
+   {
+    "lemma": "intractable",
+    "surface": "intractable",
+    "ipa": "ˌɪnˈtɹæktəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Very hard to manage, solve, or persuade.",
+    "sentence": "Some of them are unmannered, rough, intractable, as well as ignorant; but others are docile, have a wish to learn, and evince a disposition that pleases me."
+   },
+   {
+    "lemma": "scion",
+    "surface": "scions",
+    "ipa": "ˈsaɪən",
+    "partOfSpeech": "noun",
+    "meaning": "A young member of a rich or important family.",
+    "sentence": "I must not forget that these coarsely-clad little peasants are of flesh and blood as good as the scions of gentlest genealogy; and that the germs of native excellence, refinement, intelligence, kind …"
+   },
+   {
+    "lemma": "homage",
+    "surface": "homage",
+    "ipa": "ˈɑmədʒ",
+    "partOfSpeech": "noun",
+    "meaning": "Public respect shown to someone, often by imitating their work.",
+    "sentence": "I shall never more know the sweet homage given to beauty, youth, and grace—for never to any one else shall I seem to possess these charms."
+   },
+   {
+    "lemma": "displeasure",
+    "surface": "displeasure",
+    "ipa": "dɪsˈpɫɛʒɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling that something is wrong or has upset you.",
+    "sentence": "… and St. John himself leant upon it with folded arms; his brow knit, his gaze, grave almost to displeasure, fixed on me."
+   },
+   {
+    "lemma": "commodious",
+    "surface": "commodious",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Spacious enough to move around in comfortably.",
+    "sentence": "They are, in truth, scanty enough; but—” I interrupted— “My cottage is clean and weather-proof; my furniture sufficient and commodious."
+   },
+   {
+    "lemma": "despondent",
+    "surface": "despondent",
+    "ipa": "dɪˈspɑndənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very unhappy and without hope about what may happen.",
+    "sentence": "All I see has made me thankful, not despondent."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 32",
+  "words": [
+   {
+    "lemma": "amazement",
+    "surface": "amazement",
+    "ipa": "əˈmeɪzmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A strong feeling of surprise, often mixed with wonder.",
+    "sentence": "Their amazement at me, my language, my rules, and ways, once subsided, I found some of these heavy-looking, gaping rustics wake up into sharp-witted girls enough."
+   },
+   {
+    "lemma": "desirous",
+    "surface": "desirous",
+    "ipa": "dɪˈzaɪɹəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Wanting something very much.",
+    "sentence": "I found estimable characters amongst them—characters desirous of information and disposed for improvement—with whom I passed many a pleasant evening hour in their own homes."
+   },
+   {
+    "lemma": "deferential",
+    "surface": "deferential",
+    "ipa": "ˌdɛfɝˈɛnʃəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing polite respect toward someone seen as more important.",
+    "sentence": "… them; because, while it elevated them in their own eyes, it made them emulous to merit the deferential treatment they received."
+   },
+   {
+    "lemma": "hastily",
+    "surface": "hastily",
+    "ipa": "ˈheɪstəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Quickly and without taking enough care.",
+    "sentence": "… child; a pensive cloud would soften her radiant vivacity; she would withdraw her hand hastily from his, and turn in transient petulance from his aspect, at once so heroic and so …"
+   },
+   {
+    "lemma": "petulance",
+    "surface": "petulance",
+    "ipa": "ˈpɛtʃəɫəns",
+    "partOfSpeech": "noun",
+    "meaning": "A sulky, touchy mood expressed in childish impatience or irritation.",
+    "sentence": "… her radiant vivacity; she would withdraw her hand hastily from his, and turn in transient petulance from his aspect, at once so heroic and so martyr-like."
+   },
+   {
+    "lemma": "coquettish",
+    "surface": "coquettish",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Behaving in a teasing, flirtatious way to attract attention.",
+    "sentence": "I had learnt her whole character, which was without mystery or disguise: she was coquettish but not heartless; exacting, but not worthlessly selfish."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 33",
+  "words": [
+   {
+    "lemma": "consternation",
+    "surface": "consternation",
+    "ipa": "ˌkɑnstɝˈneɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of shock and worry about something unexpected.",
+    "sentence": "I was almost in consternation, so little had I expected any guest from the blocked-up vale that night."
+   },
+   {
+    "lemma": "recklessly",
+    "surface": "recklessly",
+    "ipa": "ˈɹɛkɫəsɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that ignores danger or possible harm.",
+    "sentence": "… Mary would come and live with you: it is too bad that you should be quite alone; and you are recklessly rash about your own health.”"
+   },
+   {
+    "lemma": "perusal",
+    "surface": "perusal",
+    "ipa": "pɝˈuzəɫ",
+    "partOfSpeech": "noun",
+    "meaning": "A close, careful reading or examination of a text or document.",
+    "sentence": "So I snuffed the candle and resumed the perusal of “Marmion.”"
+   },
+   {
+    "lemma": "hackneyed",
+    "surface": "hackneyed",
+    "ipa": "ˈhæknid",
+    "partOfSpeech": "adjective",
+    "meaning": "Used so often that it no longer seems interesting or original.",
+    "sentence": "Before commencing, it is but fair to warn you that the story will sound somewhat hackneyed in your ears; but stale details often regain a degree of freshness when they pass through new lips."
+   },
+   {
+    "lemma": "vestige",
+    "surface": "vestige",
+    "ipa": "ˈvɛstɪdʒ",
+    "partOfSpeech": "noun",
+    "meaning": "A small part left from something that has mostly disappeared.",
+    "sentence": "She had left Thornfield Hall in the night; every research after her course had been vain: the country had been scoured far and wide; no vestige of information could be gathered respecting her."
+   },
+   {
+    "lemma": "fraudulent",
+    "surface": "fraudulent",
+    "ipa": "ˈfɹɔdʒəɫənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Intended to cheat people, usually in order to gain money.",
+    "sentence": "“I am ignorant of all concerning Mr. Rochester: the letter never mentions him but to narrate the fraudulent and illegal attempt I have adverted to."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 34",
+  "words": [
+   {
+    "lemma": "peasantry",
+    "surface": "peasantry",
+    "ipa": "ˈpɛzəntɹi",
+    "partOfSpeech": "noun",
+    "meaning": "The group of poor people who farmed the land in earlier times.",
+    "sentence": "… modest, and well-informed young women as could be found in the ranks of the British peasantry."
+   },
+   {
+    "lemma": "uninitiated",
+    "surface": "uninitiated",
+    "ipa": "ˌəniˈnɪʃiˌeɪtɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not having learned the knowledge or practices of a group or subject.",
+    "sentence": "… solemnising of other culinary rites, as words can convey but an inadequate notion of to the uninitiated like you."
+   },
+   {
+    "lemma": "endearment",
+    "surface": "endearments",
+    "ipa": "ɪnˈdɪɹmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A loving word or phrase used when speaking to someone.",
+    "sentence": "“It is all very well for the present,” said he; “but seriously, I trust that when the first flush of vivacity is over, you will look a little higher than domestic endearments and household joys.”"
+   },
+   {
+    "lemma": "slothful",
+    "surface": "slothful",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Avoiding effort or work, often through settled habit.",
+    "sentence": "“No, Jane, no: this world is not the scene of fruition; do not attempt to make it so: nor of rest; do not turn slothful.”"
+   },
+   {
+    "lemma": "jovial",
+    "surface": "jovial",
+    "ipa": "ˈdʒoʊviəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Happy and friendly, especially in a lively social way.",
+    "sentence": "Happy at Moor House I was, and hard I worked; and so did Hannah: she was charmed to see how jovial I could be amidst the bustle of a house turned topsy-turvy—how I could brush, and dust, and …"
+   },
+   {
+    "lemma": "scrupulously",
+    "surface": "scrupulously",
+    "ipa": "ˈskɹupjəɫəsɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very careful and honest way.",
+    "sentence": "“Not at all; he had, on the contrary, remarked that I had scrupulously respected every association: he feared, indeed, I must have bestowed more thought on the matter than it was worth."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 35",
+  "words": [
+   {
+    "lemma": "implacable",
+    "surface": "implacable",
+    "ipa": "ˌɪmˈpɫækəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Impossible to satisfy, soften, or persuade to stop opposing someone.",
+    "sentence": "He deferred his departure a whole week, and during that time he made me feel what severe punishment a good yet stern, a conscientious yet implacable man can inflict on one who has offended him."
+   },
+   {
+    "lemma": "overt",
+    "surface": "overt",
+    "ipa": "ˈoʊvɝt",
+    "partOfSpeech": "adjective",
+    "meaning": "Done or shown openly, rather than hidden or indirect.",
+    "sentence": "Without one overt act of hostility, one upbraiding word, he contrived to impress me momently with the conviction that I was put beyond the pale of his favour."
+   },
+   {
+    "lemma": "vengeance",
+    "surface": "vengeance",
+    "ipa": "ˈvɛndʒəns",
+    "partOfSpeech": "noun",
+    "meaning": "Harm done to someone in return for the wrong they did.",
+    "sentence": "Both by nature and principle, he was superior to the mean gratification of vengeance: he had forgiven me for saying I scorned him and his love, but he had not forgotten the words; …"
+   },
+   {
+    "lemma": "philanthropy",
+    "surface": "philanthropy",
+    "ipa": "fɪˈɫænθɹəpi",
+    "partOfSpeech": "noun",
+    "meaning": "The practice of giving money or help to improve people's lives.",
+    "sentence": "… as I am your kinswoman, I should desire somewhat more of affection than that sort of general philanthropy you extend to mere strangers.”"
+   },
+   {
+    "lemma": "allude",
+    "surface": "alluding",
+    "ipa": "əˈɫud",
+    "partOfSpeech": "verb",
+    "meaning": "To mention something without naming it directly.",
+    "sentence": "I proved it to you in such terms as, I should have thought, would have prevented your ever again alluding to the plan."
+   },
+   {
+    "lemma": "conceited",
+    "surface": "conceited",
+    "ipa": "kənˈsitəd",
+    "partOfSpeech": "adjective",
+    "meaning": "Thinking too highly of yourself and your abilities.",
+    "sentence": "You are not really shocked: for, with your superior mind, you cannot be either so dull or so conceited as to misunderstand my meaning."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 36",
+  "words": [
+   {
+    "lemma": "aghast",
+    "surface": "aghast",
+    "ipa": "əˈɡæst",
+    "partOfSpeech": "adjective",
+    "meaning": "Filled with sudden horror or shock.",
+    "sentence": "… and loosed its bands—it had wakened it out of its sleep, whence it sprang trembling, listening, aghast; then vibrated thrice a cry on my startled ear, and in my quaking heart and through my spirit, …"
+   },
+   {
+    "lemma": "acquiesce",
+    "surface": "acquiesced",
+    "ipa": "ˌækwiˈɛs",
+    "partOfSpeech": "verb",
+    "meaning": "To accept something without arguing, even when you do not want to.",
+    "sentence": "… explained to them that I could not now be explicit about my plans, they kindly and wisely acquiesced in the silence with which I pursued them, according to me the privilege of free action I …"
+   },
+   {
+    "lemma": "verdant",
+    "surface": "verdant",
+    "ipa": "ˈvɝdənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Covered with fresh, healthy green plants or grass.",
+    "sentence": "… of scenery whose green hedges and large fields and low pastoral hills (how mild of feature and verdant of hue compared with the stern North-Midland moors of Morton!)"
+   },
+   {
+    "lemma": "revengeful",
+    "surface": "revengeful",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Wanting to hurt someone in return for a wrong they did.",
+    "sentence": "… stile before me—the very fields through which I had hurried, blind, deaf, distracted with a revengeful fury tracking and scourging me, on the morning I fled from Thornfield: ere I well knew what …"
+   },
+   {
+    "lemma": "nobly",
+    "surface": "nobly",
+    "ipa": "ˈnɑbɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a brave, generous, or morally good way.",
+    "sentence": "… view of it shall be in front,” I determined, “where its bold battlements will strike the eye nobly at once, and where I can single out my master’s very window: perhaps he will be standing at …"
+   },
+   {
+    "lemma": "affectation",
+    "surface": "affectation",
+    "ipa": "ˌæfɛkˈteɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A manner or habit put on to impress others, seeming unnatural and insincere.",
+    "sentence": "“What affectation of diffidence was this at first?”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 37",
+  "words": [
+   {
+    "lemma": "interweave",
+    "surface": "interwoven",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To combine things so they become closely connected or inseparable.",
+    "sentence": "There was none: all was interwoven stem, columnar trunk, dense summer foliage—no opening anywhere."
+   },
+   {
+    "lemma": "dank",
+    "surface": "dank",
+    "ipa": "ˈdæŋk",
+    "partOfSpeech": "adjective",
+    "meaning": "Damp, cold, and often unpleasant, especially in a dark place.",
+    "sentence": "… I beheld a railing, then the house—scarce, by this dim light, distinguishable from the trees; so dank and green were its decaying walls."
+   },
+   {
+    "lemma": "ferocity",
+    "surface": "ferocity",
+    "ipa": "fɝˈɑsəti",
+    "partOfSpeech": "noun",
+    "meaning": "Wild and violent force or intensity.",
+    "sentence": "And, reader, do you think I feared him in his blind ferocity?"
+   },
+   {
+    "lemma": "sternly",
+    "surface": "sternly",
+    "ipa": "ˈstɝnɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious, firm way that shows little kindness.",
+    "sentence": "A soft hope blent with my sorrow that soon I should dare to drop a kiss on that brow of rock, and on those lips so sternly sealed beneath it: but not yet."
+   },
+   {
+    "lemma": "inadvertently",
+    "surface": "inadvertently",
+    "ipa": "ˌɪnædˈvɝtəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without intending to do so.",
+    "sentence": "His old dog, Pilot, lay on one side, removed out of the way, and coiled up as if afraid of being inadvertently trodden upon."
+   },
+   {
+    "lemma": "frenzy",
+    "surface": "frenzy",
+    "ipa": "ˈfɹɛnzi",
+    "partOfSpeech": "noun",
+    "meaning": "A state of great excitement or activity without control.",
+    "sentence": "“No delusion—no madness: your mind, sir, is too strong for delusion, your health too sound for frenzy.”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 38: Conclusion",
+  "words": [
+   {
+    "lemma": "wordy",
+    "surface": "wordy",
+    "ipa": "ˈwɝdi",
+    "partOfSpeech": "adjective",
+    "meaning": "Using more words than needed to express an idea.",
+    "sentence": "… having one’s ears pierced by some shrill ejaculation, and subsequently stunned by a torrent of wordy wonderment."
+   },
+   {
+    "lemma": "wonderment",
+    "surface": "wonderment",
+    "ipa": "ˈwəndɝmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of amazed pleasure or surprise.",
+    "sentence": "… one’s ears pierced by some shrill ejaculation, and subsequently stunned by a torrent of wordy wonderment."
+   },
+   {
+    "lemma": "unreservedly",
+    "surface": "unreservedly",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "In a completely open and wholehearted way.",
+    "sentence": "Diana and Mary approved the step unreservedly."
+   },
+   {
+    "lemma": "earthly",
+    "surface": "earthly",
+    "ipa": "ˈɝθɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Relating to life on Earth rather than heaven or the spirit world.",
+    "sentence": "He has maintained a regular, though not frequent, correspondence ever since: he hopes I am happy, and trusts I am not of those who live without God in the world, and only mind earthly things."
+   },
+   {
+    "lemma": "impracticable",
+    "surface": "impracticable",
+    "ipa": "ˌɪmˈpɹæktɪkəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Impossible or too difficult to put into practice.",
+    "sentence": "I meant to become her governess once more, but I soon found this impracticable; my time and cares were now required by another—my husband needed them all."
+   },
+   {
+    "lemma": "supremely",
+    "surface": "supremely",
+    "ipa": "suˈpɹiməɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "To an extremely high degree.",
+    "sentence": "I hold myself supremely blest—blest beyond what language can express; because I am my husband’s life as fully as he is mine."
+   }
+  ]
+ }
+]

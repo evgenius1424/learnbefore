@@ -26,9 +26,12 @@ export function Welcome({ add }: { add: () => void }) {
         <p className="welcome-lede">
           Add a book in English, German, or Russian. Before each chapter, meet the few words that might stop you. Then go back to the book.
         </p>
-        <button className="primary large" onClick={add}>
-          Add a book
-        </button>
+        <div className="welcome-actions">
+          <button className="primary large" onClick={add}>
+            Add a book
+          </button>
+          <a href="/books">See the words in a classic</a>
+        </div>
       </div>
 
       <div className="welcome-sample">
