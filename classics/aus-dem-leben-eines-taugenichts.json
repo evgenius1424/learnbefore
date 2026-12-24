@@ -1,0 +1,877 @@
+[
+ {
+  "name": "Erstes Kapitel",
+  "words": [
+   {
+    "lemma": "tröpfeln",
+    "surface": "tröpfelte",
+    "ipa": "ˈtʁœpfl̩n",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas fällt langsam und in kleinen Tropfen.",
+    "sentence": "Das Rad an meines Vaters Mühle brauste und rauschte schon wieder recht lustig, der Schnee tröpfelte emsig vom Dache, die Sperlinge zwitscherten und tummelten sich dazwischen; ich saß auf der …"
+   },
+   {
+    "lemma": "emsig",
+    "surface": "emsig",
+    "ipa": "ˈɛmzɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit viel Fleiß und Eifer bei einer Arbeit sein.",
+    "sentence": "… Rad an meines Vaters Mühle brauste und rauschte schon wieder recht lustig, der Schnee tröpfelte emsig vom Dache, die Sperlinge zwitscherten und tummelten sich dazwischen; ich saß auf der Türschwelle …"
+   },
+   {
+    "lemma": "Tagesanbruch",
+    "surface": "Tagesanbruch",
+    "article": "der",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Die Zeit, in der es am Morgen hell wird.",
+    "sentence": "Da trat der Vater aus dem Hause; er hatte schon seit Tagesanbruch in der Mühle rumort und die Schlafmütze schief auf dem Kopfe, der sagte zu mir: »Du …"
+   },
+   {
+    "lemma": "rumoren",
+    "surface": "rumort",
+    "ipa": "ʁuˈmoːʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas macht leise, tiefe Geräusche, oft über längere Zeit.",
+    "sentence": "Da trat der Vater aus dem Hause; er hatte schon seit Tagesanbruch in der Mühle rumort und die Schlafmütze schief auf dem Kopfe, der sagte zu mir: »Du Taugenichts! da sonnst du dich …"
+   },
+   {
+    "lemma": "Taugenichts",
+    "surface": "Taugenichts",
+    "article": "der",
+    "ipa": "ˈtaʊ̯ɡənɪçts",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Mensch, der nichts leistet und sich um nichts kümmert.",
+    "sentence": "… in der Mühle rumort und die Schlafmütze schief auf dem Kopfe, der sagte zu mir: »Du Taugenichts! da sonnst du dich schon wieder und dehnst und reckst dir die Knochen müde und läßt mich alle …"
+   },
+   {
+    "lemma": "recken",
+    "surface": "reckst",
+    "ipa": "ˈʁɛkən",
+    "partOfSpeech": "verb",
+    "meaning": "Arme, Beine oder den Körper weit und kräftig strecken.",
+    "sentence": "… auf dem Kopfe, der sagte zu mir: »Du Taugenichts! da sonnst du dich schon wieder und dehnst und reckst dir die Knochen müde und läßt mich alle Arbeit allein tun."
+   },
+   {
+    "lemma": "schlendern",
+    "surface": "schlenderte",
+    "ipa": "ˈʃlɛndɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Langsam und ohne Eile gehen.",
+    "sentence": "… spielte, von der Wand, mein Vater gab mir noch einige Groschen Geld mit auf den Weg, und so schlenderte ich durch das lange Dorf hinaus."
+   },
+   {
+    "lemma": "heimlich",
+    "surface": "heimliche",
+    "ipa": "ˈhaɪ̯mlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So getan, dass andere nichts davon bemerken.",
+    "sentence": "Ich hatte recht meine heimliche Freude, als ich da alle meine alten Bekannten und Kameraden rechts und links, wie gestern und …"
+   },
+   {
+    "lemma": "immerdar",
+    "surface": "immerdar",
+    "ipa": "ˈɪmɐˌdaːɐ̯",
+    "partOfSpeech": "adverb",
+    "meaning": "Ohne Ende und für immer.",
+    "sentence": "… da alle meine alten Bekannten und Kameraden rechts und links, wie gestern und vorgestern und immerdar, zur Arbeit hinausziehen, graben und pflügen sah, während ich so in die freie Welt …"
+   },
+   {
+    "lemma": "Gemüt",
+    "surface": "Gemüte",
+    "article": "das",
+    "ipa": "ɡəˈmyːt",
+    "partOfSpeech": "noun",
+    "meaning": "Die Art, wie jemand fühlt und innerlich auf die Welt reagiert.",
+    "sentence": "Mir war es wie ein ewiger Sonntag im Gemüte."
+   }
+  ]
+ },
+ {
+  "name": "Zweites Kapitel",
+  "words": [
+   {
+    "lemma": "verborgen",
+    "surface": "verborgensten",
+    "ipa": "fɛɐ̯ˈbɔʁɡn̩",
+    "partOfSpeech": "adjective",
+    "meaning": "So versteckt, dass andere es nicht leicht finden oder bemerken.",
+    "sentence": "… das durch eine Lücke in der Mauer des Schloßgartens hindurch an den schattigsten und verborgensten Teil des letzteren stieß."
+   },
+   {
+    "lemma": "ungeheuer",
+    "surface": "ungeheuren",
+    "ipa": "ˈʊnɡəˌhɔɪ̯ɐ",
+    "partOfSpeech": "adjective",
+    "meaning": "So groß oder stark, dass es kaum zu glauben ist.",
+    "sentence": "Als ich in die Kanzlei trat, wo es noch gar nicht recht Tag war, sah der Amtmann hinter einem ungeheuren Tintenfasse und Stößen von Papier und Büchern und einer ansehnlichen Perücke, wie die Eule aus …"
+   },
+   {
+    "lemma": "gnädig",
+    "surface": "gnädige",
+    "ipa": "ˈɡnɛːdɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand behandelt andere freundlich und bestraft sie nicht streng.",
+    "sentence": "Da ich das bejahte, versetzte er: »Na, die gnädige Herrschaft hat Ihm, in Betrachtung Seiner guten Aufführung und besonderen Meriten, die ledige Einnehmerstelle zugedacht.«"
+   },
+   {
+    "lemma": "Manier",
+    "surface": "Manieren",
+    "article": "die",
+    "ipa": "maˈniːr",
+    "partOfSpeech": "noun",
+    "meaning": "Die besondere Art, wie jemand etwas tut oder sich verhält.",
+    "sentence": "– Ich überdachte in der Geschwindigkeit für mich meine bisherige Aufführung und Manieren, und ich mußte gestehen, ich fand am Ende selber, daß der Amtmann recht hatte."
+   },
+   {
+    "lemma": "sogleich",
+    "surface": "sogleich",
+    "ipa": "zoˈɡlaɪ̯ç",
+    "partOfSpeech": "adverb",
+    "meaning": "Ohne Zeit zu verlieren oder erst später.",
+    "sentence": "Ich bezog nun sogleich meine neue Wohnung und war in kurzer Zeit eingerichtet."
+   },
+   {
+    "lemma": "prächtig",
+    "surface": "prächtigen",
+    "ipa": "ˈpʁɛçtɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Sehr schön, groß oder eindrucksvoll.",
+    "sentence": "… gefunden, die der selige Einnehmer seinem Nachfolger hinterlassen, unter andern einen prächtigen roten Schlafrock mit gelben Punkten, grüne Pantoffeln, eine Schlafmütze und einige Pfeifen mit …"
+   },
+   {
+    "lemma": "Lebtag",
+    "surface": "Lebtag",
+    "article": "der",
+    "ipa": "ˈleːpˌtaːk",
+    "partOfSpeech": "noun",
+    "meaning": "Die gesamte Zeit, die jemand lebt.",
+    "sentence": "Ich wünschte nur immer, daß auch einmal ein paar Leute aus meinem Dorfe, die immer sagten, aus mir würde mein Lebtag nichts, hier vorüberkommen und mich so sehen möchten."
+   },
+   {
+    "lemma": "vornehm",
+    "surface": "vornehmere",
+    "ipa": "ˈfoːɐ̯ˌneːm",
+    "partOfSpeech": "adjective",
+    "meaning": "Elegant und mit feinen Umgangsformen, oft mit hohem gesellschaftlichem Ansehen.",
+    "sentence": "So saß ich denn da und dachte mir mancherlei hin und her, wie aller Anfang schwer ist, wie das vornehmere Leben doch eigentlich recht bequem sei, und faßte heimlich den Entschluß, nunmehr alles Reisen …"
+   },
+   {
+    "lemma": "Entschluss",
+    "surface": "Entschluß",
+    "article": "der",
+    "ipa": "ɛntˈʃlʊs",
+    "partOfSpeech": "noun",
+    "meaning": "Eine klare Wahl, nach der jemand handeln will.",
+    "sentence": "… schwer ist, wie das vornehmere Leben doch eigentlich recht bequem sei, und faßte heimlich den Entschluß, nunmehr alles Reisen zu lassen, auch Geld zu sparen wie die andern und es mit der Zeit gewiß …"
+   },
+   {
+    "lemma": "nunmehr",
+    "surface": "nunmehr",
+    "ipa": "ˈnuːnˌmeːɐ̯",
+    "partOfSpeech": "adverb",
+    "meaning": "Ab diesem Zeitpunkt gilt etwas oder geschieht etwas.",
+    "sentence": "… wie das vornehmere Leben doch eigentlich recht bequem sei, und faßte heimlich den Entschluß, nunmehr alles Reisen zu lassen, auch Geld zu sparen wie die andern und es mit der Zeit gewiß zu etwas …"
+   }
+  ]
+ },
+ {
+  "name": "Drittes Kapitel",
+  "words": [
+   {
+    "lemma": "besinnen",
+    "surface": "besann",
+    "ipa": "ˌbəˈzɪnən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemand denkt nach und erkennt, was wichtig oder richtig ist.",
+    "sentence": "– Der Bauer blieb stehen, sah mich an, besann sich dann mit weit vorgeschobener Unterlippe und sah mich wieder an."
+   },
+   {
+    "lemma": "wacker",
+    "surface": "wacker",
+    "ipa": "ˈvakəʁ",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand bleibt trotz Gefahr oder Schwierigkeiten mutig und standhaft.",
+    "sentence": "Ich sagte noch einmal: »Nach Italien, wo die Pomeranzen wachsen.« – »Ach, was gehn mich Seine Pomeranzen an!« sagte der Bauer da und schritt wacker wieder weiter."
+   },
+   {
+    "lemma": "stattlich",
+    "surface": "stattlich",
+    "ipa": "ˈʃtatlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas wirkt groß, kräftig oder besonders beeindruckend.",
+    "sentence": "Ich hätte dem Manne mehr Konduite zugetraut, denn er sah recht stattlich aus."
+   },
+   {
+    "lemma": "ungemein",
+    "surface": "ungemeiner",
+    "ipa": "ˈʊnɡəˌmaɪ̯n",
+    "partOfSpeech": "adverb",
+    "meaning": "In einem sehr hohen Maß oder stärker als gewöhnlich.",
+    "sentence": "… so wachsen einem die Rosinen ins Maul, und wenn einen die Tarantel beißt, so tanzt man mit ungemeiner Gelenkigkeit, wenn man auch sonst nicht tanzen gelernt hat.« – »Nein, nach Italien, nach …"
+   },
+   {
+    "lemma": "Wipfel",
+    "surface": "Wipfeln",
+    "article": "der",
+    "ipa": "ˈvɪpfəl",
+    "partOfSpeech": "noun",
+    "meaning": "Der oberste Teil eines Baumes mit seinen Zweigen.",
+    "sentence": "… der Straße einen sehr schönen Baumgarten, wo die Morgensonne so lustig zwischen den Stämmen und Wipfeln hindurchschimmerte, daß es aussah, als wäre der Rasen mit goldenen Teppichen belegt."
+   },
+   {
+    "lemma": "behaglich",
+    "surface": "behaglich",
+    "ipa": "bəˈhaːklɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So fühlt man sich, wenn man warm und bequem sitzt oder liegt.",
+    "sentence": "Da ich keinen Menschen erblickte, stieg ich über den niedrigen Gartenzaun und legte mich recht behaglich unter einen Apfelbaum ins Gras, denn von dem gestrigen Nachtlager auf dem Baume taten mir noch …"
+   },
+   {
+    "lemma": "Einsamkeit",
+    "surface": "Einsamkeit",
+    "article": "die",
+    "ipa": "ˈaɪ̯n.za(ː)mˌkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Der schmerzhafte Zustand, ohne Nähe oder Gesellschaft zu sein.",
+    "sentence": "… und freundlich, sie hielt mich an der Hand und ging mit mir und sang in einem fort in dieser Einsamkeit das schöne Lied, das sie damals immer frühmorgens am offenen Fenster zur Gitarre gesungen hat, …"
+   },
+   {
+    "lemma": "frühmorgens",
+    "surface": "frühmorgens",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Zu einer frühen Zeit am Morgen, oft bevor andere aufstehen.",
+    "sentence": "… mit mir und sang in einem fort in dieser Einsamkeit das schöne Lied, das sie damals immer frühmorgens am offenen Fenster zur Gitarre gesungen hat, und ich sah dabei ihr Bild in dem stillen …"
+   },
+   {
+    "lemma": "sonderbar",
+    "surface": "sonderbaren",
+    "ipa": "ˈzɔndəʁˌbaːʁ",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas wirkt ungewöhnlich und lässt einen staunen oder zweifeln.",
+    "sentence": "… hat, und ich sah dabei ihr Bild in dem stillen Weiher, noch viel tausendmal schöner, aber mit sonderbaren großen Augen, die mich so starr ansahen, daß ich mich beinah gefürchtet hätte."
+   },
+   {
+    "lemma": "bleich",
+    "surface": "bleich",
+    "ipa": "blaɪ̯ç",
+    "partOfSpeech": "adjective",
+    "meaning": "Ein Gesicht hat wenig Farbe, oft weil jemand krank oder erschrocken ist.",
+    "sentence": "… zu gehen und zu brausen, der Weiher wurde dunkel und kräuselte sich, die schöne Frau wurde ganz bleich, und ihre Schleier wurden immer länger und länger und flatterten entsetzlich in langen Spitzen, …"
+   }
+  ]
+ },
+ {
+  "name": "Viertes Kapitel",
+  "words": [
+   {
+    "lemma": "flimmern",
+    "surface": "flimmerte",
+    "ipa": "ˈflɪmɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Mit wechselndem, schwachem Licht leuchten oder vor den Augen verschwimmen.",
+    "sentence": "Rechts und links flogen Dörfer, Städte und Weingärten vorbei, daß es einem vor den Augen flimmerte; hinter mir die beiden Maler im Wagen, vor mir vier Pferde mit einem prächtigen Postillion, …"
+   },
+   {
+    "lemma": "geschwind",
+    "surface": "geschwind",
+    "ipa": "ɡəˈʃvɪnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Bewegt sich oder geschieht in kurzer Zeit.",
+    "sentence": "Er holte daher geschwind andere aus seinem Mantelsack hervor, und ich mußte einen ganz neuen schönen Frack und Weste …"
+   },
+   {
+    "lemma": "Zügel",
+    "surface": "Zügel",
+    "article": "der",
+    "ipa": "ˈt͡syːɡəl",
+    "partOfSpeech": "noun",
+    "meaning": "Mit diesen Riemen lenkt man ein Pferd; übertragen halten sie etwas unter Kontrolle.",
+    "sentence": "Dann nahm der fremde grämliche Herr die beiden Pferde der Maler am Zügel, die Maler sprangen in den Wagen, ich auf den Bock, und so flogen wir schon fort, als eben der …"
+   },
+   {
+    "lemma": "droben",
+    "surface": "droben",
+    "ipa": "ˈdʁoːbm̩",
+    "partOfSpeech": "adverb",
+    "meaning": "An einem höher gelegenen Ort, der weiter entfernt ist.",
+    "sentence": "Ich hatte eigentlich da droben ein prächtiges Leben, wie der Vogel in der Luft, und brauchte doch dabei nicht selbst zu fliegen."
+   },
+   {
+    "lemma": "erstechen",
+    "surface": "erstechen",
+    "ipa": "ɛɐ̯ˈʃtɛçn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Jemand tötet einen Menschen, indem er mit einem Messer zusticht.",
+    "sentence": "… nirgends ein, und bei Tage zogen sie die Fenster am Wagen so fest zu, als wenn die Sonne sie erstechen wollte."
+   },
+   {
+    "lemma": "zuweilen",
+    "surface": "zuweilen",
+    "ipa": "tsuˈvaɪ̯lən",
+    "partOfSpeech": "adverb",
+    "meaning": "Manchmal, aber nicht regelmäßig oder oft.",
+    "sentence": "Nur zuweilen steckte der Herr Guido sein hübsches Köpfchen zum Wagenfenster heraus und diskurierte …"
+   },
+   {
+    "lemma": "unaufhaltsam",
+    "surface": "unaufhaltsames",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So stark oder schnell, dass nichts es aufhalten kann.",
+    "sentence": "… die Augen gleich wieder übergingen, und zuletzt geriet ich in ein solches entsetzliches und unaufhaltsames Schlafen, daß gar kein Rat mehr war."
+   },
+   {
+    "lemma": "Vehemenz",
+    "surface": "Vehemenz",
+    "article": "die",
+    "ipa": "ˌveːheˈmɛnts",
+    "partOfSpeech": "noun",
+    "meaning": "Große Kraft und Entschiedenheit beim Sprechen oder Handeln.",
+    "sentence": "… rechts, bald links, bald rücklings über den Bock herunter, ja manchmal tunkte ich mit solcher Vehemenz mit dem Kopfe nach dem Boden zu, daß mir der Hut weit vom Kopfe flog und der Herr Guido im …"
+   },
+   {
+    "lemma": "rasten",
+    "surface": "rasten",
+    "ipa": "ˈʁastn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Sich auf einer Reise oder nach einer Anstrengung eine Weile ausruhen.",
+    "sentence": "… Maler stiegen daher aus und ließen sich in ein besonderes Zimmer führen, um hier ein wenig zu rasten und einige Briefe zu schreiben."
+   },
+   {
+    "lemma": "liederlich",
+    "surface": "liederlich",
+    "ipa": "ˈliːdɐlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Unordentlich und ohne Sorgfalt; oft auch in Bezug auf ein lockeres Leben.",
+    "sentence": "Da sah es ziemlich liederlich aus."
+   }
+  ]
+ },
+ {
+  "name": "Fünftes Kapitel",
+  "words": [
+   {
+    "lemma": "immerfort",
+    "surface": "immerfort",
+    "ipa": "ˈɪmɐˌfɔʁt",
+    "partOfSpeech": "adverb",
+    "meaning": "Etwas geschieht lange Zeit weiter und hört nicht auf.",
+    "sentence": "Wir fuhren nun über Berg und Tal Tag und Nacht immerfort."
+   },
+   {
+    "lemma": "seitwärts",
+    "surface": "seitwärts",
+    "ipa": "ˈzaɪ̯tvɛʁt͡s",
+    "partOfSpeech": "adverb",
+    "meaning": "Eine Bewegung geht nach links oder rechts, weg von der Mitte.",
+    "sentence": "Nun saß ich eben voller Gedanken und wußte nicht aus noch ein, als es auf einmal seitwärts von der Landstraße abging."
+   },
+   {
+    "lemma": "Glanz",
+    "surface": "Glanz",
+    "article": "der",
+    "ipa": "ɡlants",
+    "partOfSpeech": "noun",
+    "meaning": "Ein starkes Licht, das von einer glatten oder schönen Oberfläche ausgeht.",
+    "sentence": "Das wollte mir gar nicht in den Sinn, denn die Landstraße lief gerade durch eine prächtige Landschaft auf die untergehende Sonne zu, wohl wie in ein Meer von Glanz und Funken."
+   },
+   {
+    "lemma": "grauslich",
+    "surface": "grauslich",
+    "ipa": "ˈɡ̥ʁaʊ̯slɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So unangenehm, dass es Ekel oder starken Widerwillen auslöst.",
+    "sentence": "Endlich kam der Mond hinter den Wolken hervor und schien auf einmal so hell zwischen die Bäume und Felsen herein, daß es ordentlich grauslich anzusehen war."
+   },
+   {
+    "lemma": "unaufhörlich",
+    "surface": "unaufhörliches",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass es immer weitergeht und nicht aufhört.",
+    "sentence": "Nur von vielen Wasserfällen, die man aber nicht sehen konnte, war ein unaufhörliches Rauschen tiefer im Walde, und die Käuzchen riefen aus der Ferne immer fort: »Komm mit, komm mit!«"
+   },
+   {
+    "lemma": "Kauz",
+    "surface": "Käuzchen",
+    "article": "der",
+    "ipa": "kaʊ̯t͡s",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Mensch, der sich eigenartig verhält und schwer einzuschätzen ist.",
+    "sentence": "Nur von vielen Wasserfällen, die man aber nicht sehen konnte, war ein unaufhörliches Rauschen tiefer im Walde, und die Käuzchen riefen aus der Ferne immer fort: »Komm mit, komm mit!«"
+   },
+   {
+    "lemma": "Mondschein",
+    "surface": "Mondschein",
+    "article": "der",
+    "ipa": "ˈmoːntˌʃaɪ̯n",
+    "partOfSpeech": "noun",
+    "meaning": "Das helle Licht, das der Mond nachts auf die Erde wirft.",
+    "sentence": "Ich war ganz verwirrt, denn, soviel ich bei dem hellen Mondschein erkennen konnte, war es dasselbe bucklige Männlein auf seinem Schimmel, das in dem Wirtshause …"
+   },
+   {
+    "lemma": "bucklig",
+    "surface": "bucklige",
+    "ipa": "ˈbʊklɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit einem oder mehreren runden Höckern auf dem Rücken oder Boden.",
+    "sentence": "… war ganz verwirrt, denn, soviel ich bei dem hellen Mondschein erkennen konnte, war es dasselbe bucklige Männlein auf seinem Schimmel, das in dem Wirtshause mit der Adlernase nach mir gehackt hatte."
+   },
+   {
+    "lemma": "schimmern",
+    "surface": "schimmern",
+    "ipa": "ˈʃɪmɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Mit einem schwachen, wechselnden Licht sichtbar sein.",
+    "sentence": "Ich aber war froh, als ich bald darauf von fern ein Licht schimmern sah."
+   },
+   {
+    "lemma": "Gesindel",
+    "surface": "Gesindel",
+    "article": "das",
+    "ipa": "ɡəˈzɪndl̩",
+    "partOfSpeech": "noun",
+    "meaning": "Abwertendes Wort für Menschen, die man für schlecht oder gefährlich hält.",
+    "sentence": "Da die Nacht warm war, so standen die Türen offen, und ich konnte darin die hellerleuchteten Stuben und allerlei lumpiges Gesindel sehen, das wie dunkle Schatten um das Herdfeuer herumhockte."
+   }
+  ]
+ },
+ {
+  "name": "Sechstes Kapitel",
+  "words": [
+   {
+    "lemma": "erwachen",
+    "surface": "erwachte",
+    "ipa": "ɛɐ̯ˈvaxn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Aus dem Schlaf kommen oder wieder bewusst und lebendig werden.",
+    "sentence": "Als ich wieder erwachte, spielten schon die ersten Morgenstrahlen an den grünen Vorhängen über mir."
+   },
+   {
+    "lemma": "Morgendämmerung",
+    "surface": "Morgendämmerung",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Die Zeit, in der es am Morgen langsam hell wird.",
+    "sentence": "Sie war nur angelehnt, ich öffnete sie und erblickte ein kleines nettes Stübchen, das in der Morgendämmerung recht heimlich aussah."
+   },
+   {
+    "lemma": "verriegeln",
+    "surface": "verriegelte",
+    "ipa": "fɛɐ̯ˈʁiːɡl̩n",
+    "partOfSpeech": "verb",
+    "meaning": "Eine Tür oder ein Fenster mit einem Riegel fest schließen.",
+    "sentence": "… zu mir selbst und ging in mein Schlafzimmer zurück, während ich hinter mir wieder schloß und verriegelte, damit das Mädchen nicht erschrecken und sich schämen sollte, wenn sie erwachte."
+   },
+   {
+    "lemma": "Gespenst",
+    "surface": "Gespenster",
+    "article": "das",
+    "ipa": "ɡəˈʃpɛnst",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Gestalt, von der man glaubt, dass sie aus einer anderen Welt kommt.",
+    "sentence": "… bewachsen, die künstlichen Figuren von Buchsbaum waren nicht beschnitten und streckten, wie Gespenster, lange Nasen oder ellenhohe spitzige Mützen in die Luft hinaus, daß man sich in der Dämmerung …"
+   },
+   {
+    "lemma": "Dämmerung",
+    "surface": "Dämmerung",
+    "article": "die",
+    "ipa": "ˈdɛməʁʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Die Zeit, in der es morgens hell oder abends dunkel wird.",
+    "sentence": "… Gespenster, lange Nasen oder ellenhohe spitzige Mützen in die Luft hinaus, daß man sich in der Dämmerung ordentlich davor hätte fürchten mögen."
+   },
+   {
+    "lemma": "ordinär",
+    "surface": "ordinäre",
+    "ipa": "ɔrdiˈnɛːr",
+    "partOfSpeech": "adjective",
+    "meaning": "So grob oder geschmacklos, dass es andere abstößt.",
+    "sentence": "… aufgehängt, hin und wieder hatten sie mitten im Garten Kohl gebaut, dann kamen wieder ein paar ordinäre Blumen, alles unordentlich durcheinander und von hohem, wildem Unkraut überwachsen, zwischen …"
+   },
+   {
+    "lemma": "schlängeln",
+    "surface": "schlängelten",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Sich in vielen Kurven durch einen Ort oder zwischen Dingen bewegen.",
+    "sentence": "… durcheinander und von hohem, wildem Unkraut überwachsen, zwischen dem sich bunte Eidechsen schlängelten."
+   },
+   {
+    "lemma": "Wildnis",
+    "surface": "Wildnis",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Ein großes Gebiet in der Natur, in dem kaum Menschen leben.",
+    "sentence": "Nachdem ich so ein Weilchen in der Morgendämmerung durch die Wildnis umherspaziert war, erblickte ich auf der Terrasse unter mir einen langen, schmalen, blassen …"
+   },
+   {
+    "lemma": "Jüngling",
+    "surface": "Jüngling",
+    "article": "der",
+    "ipa": "ˈjʏŋlɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein junger Mann, meist noch unerfahren oder nicht erwachsen.",
+    "sentence": "… umherspaziert war, erblickte ich auf der Terrasse unter mir einen langen, schmalen, blassen Jüngling in einem langen braunen Kaputrock, der mit verschränkten Armen und großen Schritten auf und ab …"
+   },
+   {
+    "lemma": "verschränken",
+    "surface": "verschränkten",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Arme oder Beine so legen, dass sie sich kreuzen.",
+    "sentence": "… mir einen langen, schmalen, blassen Jüngling in einem langen braunen Kaputrock, der mit verschränkten Armen und großen Schritten auf und ab ging."
+   }
+  ]
+ },
+ {
+  "name": "Siebentes Kapitel",
+  "words": [
+   {
+    "lemma": "ringsum",
+    "surface": "ringsum",
+    "ipa": "ˈʁɪŋsˈʔʊm",
+    "partOfSpeech": "adverb",
+    "meaning": "In jede Richtung um einen Ort oder eine Person herum.",
+    "sentence": "… gehört, und wenn ich dann an Sonntagsnachmittagen vor der Mühle im Grase lag und alles ringsum so still war, da dachte ich mir Rom wie die ziehenden Wolken über mir, mit wundersamen Bergen …"
+   },
+   {
+    "lemma": "Gewand",
+    "surface": "Gewändern",
+    "article": "das",
+    "ipa": "ɡəˈvant",
+    "partOfSpeech": "noun",
+    "meaning": "Ein besonderes, oft weites Kleidungsstück, das feierlich oder prachtvoll wirkt.",
+    "sentence": "… am blauen Meer und goldnen Toren und hohen glänzenden Türmen, von denen Engel in goldnen Gewändern sangen."
+   },
+   {
+    "lemma": "Gemäuer",
+    "surface": "Gemäuer",
+    "article": "das",
+    "ipa": "ɡəˈmɔɪ̯ɐ",
+    "partOfSpeech": "noun",
+    "meaning": "Mauern oder Reste eines alten, oft großen Gebäudes.",
+    "sentence": "Nur hin und her stand ein altes verfallenes Gemäuer oder ein trockener wunderbar gewundener Strauch; manchmal schwirrten Nachtvögel durch die Luft, …"
+   },
+   {
+    "lemma": "gewunden",
+    "surface": "gewundener",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit vielen Biegungen; auch schwer direkt und klar ausgedrückt.",
+    "sentence": "Nur hin und her stand ein altes verfallenes Gemäuer oder ein trockener wunderbar gewundener Strauch; manchmal schwirrten Nachtvögel durch die Luft, und mein eigener Schatten strich …"
+   },
+   {
+    "lemma": "schwirren",
+    "surface": "schwirrten",
+    "ipa": "ˈʃvɪʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich schnell durch die Luft bewegen und dabei ein summendes Geräusch machen.",
+    "sentence": "… stand ein altes verfallenes Gemäuer oder ein trockener wunderbar gewundener Strauch; manchmal schwirrten Nachtvögel durch die Luft, und mein eigener Schatten strich immerfort lang und dunkel in der …"
+   },
+   {
+    "lemma": "glänzen",
+    "surface": "glänzten",
+    "ipa": "ˈɡlɛnt͡sən",
+    "partOfSpeech": "verb",
+    "meaning": "Licht zurückwerfen und dadurch hell erscheinen.",
+    "sentence": "… und prächtiger vor mir herauf, und die hohen Burgen und Tore und die goldenen Kuppeln glänzten so herrlich im hellen Mondenschein, als ständen wirklich die Engel in goldnen Gewändern auf den …"
+   },
+   {
+    "lemma": "lieblich",
+    "surface": "lieblich",
+    "ipa": "ˈliːplɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas wirkt angenehm, zart und schön.",
+    "sentence": "Darüber fing eine Dame in dem Garten an überaus lieblich zu singen."
+   },
+   {
+    "lemma": "bezaubern",
+    "surface": "bezaubert",
+    "ipa": "bəˈtsaʊbɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Jemanden so beeindrucken, dass er sich kaum davon lösen kann.",
+    "sentence": "Ich stand ganz wie bezaubert, denn es war die Stimme der schönen gnädigen Frau und dasselbe welsche Liedchen, das sie gar oft zu Hause am offnen Fenster gesungen hatte."
+   },
+   {
+    "lemma": "bitterlich",
+    "surface": "bitterlich",
+    "ipa": "ˈbɪtɐlɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Auf eine Weise, die starke Trauer oder starken Schmerz zeigt.",
+    "sentence": "Da fiel mir auf einmal die schöne alte Zeit mit solcher Gewalt aufs Herz, daß ich bitterlich hätte weinen mögen, der stille Garten vor dem Schloß in früher Morgenstunde, und wie ich da …"
+   },
+   {
+    "lemma": "glückselig",
+    "surface": "glückselig",
+    "ipa": "ˌɡlʏkˈzeːlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Sehr glücklich und ganz ohne Sorge.",
+    "sentence": "… der stille Garten vor dem Schloß in früher Morgenstunde, und wie ich da hinter dem Strauch so glückselig war, ehe mir die dumme Fliege in die Nase flog."
+   }
+  ]
+ },
+ {
+  "name": "Achtes Kapitel",
+  "words": [
+   {
+    "lemma": "rasseln",
+    "surface": "rasselten",
+    "ipa": "ˈʁasl̩n",
+    "partOfSpeech": "verb",
+    "meaning": "Ein hartes, schnelles Geräusch wie von losen Teilen machen.",
+    "sentence": "… zogen im Sonnenschein und neigten sich und grüßten bunt durcheinander, prächtige Karossen rasselten dazwischen, und von allen Türmen läutete es zur Messe, daß die Klänge über dem Gewühl …"
+   },
+   {
+    "lemma": "Klang",
+    "surface": "Klänge",
+    "article": "der",
+    "ipa": "klaŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Ton oder eine Folge von Tönen, die man hört.",
+    "sentence": "… prächtige Karossen rasselten dazwischen, und von allen Türmen läutete es zur Messe, daß die Klänge über dem Gewühl wunderbar in der klaren Luft durcheinanderhallten."
+   },
+   {
+    "lemma": "Gewühl",
+    "surface": "Gewühl",
+    "article": "das",
+    "ipa": "ɡəˈvyːl",
+    "partOfSpeech": "noun",
+    "meaning": "Viele Menschen oder Dinge bewegen sich ungeordnet auf engem Raum.",
+    "sentence": "… rasselten dazwischen, und von allen Türmen läutete es zur Messe, daß die Klänge über dem Gewühl wunderbar in der klaren Luft durcheinanderhallten."
+   },
+   {
+    "lemma": "verzaubern",
+    "surface": "verzaubert",
+    "ipa": "fɛʁˈtsaʊ̯bəʁn",
+    "partOfSpeech": "verb",
+    "meaning": "Jemanden oder etwas so schön finden, dass man ganz davon eingenommen ist.",
+    "sentence": "Es war wie verzaubert, als wäre der stille Platz mit dem Brunnen und der Garten und das Haus bloß ein Traum gewesen und beim hellen Tageslichte alles wieder von der Erde verschwunden."
+   },
+   {
+    "lemma": "schwül",
+    "surface": "schwül",
+    "ipa": "ʃvyːl",
+    "partOfSpeech": "adjective",
+    "meaning": "Von der Luft: warm und so feucht, dass man sich schwer fühlt.",
+    "sentence": "Endlich fing es auch an sehr schwül zu werden, die Sonnenstrahlen schossen recht wie sengende Pfeile auf das Pflaster, die Leute …"
+   },
+   {
+    "lemma": "verkriechen",
+    "surface": "verkrochen",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Sich an einen geschützten Ort zurückziehen, weil man Angst hat oder allein sein will.",
+    "sentence": "… zu werden, die Sonnenstrahlen schossen recht wie sengende Pfeile auf das Pflaster, die Leute verkrochen sich in die Häuser, die Jalousien wurden überall wieder zugemacht, und es war auf einmal wie …"
+   },
+   {
+    "lemma": "verzweifeln",
+    "surface": "verzweifelt",
+    "ipa": "feʁˈtsvaɪ̯fəln",
+    "partOfSpeech": "verb",
+    "meaning": "Nicht mehr glauben, dass eine schwierige Lage besser wird.",
+    "sentence": "Ich warf mich zuletzt ganz verzweifelt vor einem schönen großen Hause hin, vor dem ein Balkon mit Säulen breiten Schatten warf, und …"
+   },
+   {
+    "lemma": "schauerlich",
+    "surface": "schauerlich",
+    "ipa": "ˈʃaʊ̯ɐlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So unheimlich oder schlimm, dass es einen erschreckt oder erschaudern lässt.",
+    "sentence": "… bald die stille Stadt, die in der plötzlichen Einsamkeit bei heller Mittagsstunde ordentlich schauerlich aussah, bald wieder den tiefblauen, ganz wolkenlosen Himmel, bis ich endlich vor großer …"
+   },
+   {
+    "lemma": "unablässig",
+    "surface": "unablässig",
+    "ipa": "ˈʊnaplɛsɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "So, dass etwas immer weitergeht und kaum oder gar nicht aufhört.",
+    "sentence": "… mir ein Fenster ganz oben voll von duftenden Sträuchern und Blumen, hinter denen ein Papagei unablässig plauderte und kreischte."
+   },
+   {
+    "lemma": "kreischen",
+    "surface": "kreischte",
+    "ipa": "ˈkʁaɪ̯ʃən",
+    "partOfSpeech": "verb",
+    "meaning": "Sehr laut und hoch schreien oder einen solchen Laut machen.",
+    "sentence": "… voll von duftenden Sträuchern und Blumen, hinter denen ein Papagei unablässig plauderte und kreischte."
+   }
+  ]
+ },
+ {
+  "name": "Neuntes Kapitel",
+  "words": [
+   {
+    "lemma": "Wacht",
+    "surface": "Wacht",
+    "article": "die",
+    "ipa": "vaxt",
+    "partOfSpeech": "noun",
+    "meaning": "Jemand bleibt wach und passt auf Menschen oder einen Ort auf.",
+    "sentence": "»Die treuen Berg' stehn auf der Wacht: Wer streicht bei stiller Morgenzeit Da aus der Fremde durch die Heid?"
+   },
+   {
+    "lemma": "zart",
+    "surface": "zart",
+    "ipa": "tsaːrt",
+    "partOfSpeech": "adjective",
+    "meaning": "Fein und leicht verletzbar oder angenehm weich im Gefühl.",
+    "sentence": "Da kennt mich erst die ganze Rund, Nun grüßen Bach und Vöglein zart Und Wälder rings nach Landesart, Die Donau blitzt aus tiefem Grund, Der Stephansturm auch ganz …"
+   },
+   {
+    "lemma": "bedenklich",
+    "surface": "bedenklich",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Es gibt Grund zur Sorge oder Zweifel an etwas.",
+    "sentence": "Da sah einer den andern bedenklich an, der Waldhornist ließ dann zuerst seine Bausbacken wieder einfallen und setzte sein Waldhorn ab, bis am Ende alle stille wurden und mich anschauten."
+   },
+   {
+    "lemma": "geraum",
+    "surface": "geraumer",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Es vergeht eine längere Zeit, bevor etwas geschieht oder endet.",
+    "sentence": "… – »Eigentlich ein Einnehmer,« versetzte ich, »und komme direkt von Rom her, da ich aber seit geraumer Zeit nichts mehr eingenommen, so habe ich mich unterwegs mit der Violine durchgeschlagen.« – …"
+   },
+   {
+    "lemma": "anfachen",
+    "surface": "anfachte",
+    "ipa": "ˈanˌfaxn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas wird stärker, oft ein Feuer, ein Streit oder ein Gefühl.",
+    "sentence": "… unterdes wieder an den Wald zurückgetreten war und mit seinem Dreistutzer ein kleines Feuer anfachte, das sie dort angezündet hatten."
+   },
+   {
+    "lemma": "unverhofft",
+    "surface": "unverhofft",
+    "ipa": "ˈʊnfɛɐ̯ˌhɔft",
+    "partOfSpeech": "adverb",
+    "meaning": "Etwas geschieht, obwohl niemand damit gerechnet hat.",
+    "sentence": "… besser,« fuhr er fort; »wenn so eine Herrschaft ganz ruhig zu Mittag speist, und wir treten unverhofft in das gewölbte Vorhaus und fangen alle drei aus Leibeskräften zu blasen an – gleich kommt ein …"
+   },
+   {
+    "lemma": "gewölbt",
+    "surface": "gewölbte",
+    "ipa": "ɡəˈvœlpt",
+    "partOfSpeech": "adjective",
+    "meaning": "So gebogen, dass die Mitte höher oder weiter außen liegt.",
+    "sentence": "… fort; »wenn so eine Herrschaft ganz ruhig zu Mittag speist, und wir treten unverhofft in das gewölbte Vorhaus und fangen alle drei aus Leibeskräften zu blasen an – gleich kommt ein Bedienter …"
+   },
+   {
+    "lemma": "lodern",
+    "surface": "loderte",
+    "ipa": "ˈloːdɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Mit großen, sichtbaren Flammen brennen.",
+    "sentence": "Das Feuer loderte nun recht lustig im Walde, der Morgen war frisch, wir setzten uns alle ringsumher auf den …"
+   },
+   {
+    "lemma": "Vorschein",
+    "surface": "Vorschein",
+    "article": "der",
+    "ipa": "ˈfoːrˌʃaɪ̯n",
+    "partOfSpeech": "noun",
+    "meaning": "Etwas wird sichtbar oder zeigt sich zum ersten Mal.",
+    "sentence": "… von einer großen, übereinandergelegten Butterschnitte, dann brachte er eine Flasche Wein zum Vorschein."
+   },
+   {
+    "lemma": "verderben",
+    "surface": "verdorben",
+    "ipa": "fɛɐ̯ˈdɛʁbən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas so verändern, dass es nicht mehr gut oder brauchbar ist.",
+    "sentence": "»Hiesiges Gewächs,« sagte der Waldhornist, »aber der Herr hat sich in Italien den deutschen Geschmack verdorben.«"
+   }
+  ]
+ },
+ {
+  "name": "Zehntes Kapitel",
+  "words": [
+   {
+    "lemma": "bedenken",
+    "surface": "bedachte",
+    "ipa": "bəˈdɛŋkŋ̍",
+    "partOfSpeech": "verb",
+    "meaning": "Man denkt sorgfältig über etwas nach, bevor man entscheidet oder handelt.",
+    "sentence": "Mir aber leuchtete der schöne Abend recht durchs Herz, und als sie sich nun alle verlaufen hatten, bedachte ich mich nicht lange und rannte sogleich nach dem herrschaftlichen Garten hin."
+   },
+   {
+    "lemma": "unversehens",
+    "surface": "unversehens",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "So, dass etwas geschieht, ohne dass man damit gerechnet hat.",
+    "sentence": "Er blieb in der Tür stehen, wie er mich so unversehens erblickte, nahm schnell die Brille von der Nase und sah mich grimmig an."
+   },
+   {
+    "lemma": "grimmig",
+    "surface": "grimmig",
+    "ipa": "ɡʁɪmɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So wütend oder streng, dass das Gesicht hart wirkt.",
+    "sentence": "Er blieb in der Tür stehen, wie er mich so unversehens erblickte, nahm schnell die Brille von der Nase und sah mich grimmig an."
+   },
+   {
+    "lemma": "lind",
+    "surface": "linde",
+    "ipa": "lɪnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Angenehm weich und nicht stark, etwa bei Wind, Wärme oder Schmerz.",
+    "sentence": "… die Erde wie in Träumen Wunderbar mit allen Bäumen, Was dem Herzen kaum bewußt, Alte Zeiten, linde Trauer, Und es schweifen leise Schauer Wetterleuchtend durch die Brust.«"
+   },
+   {
+    "lemma": "schweifen",
+    "surface": "schweifen",
+    "ipa": "ˈʃvaɪ̯fən",
+    "partOfSpeech": "verb",
+    "meaning": "Du bewegst dich frei von einem Ort zum anderen, ohne ein klares Ziel.",
+    "sentence": "… Wunderbar mit allen Bäumen, Was dem Herzen kaum bewußt, Alte Zeiten, linde Trauer, Und es schweifen leise Schauer Wetterleuchtend durch die Brust.«"
+   },
+   {
+    "lemma": "wunderlich",
+    "surface": "wunderlich",
+    "ipa": "ˈvʊndɐlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So ungewöhnlich, dass andere darüber staunen oder lachen.",
+    "sentence": "Die Stimme und das Lied klang mir so wunderlich und doch wieder so altbekannt, als hätte ichs irgendeinmal im Traume gehört."
+   },
+   {
+    "lemma": "schwingen",
+    "surface": "schwang",
+    "ipa": "ˈʃvɪŋən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich in einer weiten Bewegung hin und her oder im Bogen bewegen.",
+    "sentence": "Ich dachte lange, lange nach. – »Das ist der Herr Guido!« rief ich endlich voller Freude und schwang mich schnell in den Garten hinunter – es war dasselbe Lied, das er an jenem Sommerabend auf dem …"
+   },
+   {
+    "lemma": "blütenweiß",
+    "surface": "blütenweißen",
+    "ipa": "ˈblyːtn̩ˌvaɪ̯s",
+    "partOfSpeech": "adjective",
+    "meaning": "Sehr weiß und ohne sichtbare Flecken oder Schmutz.",
+    "sentence": "In demselben Augenblicke kam eine große Menge kleiner Mädchen in blütenweißen, kurzen Kleidchen mit grünen und roten Schleifen zwischen den Rosensträuchern …"
+   },
+   {
+    "lemma": "begreifen",
+    "surface": "begreifen",
+    "ipa": "bəˈɡʁaɪ̯fən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas so verstehen, dass man seinen Sinn oder seine Folgen erkennt.",
+    "sentence": "… grünen und roten Schleifen zwischen den Rosensträuchern hervorgeschlüpft, so daß ich gar nicht begreifen konnte, wo sie alle gesteckt hatten."
+   },
+   {
+    "lemma": "entwischen",
+    "surface": "entwischt",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Sich schnell oder unbemerkt aus einer Lage befreien.",
+    "sentence": "Ich kneipte sie in die Wangen und wäre gern aus dem Kreise entwischt, aber die kleinen, schnippischen Dinger ließen mich nicht heraus."
+   }
+  ]
+ }
+]

@@ -1,0 +1,411 @@
+[
+ {
+  "name": "Stave 1",
+  "words": [
+   {
+    "lemma": "emphatically",
+    "surface": "emphatically",
+    "ipa": "ɛmˈfætɪkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows strong feeling or certainty.",
+    "sentence": "You will therefore permit me to repeat, emphatically, that Marley was as dead as a door-nail."
+   },
+   {
+    "lemma": "rampart",
+    "surface": "ramparts",
+    "ipa": "ˈɹæmˌpɑɹt",
+    "partOfSpeech": "noun",
+    "meaning": "A strong wall built to protect a place from attack.",
+    "sentence": "… be nothing more remarkable in his taking a stroll at night, in an easterly wind, upon his own ramparts, than there would be in any other middle-aged gentleman rashly turning out after dark in a …"
+   },
+   {
+    "lemma": "astonish",
+    "surface": "astonish",
+    "ipa": "əˈstɑnɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To surprise someone very much.",
+    "sentence": "… turning out after dark in a breezy spot—say Saint Paul’s Churchyard for instance—literally to astonish his son’s weak mind."
+   },
+   {
+    "lemma": "implore",
+    "surface": "implored",
+    "ipa": "ˌɪmˈpɫɔɹ",
+    "partOfSpeech": "verb",
+    "meaning": "To ask someone earnestly and with strong feeling.",
+    "sentence": "No beggars implored him to bestow a trifle, no children asked him what it was o’clock, no man or woman ever once in all his life inquired the way to such and such a place, of Scrooge."
+   },
+   {
+    "lemma": "wherefore",
+    "surface": "Wherefore",
+    "ipa": "wɛɹˈfɔɹ",
+    "partOfSpeech": "adverb",
+    "meaning": "For what reason; used mainly in old-fashioned speech.",
+    "sentence": "Wherefore the clerk put on his white comforter, and tried to warm himself at the candle; in which effort, not being a man of a strong imagination, he failed."
+   },
+   {
+    "lemma": "indignantly",
+    "surface": "indignantly",
+    "ipa": "ˌɪnˈdɪɡnəntˌɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Angrily, because something seems unfair or insulting.",
+    "sentence": "If I could work my will,” said Scrooge indignantly, “every idiot who goes about with ‘Merry Christmas’ on his lips, should be boiled with his …"
+   },
+   {
+    "lemma": "sternly",
+    "surface": "sternly",
+    "ipa": "ˈstɝnɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious, firm way that shows little kindness.",
+    "sentence": "returned the uncle sternly, “keep Christmas in your own way, and let me keep it in mine.”"
+   },
+   {
+    "lemma": "involuntarily",
+    "surface": "involuntarily",
+    "ipa": "ˌɪnˌvɑɫənˈtɝəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without meaning or choosing to do something.",
+    "sentence": "The clerk in the Tank involuntarily applauded."
+   },
+   {
+    "lemma": "homage",
+    "surface": "homage",
+    "ipa": "ˈɑmədʒ",
+    "partOfSpeech": "noun",
+    "meaning": "Public respect shown to someone, often by imitating their work.",
+    "sentence": "But I have made the trial in homage to Christmas, and I’ll keep my Christmas humour to the last."
+   },
+   {
+    "lemma": "notwithstanding",
+    "surface": "notwithstanding",
+    "ipa": "ˌnɑtwɪθˈstændɪŋ",
+    "partOfSpeech": "preposition",
+    "meaning": "Despite something that might have prevented what happened.",
+    "sentence": "His nephew left the room without an angry word, notwithstanding."
+   }
+  ]
+ },
+ {
+  "name": "Stave 2",
+  "words": [
+   {
+    "lemma": "astonishment",
+    "surface": "astonishment",
+    "ipa": "əˈstɑnɪʃmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of very great surprise.",
+    "sentence": "To his great astonishment the heavy bell went on from six to seven, and from seven to eight, and regularly up to twelve; then stopped."
+   },
+   {
+    "lemma": "preposterous",
+    "surface": "preposterous",
+    "ipa": "pɹɪˈpɑstɝəs",
+    "partOfSpeech": "adjective",
+    "meaning": "So foolish or unreasonable that it is almost laughable.",
+    "sentence": "He touched the spring of his repeater, to correct this most preposterous clock."
+   },
+   {
+    "lemma": "delicately",
+    "surface": "delicately",
+    "ipa": "ˈdɛɫəkətɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a careful, gentle way that avoids damage.",
+    "sentence": "Its legs and feet, most delicately formed, were, like those upper members, bare."
+   },
+   {
+    "lemma": "sheen",
+    "surface": "sheen",
+    "ipa": "ˈʃin",
+    "partOfSpeech": "noun",
+    "meaning": "A smooth, gentle shine on a surface.",
+    "sentence": "It wore a tunic of the purest white; and round its waist was bound a lustrous belt, the sheen of which was beautiful."
+   },
+   {
+    "lemma": "singularly",
+    "surface": "Singularly",
+    "ipa": "ˈsɪŋɡjəɫɝɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is especially noticeable or unusual.",
+    "sentence": "Singularly low, as if instead of being so close beside him, it were at a distance."
+   },
+   {
+    "lemma": "reverently",
+    "surface": "reverently",
+    "ipa": "ˈɹɛvɝəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows deep, almost religious respect.",
+    "sentence": "Scrooge reverently disclaimed all intention to offend or any knowledge of having wilfully “bonneted” the Spirit at any period of his life."
+   },
+   {
+    "lemma": "conducive",
+    "surface": "conducive",
+    "ipa": "kənˈdusɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Making a particular result more likely to happen.",
+    "sentence": "Scrooge expressed himself much obliged, but could not help thinking that a night of unbroken rest would have been more conducive to that end."
+   },
+   {
+    "lemma": "vestige",
+    "surface": "vestige",
+    "ipa": "ˈvɛstɪdʒ",
+    "partOfSpeech": "noun",
+    "meaning": "A small part left from something that has mostly disappeared.",
+    "sentence": "Not a vestige of it was to be seen."
+   },
+   {
+    "lemma": "instantaneous",
+    "surface": "instantaneous",
+    "ipa": "ˌɪnstənˈtæniəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Happening so quickly that no time seems to pass.",
+    "sentence": "Its gentle touch, though it had been light and instantaneous, appeared still present to the old man’s sense of feeling."
+   },
+   {
+    "lemma": "weep",
+    "surface": "wept",
+    "ipa": "ˈwip",
+    "partOfSpeech": "verb",
+    "meaning": "To cry, usually quietly and because of strong sadness.",
+    "sentence": "At one of these a lonely boy was reading near a feeble fire; and Scrooge sat down upon a form, and wept to see his poor forgotten self as he used to be."
+   }
+  ]
+ },
+ {
+  "name": "Stave 3",
+  "words": [
+   {
+    "lemma": "especial",
+    "surface": "especial",
+    "ipa": "əˈspɛʃəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Particularly important or unusual.",
+    "sentence": "He felt that he was restored to consciousness in the right nick of time, for the especial purpose of holding a conference with the second messenger despatched to him through Jacob …"
+   },
+   {
+    "lemma": "manslaughter",
+    "surface": "manslaughter",
+    "ipa": "ˈmænˌsɫɔtɝ",
+    "partOfSpeech": "noun",
+    "meaning": "The crime of killing someone without planning to do so.",
+    "sentence": "… capacity for adventure by observing that they are good for anything from pitch-and-toss to manslaughter; between which opposite extremes, no doubt, there lies a tolerably wide and comprehensive …"
+   },
+   {
+    "lemma": "predicament",
+    "surface": "predicament",
+    "ipa": "pɹiˈdɪkəmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A difficult situation with no easy way out.",
+    "sentence": "… to think—as you or I would have thought at first; for it is always the person not in the predicament who knows what ought to have been done in it, and would unquestionably have done it too—at …"
+   },
+   {
+    "lemma": "ghostly",
+    "surface": "ghostly",
+    "ipa": "ˈɡoʊstɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Pale or strange in a way that seems connected with the dead.",
+    "sentence": "… have done it too—at last, I say, he began to think that the source and secret of this ghostly light might be in the adjoining room, from whence, on further tracing it, it seemed to shine."
+   },
+   {
+    "lemma": "timidly",
+    "surface": "timidly",
+    "ipa": "ˈtɪmədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a hesitant, easily frightened way, lacking confidence to act boldly.",
+    "sentence": "Scrooge entered timidly, and hung his head before this Spirit."
+   },
+   {
+    "lemma": "capacious",
+    "surface": "capacious",
+    "ipa": "kəˈpeɪʃəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Having room for a lot of people or things.",
+    "sentence": "This garment hung so loosely on the figure, that its capacious breast was bare, as if disdaining to be warded or concealed by any artifice."
+   },
+   {
+    "lemma": "artifice",
+    "surface": "artifice",
+    "ipa": "ˈɑɹtəfɪs",
+    "partOfSpeech": "noun",
+    "meaning": "Clever but dishonest methods used to deceive or control others.",
+    "sentence": "This garment hung so loosely on the figure, that its capacious breast was bare, as if disdaining to be warded or concealed by any artifice."
+   },
+   {
+    "lemma": "unconstrained",
+    "surface": "unconstrained",
+    "ipa": "ˌənkənˈstɹeɪnd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not held back by rules, limits, or outside control.",
+    "sentence": "Its dark brown curls were long and free; free as its genial face, its sparkling eye, its open hand, its cheery voice, its unconstrained demeanour, and its joyful air."
+   },
+   {
+    "lemma": "demeanour",
+    "surface": "demeanour",
+    "ipa": "dɪˈminɝ",
+    "partOfSpeech": "noun",
+    "meaning": "The way a person looks and behaves, especially in public.",
+    "sentence": "Its dark brown curls were long and free; free as its genial face, its sparkling eye, its open hand, its cheery voice, its unconstrained demeanour, and its joyful air."
+   },
+   {
+    "lemma": "dwelling",
+    "surface": "dwellings",
+    "ipa": "ˈdwɛɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A house, flat or other place where people live.",
+    "sentence": "… and not unpleasant kind of music, in scraping the snow from the pavement in front of their dwellings, and from the tops of their houses, whence it was mad delight to the boys to see it come …"
+   }
+  ]
+ },
+ {
+  "name": "Stave 4",
+  "words": [
+   {
+    "lemma": "outstretched",
+    "surface": "outstretched",
+    "ipa": "aʊtˈstɹɛtʃt",
+    "partOfSpeech": "adjective",
+    "meaning": "Stretched out fully, usually an arm or hand reaching toward someone.",
+    "sentence": "It was shrouded in a deep black garment, which concealed its head, its face, its form, and left nothing of it visible save one outstretched hand."
+   },
+   {
+    "lemma": "intently",
+    "surface": "intently",
+    "ipa": "ˌɪnˈtɛntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With great attention and focus.",
+    "sentence": "… with a vague uncertain horror, to know that behind the dusky shroud, there were ghostly eyes intently fixed upon him, while he, though he stretched his own to the utmost, could see nothing but a …"
+   },
+   {
+    "lemma": "pendulous",
+    "surface": "pendulous",
+    "ipa": "ˈpɛndʒəɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Hanging down heavily or loosely, with a drooping, dangling shape.",
+    "sentence": "asked a red-faced gentleman with a pendulous excrescence on the end of his nose, that shook like the gills of a turkey-cock."
+   },
+   {
+    "lemma": "pleasantry",
+    "surface": "pleasantry",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A polite, cheerful remark exchanged in casual conversation.",
+    "sentence": "This pleasantry was received with a general laugh."
+   },
+   {
+    "lemma": "keenly",
+    "surface": "keenly",
+    "ipa": "ˈkinɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With strong interest, feeling, or awareness.",
+    "sentence": "When he roused himself from his thoughtful quest, he fancied from the turn of the hand, and its situation in reference to himself, that the Unseen Eyes were looking at him keenly."
+   },
+   {
+    "lemma": "infamous",
+    "surface": "infamous",
+    "ipa": "ˈɪnfəməs",
+    "partOfSpeech": "adjective",
+    "meaning": "Well known because of something wicked or shameful.",
+    "sentence": "Far in this den of infamous resort, there was a low-browed, beetling shop, below a pent-house roof, where iron, old rags, bottles, bones, and greasy offal, were bought."
+   },
+   {
+    "lemma": "unseemly",
+    "surface": "unseemly",
+    "ipa": "ənˈsimɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Not suitable or polite for a particular situation.",
+    "sentence": "Secrets that few would like to scrutinise were bred and hidden in mountains of unseemly rags, masses of corrupted fat, and sepulchres of bones."
+   },
+   {
+    "lemma": "sepulchre",
+    "surface": "sepulchres",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A stone room or building where a dead person is buried.",
+    "sentence": "Secrets that few would like to scrutinise were bred and hidden in mountains of unseemly rags, masses of corrupted fat, and sepulchres of bones."
+   },
+   {
+    "lemma": "slink",
+    "surface": "slunk",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To move quietly and secretly, often from fear or shame.",
+    "sentence": "Scrooge and the Phantom came into the presence of this man, just as a woman with a heavy bundle slunk into the shop."
+   },
+   {
+    "lemma": "thou",
+    "surface": "thou",
+    "ipa": "ˈðaʊ",
+    "partOfSpeech": "pronoun",
+    "meaning": "An old word for you, used when speaking to one person.",
+    "sentence": "Oh cold, cold, rigid, dreadful Death, set up thine altar here, and dress it with such terrors as thou hast at thy command: for this is thy dominion!"
+   }
+  ]
+ },
+ {
+  "name": "Stave 5",
+  "words": [
+   {
+    "lemma": "mislay",
+    "surface": "mislaying",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To put something somewhere and then fail to remember where it is.",
+    "sentence": "His hands were busy with his garments all this time; turning them inside out, putting them on upside down, tearing them, mislaying them, making them parties to every kind of extravagance."
+   },
+   {
+    "lemma": "loiter",
+    "surface": "loitered",
+    "ipa": "ˈɫɔɪtɝ",
+    "partOfSpeech": "verb",
+    "meaning": "To stay somewhere without a clear reason or plan.",
+    "sentence": "cried Scrooge, calling downward to a boy in Sunday clothes, who perhaps had loitered in to look about him."
+   },
+   {
+    "lemma": "behold",
+    "surface": "beheld",
+    "ipa": "bɪˈhoʊɫd",
+    "partOfSpeech": "verb",
+    "meaning": "To see or look at something, especially something remarkable.",
+    "sentence": "He had not gone far, when coming on towards him he beheld the portly gentleman, who had walked into his counting-house the day before, and said, “Scrooge and Marley’s, I believe?”"
+   },
+   {
+    "lemma": "portly",
+    "surface": "portly",
+    "ipa": "ˈpɔɹtɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Having a large, rounded body, especially in an older man.",
+    "sentence": "He had not gone far, when coming on towards him he beheld the portly gentleman, who had walked into his counting-house the day before, and said, “Scrooge and Marley’s, I believe?”"
+   },
+   {
+    "lemma": "unanimity",
+    "surface": "unanimity",
+    "ipa": "ˌjunəˈnɪməti",
+    "partOfSpeech": "noun",
+    "meaning": "The state of everyone in a group agreeing.",
+    "sentence": "Wonderful party, wonderful games, wonderful unanimity, won-der-ful happiness!"
+   },
+   {
+    "lemma": "jiffy",
+    "surface": "jiffy",
+    "ipa": "ˈdʒɪfi",
+    "partOfSpeech": "noun",
+    "meaning": "A very short period of time.",
+    "sentence": "He was on his stool in a jiffy; driving away with his pen, as if he were trying to overtake nine o’clock."
+   },
+   {
+    "lemma": "momentary",
+    "surface": "momentary",
+    "ipa": "ˈmoʊmənˌtɛɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Lasting for only a very short time.",
+    "sentence": "He had a momentary idea of knocking Scrooge down with it, holding him, and calling to the people in the court for help and a strait-waistcoat."
+   },
+   {
+    "lemma": "outset",
+    "surface": "outset",
+    "ipa": "ˈaʊtˌsɛt",
+    "partOfSpeech": "noun",
+    "meaning": "The start of an event or activity.",
+    "sentence": "… on this globe, for good, at which some people did not have their fill of laughter in the outset; and knowing that such as these would be blind anyway, he thought it quite as well that they …"
+   }
+  ]
+ }
+]

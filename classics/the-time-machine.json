@@ -1,0 +1,994 @@
+[
+ {
+  "name": "Chapter 1: Introduction",
+  "words": [
+   {
+    "lemma": "misconception",
+    "surface": "misconception",
+    "ipa": "mɪskənˈsɛpʃən",
+    "partOfSpeech": "noun",
+    "meaning": "An idea that is wrong because someone misunderstands the facts.",
+    "sentence": "The geometry, for instance, they taught you at school is founded on a misconception.”"
+   },
+   {
+    "lemma": "argumentative",
+    "surface": "argumentative",
+    "ipa": "ˌɑɹɡjəˈmɛntətɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Often ready to disagree or start a quarrel.",
+    "sentence": "said Filby, an argumentative person with red hair."
+   },
+   {
+    "lemma": "instantaneous",
+    "surface": "instantaneous",
+    "ipa": "ˌɪnstənˈtæniəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Happening so quickly that no time seems to pass.",
+    "sentence": "Can an instantaneous cube exist?”"
+   },
+   {
+    "lemma": "infirmity",
+    "surface": "infirmity",
+    "ipa": "ɪnˈfɝmɪti",
+    "partOfSpeech": "noun",
+    "meaning": "Weakness of body or health, especially caused by old age or illness.",
+    "sentence": "But through a natural infirmity of the flesh, which I will explain to you in a moment, we incline to overlook this fact."
+   },
+   {
+    "lemma": "intermittently",
+    "surface": "intermittently",
+    "ipa": "ˌɪntɝˈmɪtəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Starting and stopping at intervals rather than continuing.",
+    "sentence": "… the former three dimensions and the latter, because it happens that our consciousness moves intermittently in one direction along the latter from the beginning to the end of our lives.”"
+   },
+   {
+    "lemma": "transitory",
+    "surface": "transitory",
+    "ipa": "ˈtɹænzəˌtɔɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Continuing for only a short time before ending or changing.",
+    "sentence": "“Yes, I think I see it now,” he said after some time, brightening in a quite transitory manner."
+   },
+   {
+    "lemma": "vividly",
+    "surface": "vividly",
+    "ipa": "ˈvɪvədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is bright, clear, and easy to imagine.",
+    "sentence": "For instance, if I am recalling an incident very vividly I go back to the instant of its occurrence: I become absent-minded, as you say."
+   },
+   {
+    "lemma": "inkling",
+    "surface": "inkling",
+    "ipa": "ˈɪŋkɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A small amount of knowledge or suspicion about something.",
+    "sentence": "Long ago I had a vague inkling of a machine—” “To travel through Time!”"
+   },
+   {
+    "lemma": "faintly",
+    "surface": "faintly",
+    "ipa": "ˈfeɪntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows very little strength or clarity.",
+    "sentence": "Then, still smiling faintly, and with his hands deep in his trousers pockets, he walked slowly out of the room, and we heard his slippers shuffling down the long passage to his laboratory."
+   },
+   {
+    "lemma": "anecdote",
+    "surface": "anecdote",
+    "ipa": "ˈænəkˌdoʊt",
+    "partOfSpeech": "noun",
+    "meaning": "A brief, often amusing account of something that happened.",
+    "sentence": "… at Burslem, but before he had finished his preface the Time Traveller came back, and Filby’s anecdote collapsed."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 2: The Machine",
+  "words": [
+   {
+    "lemma": "delicately",
+    "surface": "delicately",
+    "ipa": "ˈdɛɫəkətɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a careful, gentle way that avoids damage.",
+    "sentence": "The thing the Time Traveller held in his hand was a glittering metallic framework, scarcely larger than a small clock, and very delicately made."
+   },
+   {
+    "lemma": "subtly",
+    "surface": "subtly",
+    "ipa": "ˈsətəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is small but important or noticeable.",
+    "sentence": "It appears incredible to me that any kind of trick, however subtly conceived and however adroitly done, could have been played upon us under these conditions."
+   },
+   {
+    "lemma": "singularly",
+    "surface": "singularly",
+    "ipa": "ˈsɪŋɡjəɫɝɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is especially noticeable or unusual.",
+    "sentence": "You will notice that it looks singularly askew, and that there is an odd twinkling appearance about this bar, as though it was in some way unreal.”"
+   },
+   {
+    "lemma": "interminable",
+    "surface": "interminable",
+    "ipa": "ˌɪnˈtɝmənəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So long or tiring that it seems it will never end.",
+    "sentence": "So that it was the Psychologist himself who sent forth the model Time Machine on its interminable voyage."
+   },
+   {
+    "lemma": "impartiality",
+    "surface": "impartiality",
+    "ipa": "ˌɪmˌpɑɹʃiˈæɫɪti",
+    "partOfSpeech": "noun",
+    "meaning": "The quality of treating all sides fairly and equally.",
+    "sentence": "“Serious objections,” remarked the Provincial Mayor, with an air of impartiality, turning towards the Time Traveller."
+   },
+   {
+    "lemma": "draughty",
+    "surface": "draughty",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Uncomfortably cold because air slips in through gaps.",
+    "sentence": "And therewith, taking the lamp in his hand, he led the way down the long, draughty corridor to his laboratory."
+   },
+   {
+    "lemma": "incredulous",
+    "surface": "incredulous",
+    "ipa": "ˌɪnˈkɹɛdʒəɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing that you find something too surprising to believe.",
+    "sentence": "… broad head in silhouette, the dance of the shadows, how we all followed him, puzzled but incredulous, and how there in the laboratory we beheld a larger edition of the little mechanism which we …"
+   },
+   {
+    "lemma": "behold",
+    "surface": "beheld",
+    "ipa": "bɪˈhoʊɫd",
+    "partOfSpeech": "verb",
+    "meaning": "To see or look at something, especially something remarkable.",
+    "sentence": "… shadows, how we all followed him, puzzled but incredulous, and how there in the laboratory we beheld a larger edition of the little mechanism which we had seen vanish from before our eyes."
+   },
+   {
+    "lemma": "solemnly",
+    "surface": "solemnly",
+    "ipa": "ˈsɔɫəmɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious manner, without joking or smiling.",
+    "sentence": "I caught Filby’s eye over the shoulder of the Medical Man, and he winked at me solemnly."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 3: The Time Traveller Returns",
+  "words": [
+   {
+    "lemma": "scepticism",
+    "surface": "scepticism",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling that something may not be true or reliable.",
+    "sentence": "Had Filby shown the model and explained the matter in the Time Traveller’s words, we should have shown him far less scepticism."
+   },
+   {
+    "lemma": "deportment",
+    "surface": "deportment",
+    "ipa": "dəˈpɔɹtmənt",
+    "partOfSpeech": "noun",
+    "meaning": "The way someone carries and conducts themselves, especially in public.",
+    "sentence": "The serious people who took him seriously never felt quite sure of his deportment; they were somehow aware that trusting their reputations for judgment with him was like …"
+   },
+   {
+    "lemma": "plausibility",
+    "surface": "plausibility",
+    "ipa": "ˌpɫɔzɪˈbɪɫɪti",
+    "partOfSpeech": "noun",
+    "meaning": "The quality of seeming likely to be true.",
+    "sentence": "… and the next, though its odd potentialities ran, no doubt, in most of our minds: its plausibility, that is, its practical incredibleness, the curious possibilities of anachronism and of utter …"
+   },
+   {
+    "lemma": "aforementioned",
+    "surface": "aforementioned",
+    "ipa": "əˈfɔɹˌmɛnʃənd",
+    "partOfSpeech": "adjective",
+    "meaning": "Named or talked about earlier in the same text or speech.",
+    "sentence": "The other men were Blank, the Editor aforementioned, a certain journalist, and another—a quiet, shy man with a beard—whom I didn’t know, and …"
+   },
+   {
+    "lemma": "footfall",
+    "surface": "footfall",
+    "ipa": "ˈfʊtˌfɔɫ",
+    "partOfSpeech": "noun",
+    "meaning": "The sound made by someone walking.",
+    "sentence": "Again I remarked his lameness and the soft padding sound of his footfall, and standing up in my place, I saw his feet as he went out."
+   },
+   {
+    "lemma": "detest",
+    "surface": "detested",
+    "ipa": "diˈtɛst",
+    "partOfSpeech": "verb",
+    "meaning": "To feel a very strong dislike for someone or something.",
+    "sentence": "I had half a mind to follow, till I remembered how he detested any fuss about himself."
+   },
+   {
+    "lemma": "wonderment",
+    "surface": "wonderment",
+    "ipa": "ˈwəndɝmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of amazed pleasure or surprise.",
+    "sentence": "Conversation was exclamatory for a little while with gaps of wonderment; and then the Editor got fervent in his curiosity."
+   },
+   {
+    "lemma": "joyous",
+    "surface": "joyous",
+    "ipa": "ˈdʒɔɪəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Feeling or showing great pleasure and delight.",
+    "sentence": "They were both the new kind of journalist—very joyous, irreverent young men."
+   },
+   {
+    "lemma": "hilariously",
+    "surface": "hilariously",
+    "ipa": "hɪˈɫɛɹiəsɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that makes people laugh a lot.",
+    "sentence": "“I say,” said the Editor hilariously, “these chaps here say you have been travelling into the middle of next week!"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 4: Time Travelling",
+  "words": [
+   {
+    "lemma": "imminent",
+    "surface": "imminent",
+    "ipa": "ˈɪmənənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very likely to happen within a short time.",
+    "sentence": "I felt the same horrible anticipation, too, of an imminent smash."
+   },
+   {
+    "lemma": "intermittent",
+    "surface": "intermittent",
+    "ipa": "ˌɪntɝˈmɪtənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Happening at intervals, with breaks in between.",
+    "sentence": "Then, in the intermittent darknesses, I saw the moon spinning swiftly through her quarters from new to full, and had a faint glimpse of the circling stars."
+   },
+   {
+    "lemma": "exhilaration",
+    "surface": "exhilaration",
+    "ipa": "ɪɡˌzɪɫɝˈeɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A strong feeling of happiness and energy.",
+    "sentence": "They merged at last into a kind of hysterical exhilaration."
+   },
+   {
+    "lemma": "petulance",
+    "surface": "petulance",
+    "ipa": "ˈpɛtʃəɫəns",
+    "partOfSpeech": "noun",
+    "meaning": "A sulky, touchy mood expressed in childish impatience or irritation.",
+    "sentence": "I told myself that I could never stop, and with a gust of petulance I resolved to stop forthwith."
+   },
+   {
+    "lemma": "forthwith",
+    "surface": "forthwith",
+    "ipa": "ˈfɔɹθˈwɪθ",
+    "partOfSpeech": "adverb",
+    "meaning": "At once, without waiting or doing anything else first.",
+    "sentence": "I told myself that I could never stop, and with a gust of petulance I resolved to stop forthwith."
+   },
+   {
+    "lemma": "innumerable",
+    "surface": "innumerable",
+    "ipa": "ˌɪˈnumɝəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Too many to be counted.",
+    "sentence": "‘Fine hospitality,’ said I, ‘to a man who has travelled innumerable years to see you.’"
+   },
+   {
+    "lemma": "colossal",
+    "surface": "colossal",
+    "ipa": "kəˈɫɑsəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Much larger than usual or expected.",
+    "sentence": "A colossal figure, carved apparently in some white stone, loomed indistinctly beyond the rhododendrons through the hazy downpour."
+   },
+   {
+    "lemma": "temerity",
+    "surface": "temerity",
+    "ipa": "təˈmɛɹəti",
+    "partOfSpeech": "noun",
+    "meaning": "A lack of fear or respect when acting in a difficult situation.",
+    "sentence": "… with the promise of the sun. “I looked up again at the crouching white shape, and the full temerity of my voyage came suddenly upon me."
+   },
+   {
+    "lemma": "slay",
+    "surface": "slain",
+    "ipa": "ˈsɫeɪ",
+    "partOfSpeech": "verb",
+    "meaning": "To kill someone or something with force, especially in a battle.",
+    "sentence": "I might seem some old-world savage animal, only the more dreadful and disgusting for our common likeness—a foul creature to be incontinently slain."
+   },
+   {
+    "lemma": "frantically",
+    "surface": "frantically",
+    "ipa": "ˈfɹænəkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very worried and hurried way.",
+    "sentence": "I turned frantically to the Time Machine, and strove hard to readjust it."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 5: In the Golden Age",
+  "words": [
+   {
+    "lemma": "hitherto",
+    "surface": "hitherto",
+    "ipa": "ˈhɪˌðɝˈtu",
+    "partOfSpeech": "adverb",
+    "meaning": "Up to this point in time.",
+    "sentence": "Happily then, when it was not too late, I thought of a danger I had hitherto forgotten, and reaching over the bars of the machine I unscrewed the little levers that would …"
+   },
+   {
+    "lemma": "astonish",
+    "surface": "astonished",
+    "ipa": "əˈstɑnɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To surprise someone very much.",
+    "sentence": "At once a quaintly pretty little figure in chequered purple and white followed my gesture, and then astonished me by imitating the sound of thunder."
+   },
+   {
+    "lemma": "abruptly",
+    "surface": "abruptly",
+    "ipa": "əˈbɹəptɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Very suddenly, often in a surprising or rude way.",
+    "sentence": "The question had come into my mind abruptly: were these creatures fools?"
+   },
+   {
+    "lemma": "edifice",
+    "surface": "edifice",
+    "ipa": "ˈɛdəfəs",
+    "partOfSpeech": "noun",
+    "meaning": "A large, impressive building, especially one with public importance.",
+    "sentence": "… which had seemed to watch me all the while with a smile at my astonishment, towards a vast grey edifice of fretted stone."
+   },
+   {
+    "lemma": "profoundly",
+    "surface": "profoundly",
+    "ipa": "pɹoʊˈfaʊndɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "To a very great degree, especially emotionally or intellectually.",
+    "sentence": "As I went with them the memory of my confident anticipations of a profoundly grave and intellectual posterity came, with irresistible merriment, to my mind."
+   },
+   {
+    "lemma": "silky",
+    "surface": "silky",
+    "ipa": "ˈsɪɫki",
+    "partOfSpeech": "adjective",
+    "meaning": "Very smooth and soft, like fine cloth.",
+    "sentence": "All were clad in the same soft, and yet strong, silky material."
+   },
+   {
+    "lemma": "uncivil",
+    "surface": "uncivil",
+    "ipa": "ənˈsɪvəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Rude or discourteous in speech or behavior.",
+    "sentence": "… to make the exquisite little sounds of their language caused an immense amount of genuine, if uncivil, amusement."
+   },
+   {
+    "lemma": "fatigued",
+    "surface": "fatigued",
+    "ipa": "fəˈtiɡd",
+    "partOfSpeech": "adjective",
+    "meaning": "Very tired after effort or lack of rest.",
+    "sentence": "And very little doses I found they were before long, for I never met people more indolent or more easily fatigued."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 6: The Sunset of Mankind",
+  "words": [
+   {
+    "lemma": "astonishment",
+    "surface": "astonishment",
+    "ipa": "əˈstɑnɪʃmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of very great surprise.",
+    "sentence": "They would come to me with eager cries of astonishment, like children, but, like children they would soon stop examining me, and wander away after some other toy."
+   },
+   {
+    "lemma": "speedily",
+    "surface": "speedily",
+    "ipa": "ˈspidəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a quick way, with little delay.",
+    "sentence": "It is odd, too, how speedily I came to disregard these little people."
+   },
+   {
+    "lemma": "sunlit",
+    "surface": "sunlit",
+    "ipa": "ˈsənˌɫɪt",
+    "partOfSpeech": "adjective",
+    "meaning": "Bright because sunlight falls directly upon it.",
+    "sentence": "I went out through the portal into the sunlit world again as soon as my hunger was satisfied."
+   },
+   {
+    "lemma": "gesticulate",
+    "surface": "gesticulated",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To make expressive movements with the hands and arms while speaking.",
+    "sentence": "… who would follow me a little distance, chatter and laugh about me, and, having smiled and gesticulated in a friendly way, leave me again to my own devices."
+   },
+   {
+    "lemma": "girlish",
+    "surface": "girlish",
+    "ipa": "ˈɡɝɫɪʃ",
+    "partOfSpeech": "adjective",
+    "meaning": "Having qualities or behavior traditionally associated with young girls.",
+    "sentence": "Then, in a flash, I perceived that all had the same form of costume, the same soft hairless visage, and the same girlish rotundity of limb."
+   },
+   {
+    "lemma": "abundant",
+    "surface": "abundant",
+    "ipa": "əˈbəndənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Existing in very large amounts; more than enough.",
+    "sentence": "I judged then that the children of that time were extremely precocious, physically at least, and I found afterwards abundant verification of my opinion."
+   },
+   {
+    "lemma": "resemblance",
+    "surface": "resemblance",
+    "ipa": "ɹiˈzɛmbɫəns",
+    "partOfSpeech": "noun",
+    "meaning": "The way two people or things look or seem alike.",
+    "sentence": "“Seeing the ease and security in which these people were living, I felt that this close resemblance of the sexes was after all what one would expect; for the strength of a man and the softness …"
+   },
+   {
+    "lemma": "therein",
+    "surface": "therein",
+    "ipa": "ðɛˈɹɪn",
+    "partOfSpeech": "adverb",
+    "meaning": "In the place, document, or thing just mentioned.",
+    "sentence": "And the institution of the family, and the emotions that arise therein, the fierce jealousy, the tenderness for offspring, parental self-devotion, all found their …"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 7: A Sudden Shock",
+  "words": [
+   {
+    "lemma": "instinctively",
+    "surface": "instinctively",
+    "ipa": "ˌɪnˈstɪŋktɪvˌɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that comes naturally, without planning or careful thought.",
+    "sentence": "All the time, with the certainty that sometimes comes with excessive dread, I knew that such assurance was folly, knew instinctively that the machine was removed out of my reach."
+   },
+   {
+    "lemma": "moonlit",
+    "surface": "moonlit",
+    "ipa": "ˈmunˌɫɪt",
+    "partOfSpeech": "adjective",
+    "meaning": "Shining with light from the moon.",
+    "sentence": "Not a creature seemed to be stirring in that moonlit world."
+   },
+   {
+    "lemma": "unsuspected",
+    "surface": "unsuspected",
+    "ipa": "ˌənsəˈspɛktɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not known or believed to exist until it is discovered.",
+    "sentence": "That is what dismayed me: the sense of some hitherto unsuspected power, through whose intervention my invention had vanished."
+   },
+   {
+    "lemma": "frenzy",
+    "surface": "frenzy",
+    "ipa": "ˈfɹɛnzi",
+    "partOfSpeech": "noun",
+    "meaning": "A state of great excitement or activity without control.",
+    "sentence": "“I think I must have had a kind of frenzy."
+   },
+   {
+    "lemma": "inarticulate",
+    "surface": "inarticulate",
+    "ipa": "ˌɪnɑɹˈtɪkjəɫət",
+    "partOfSpeech": "adjective",
+    "meaning": "Unable to put thoughts or feelings into clear words.",
+    "sentence": "I have no doubt they found my second appearance strange enough, coming suddenly out of the quiet darkness with inarticulate noises and the splutter and flare of a match."
+   },
+   {
+    "lemma": "stolid",
+    "surface": "stolid",
+    "ipa": "ˈstɑɫəd",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing little emotion or excitement, even in difficult situations.",
+    "sentence": "They all failed to understand my gestures; some were simply stolid, some thought it was a jest and laughed at me."
+   },
+   {
+    "lemma": "beget",
+    "surface": "begotten",
+    "ipa": "bɪˈɡɛt",
+    "partOfSpeech": "verb",
+    "meaning": "To cause something to happen or create something new.",
+    "sentence": "It was a foolish impulse, but the devil begotten of fear and blind anger was ill curbed and still eager to take advantage of my perplexity."
+   },
+   {
+    "lemma": "perplexity",
+    "surface": "perplexity",
+    "ipa": "pɝˈpɫɛksəti",
+    "partOfSpeech": "noun",
+    "meaning": "A state of being puzzled and unable to understand something.",
+    "sentence": "It was a foolish impulse, but the devil begotten of fear and blind anger was ill curbed and still eager to take advantage of my perplexity."
+   },
+   {
+    "lemma": "aimlessly",
+    "surface": "aimlessly",
+    "ipa": "ˈeɪmɫəsɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without a clear plan, goal, or place to go.",
+    "sentence": "“I got up after a time, and began walking aimlessly through the bushes towards the hill again."
+   },
+   {
+    "lemma": "avoidance",
+    "surface": "avoidance",
+    "ipa": "əˈvɔɪdəns",
+    "partOfSpeech": "noun",
+    "meaning": "The act of staying away from something or someone on purpose.",
+    "sentence": "Yet I felt tolerably sure of the avoidance."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 8: Explanation",
+  "words": [
+   {
+    "lemma": "vestige",
+    "surface": "vestige",
+    "ipa": "ˈvɛstɪdʒ",
+    "partOfSpeech": "noun",
+    "meaning": "A small part left from something that has mostly disappeared.",
+    "sentence": "And the little people displayed no vestige of a creative tendency."
+   },
+   {
+    "lemma": "chiefly",
+    "surface": "chiefly",
+    "ipa": "ˈtʃifɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "More than anything or anyone else.",
+    "sentence": "We were soon seated together in a little stone arbour, engaged in conversation, chiefly of smiles."
+   },
+   {
+    "lemma": "flirtation",
+    "surface": "flirtation",
+    "ipa": "fɫɝˈteɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A brief, lighthearted show of romantic interest in someone.",
+    "sentence": "I had not, I said to myself, come into the future to carry on a miniature flirtation."
+   },
+   {
+    "lemma": "inflict",
+    "surface": "inflicted",
+    "ipa": "ˌɪnˈfɫɪkt",
+    "partOfSpeech": "verb",
+    "meaning": "To make someone suffer pain, damage or something unpleasant.",
+    "sentence": "Until it was too late, I did not clearly know what I had inflicted upon her when I left her."
+   },
+   {
+    "lemma": "pallor",
+    "surface": "pallor",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "An unhealthy, washed-out paleness of the face, from fear, illness or shock.",
+    "sentence": "“The moon was setting, and the dying moonlight and the first pallor of dawn were mingled in a ghastly half-light."
+   },
+   {
+    "lemma": "inky",
+    "surface": "inky",
+    "ipa": "ˈɪŋki",
+    "partOfSpeech": "adjective",
+    "meaning": "Very dark, black, or marked with ink.",
+    "sentence": "The bushes were inky black, the ground a sombre grey, the sky colourless and cheerless."
+   },
+   {
+    "lemma": "hastily",
+    "surface": "hastily",
+    "ipa": "ˈheɪstəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Quickly and without taking enough care.",
+    "sentence": "They moved hastily."
+   },
+   {
+    "lemma": "indistinct",
+    "surface": "indistinct",
+    "ipa": "ˌɪndɪˈstɪŋkt",
+    "partOfSpeech": "adjective",
+    "meaning": "Difficult to see, hear, or recognize clearly.",
+    "sentence": "The dawn was still indistinct, you must understand."
+   },
+   {
+    "lemma": "keenly",
+    "surface": "keenly",
+    "ipa": "ˈkinɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With strong interest, feeling, or awareness.",
+    "sentence": "“As the eastern sky grew brighter, and the light of the day came on and its vivid colouring returned upon the world once more, I scanned the view keenly."
+   },
+   {
+    "lemma": "unsatisfying",
+    "surface": "unsatisfying",
+    "ipa": "ənˈsætɪsˌfaɪɪŋ",
+    "partOfSpeech": "adjective",
+    "meaning": "Failing to give the pleasure or answer that was wanted.",
+    "sentence": "But the jest was unsatisfying, and I was thinking of these figures all the morning, until Weena’s rescue drove them out of my head."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 9: The Morlocks",
+  "words": [
+   {
+    "lemma": "manifestly",
+    "surface": "manifestly",
+    "ipa": "ˈmænəfɛstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is clear and obvious to everyone.",
+    "sentence": "“It may seem odd to you, but it was two days before I could follow up the new-found clue in what was manifestly the proper way."
+   },
+   {
+    "lemma": "amazement",
+    "surface": "amazement",
+    "ipa": "əˈmeɪzmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A strong feeling of surprise, often mixed with wonder.",
+    "sentence": "At first she watched me in amazement."
+   },
+   {
+    "lemma": "flee",
+    "surface": "fled",
+    "ipa": "ˈfɫi",
+    "partOfSpeech": "verb",
+    "meaning": "To run away from danger or a bad place, usually in fear.",
+    "sentence": "But, so soon as I struck a match in order to see them, they fled incontinently, vanishing into dark gutters and tunnels, from which their eyes glared at me in the strangest fashion."
+   },
+   {
+    "lemma": "vista",
+    "surface": "vista",
+    "ipa": "ˈvɪstə",
+    "partOfSpeech": "noun",
+    "meaning": "A long, beautiful view, usually of countryside or a distant place.",
+    "sentence": "Some way down the central vista was a little table of white metal, laid with what seemed a meal."
+   },
+   {
+    "lemma": "bewilderment",
+    "surface": "bewilderment",
+    "ipa": "bɪˈwɪɫdɝmənt",
+    "partOfSpeech": "noun",
+    "meaning": "A state of being unable to understand what is happening.",
+    "sentence": "—as they stared in their blindness and bewilderment."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 10: When Night Came",
+  "words": [
+   {
+    "lemma": "loathe",
+    "surface": "loathed",
+    "ipa": "ˈɫoʊð",
+    "partOfSpeech": "verb",
+    "meaning": "To feel intense dislike for someone or something.",
+    "sentence": "Instinctively I loathed them."
+   },
+   {
+    "lemma": "futility",
+    "surface": "futility",
+    "ipa": "fjuˈtɪɫəti",
+    "partOfSpeech": "noun",
+    "meaning": "The state of being useless or unable to succeed.",
+    "sentence": "The Eloi, like the Carlovignan kings, had decayed to a mere beautiful futility."
+   },
+   {
+    "lemma": "intolerable",
+    "surface": "intolerable",
+    "ipa": "ˌɪnˈtɑɫɝəbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So bad or painful that it cannot be accepted.",
+    "sentence": "They still possessed the earth on sufferance: since the Morlocks, subterranean for innumerable generations, had come at last to find the daylit surface intolerable."
+   },
+   {
+    "lemma": "habitual",
+    "surface": "habitual",
+    "ipa": "həˈbɪtʃuəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Done regularly because it has become a usual way of acting.",
+    "sentence": "And the Morlocks made their garments, I inferred, and maintained them in their habitual needs, perhaps through the survival of an old habit of service."
+   },
+   {
+    "lemma": "anew",
+    "surface": "anew",
+    "ipa": "əˈnu",
+    "partOfSpeech": "adverb",
+    "meaning": "In a new way or for another time.",
+    "sentence": "Already the Eloi had begun to learn one old lesson anew."
+   },
+   {
+    "lemma": "deceptively",
+    "surface": "deceptively",
+    "ipa": "dɪˈsɛptɪvɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that makes something seem easier or less than it is.",
+    "sentence": "I had first seen the place on a moist afternoon when distances are deceptively diminished."
+   },
+   {
+    "lemma": "imperceptible",
+    "surface": "imperceptible",
+    "ipa": "ˌɪmpɝˈsɛptɪbəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So small or quiet that people cannot notice it.",
+    "sentence": "All the old constellations had gone from the sky, however: that slow movement which is imperceptible in a hundred human lifetimes, had long since rearranged them in unfamiliar groupings."
+   },
+   {
+    "lemma": "yore",
+    "surface": "yore",
+    "ipa": "ˈjɔɹ",
+    "partOfSpeech": "noun",
+    "meaning": "A time far in the past.",
+    "sentence": "But the Milky Way, it seemed to me, was still the same tattered streamer of star-dust as of yore."
+   },
+   {
+    "lemma": "dwelling",
+    "surface": "dwelling",
+    "ipa": "ˈdwɛɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A house, flat or other place where people live.",
+    "sentence": "And turning such schemes over in my mind I pursued our way towards the building which my fancy had chosen as our dwelling."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 11: The Palace of Green Porcelain",
+  "words": [
+   {
+    "lemma": "gaunt",
+    "surface": "gaunt",
+    "ipa": "ˈɡɔnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very thin and bony, often from illness or hunger.",
+    "sentence": "Then I perceived, standing strange and gaunt in the centre of the hall, what was clearly the lower part of a huge skeleton."
+   },
+   {
+    "lemma": "vastly",
+    "surface": "vastly",
+    "ipa": "ˈvæstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "By a very large amount or degree.",
+    "sentence": "To me, at least in my present circumstances, these would be vastly more interesting than this spectacle of old-time geology in decay."
+   },
+   {
+    "lemma": "inventive",
+    "surface": "inventive",
+    "ipa": "ˌɪnˈvɛntɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Able to think of clever and original ways to do things.",
+    "sentence": "For I am naturally inventive, as you know."
+   },
+   {
+    "lemma": "immemorial",
+    "surface": "immemorial",
+    "ipa": "ˌɪməˈmɔɹiəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "So old that nobody can remember when it began.",
+    "sentence": "“Now, I still think that for this box of matches to have escaped the wear of time for immemorial years was a most strange, as for me it was a most fortunate, thing."
+   },
+   {
+    "lemma": "hermetically",
+    "surface": "hermetically",
+    "ipa": "hɝˈmɛtɪkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that lets no air or liquid pass through.",
+    "sentence": "I found it in a sealed jar, that by chance, I suppose, had been really hermetically sealed."
+   },
+   {
+    "lemma": "perish",
+    "surface": "perished",
+    "ipa": "ˈpɛɹɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To die, especially in a disaster or through great hardship.",
+    "sentence": "It reminded me of a sepia painting I had once seen done from the ink of a fossil Belemnite that must have perished and become fossilised millions of years ago."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 12: In the Darkness",
+  "words": [
+   {
+    "lemma": "reluctantly",
+    "surface": "reluctantly",
+    "ipa": "ɹɪˈɫəktəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows you do not want to act.",
+    "sentence": "Yet it was evident that if I was to flourish matches with my hands I should have to abandon my firewood; so, rather reluctantly, I put it down."
+   },
+   {
+    "lemma": "ingenious",
+    "surface": "ingenious",
+    "ipa": "ˌɪnˈdʒinjəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Very clever at finding new and effective ways to solve problems.",
+    "sentence": "I was to discover the atrocious folly of this proceeding, but it came to my mind as an ingenious move for covering our retreat."
+   },
+   {
+    "lemma": "grimly",
+    "surface": "grimly",
+    "ipa": "ˈɡɹɪmɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a stern or determined manner, without showing hope.",
+    "sentence": "I pushed on grimly."
+   },
+   {
+    "lemma": "encamp",
+    "surface": "encamp",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "To settle temporarily in a place, usually in tents or outdoors.",
+    "sentence": "I determined to build a fire and encamp where we were."
+   },
+   {
+    "lemma": "exertion",
+    "surface": "exertion",
+    "ipa": "ɪɡˈzɝʃən",
+    "partOfSpeech": "noun",
+    "meaning": "The use of strength or effort to do something.",
+    "sentence": "I felt very weary after my exertion, and sat down."
+   },
+   {
+    "lemma": "incessant",
+    "surface": "incessant",
+    "ipa": "ˌɪnˈsɛsənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Never stopping, often in an annoying way.",
+    "sentence": "… my feet—and then I recognised, with incredulous surprise, that the others were running, in an incessant stream, as it seemed, from behind me, and away through the wood in front."
+   },
+   {
+    "lemma": "writhe",
+    "surface": "writhing",
+    "ipa": "ˈɹɪθ",
+    "partOfSpeech": "verb",
+    "meaning": "To twist your body repeatedly because of pain or strong distress.",
+    "sentence": "Beyond this was another arm of the burning forest, with yellow tongues already writhing from it, completely encircling the space with a fence of fire."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 13: The Trap of the White Sphinx",
+  "words": [
+   {
+    "lemma": "magnificent",
+    "surface": "magnificent",
+    "ipa": "mæɡˈnɪfəsənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Extremely beautiful, grand and impressive in a way that fills people with admiration.",
+    "sentence": "Here was the same beautiful scene, the same abundant foliage, the same splendid palaces and magnificent ruins, the same silver river running between its fertile banks."
+   },
+   {
+    "lemma": "steadfastly",
+    "surface": "steadfastly",
+    "ipa": "ˈstɛdˌfæstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a firm way that does not weaken or change.",
+    "sentence": "It had set itself steadfastly towards comfort and ease, a balanced society with security and permanency as its watchword, it had attained its hopes—to come to this at last."
+   },
+   {
+    "lemma": "versatility",
+    "surface": "versatility",
+    "ipa": "ˌvɝsəˈtɪɫəti",
+    "partOfSpeech": "noun",
+    "meaning": "The ability to adapt or be useful in many different ways.",
+    "sentence": "“It is a law of nature we overlook, that intellectual versatility is the compensation for change, danger, and trouble."
+   },
+   {
+    "lemma": "gleefully",
+    "surface": "gleefully",
+    "ipa": "ˈɡɫifəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows excited happiness, sometimes at another's trouble.",
+    "sentence": "At that I chuckled gleefully."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 14: The Further Vision",
+  "words": [
+   {
+    "lemma": "momentary",
+    "surface": "momentary",
+    "ipa": "ˈmoʊmənˌtɛɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Lasting for only a very short time.",
+    "sentence": "At last, some time before I stopped, the sun, red and very large, halted motionless upon the horizon, a vast dome glowing with a dull heat, and now and then suffering a momentary extinction."
+   },
+   {
+    "lemma": "aghast",
+    "surface": "aghast",
+    "ipa": "əˈɡæst",
+    "partOfSpeech": "adjective",
+    "meaning": "Filled with sudden horror or shock.",
+    "sentence": "For a minute perhaps I stared aghast at this blackness that was creeping over the day, and then I realised that an eclipse was beginning."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 16: After the Story",
+  "words": [
+   {
+    "lemma": "translucent",
+    "surface": "translucent",
+    "ipa": "tɹænˈsɫusənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Allowing light through without showing clear shapes.",
+    "sentence": "There in the flickering light of the lamp was the machine sure enough, squat, ugly, and askew, a thing of brass, ebony, ivory, and translucent glimmering quartz."
+   },
+   {
+    "lemma": "bough",
+    "surface": "bough",
+    "ipa": "ˈbaʊ",
+    "partOfSpeech": "noun",
+    "meaning": "A thick branch growing from the main trunk of a tree.",
+    "sentence": "At that the squat substantial-looking mass swayed like a bough shaken by the wind."
+   },
+   {
+    "lemma": "meddle",
+    "surface": "meddle",
+    "ipa": "ˈmɛdəɫ",
+    "partOfSpeech": "verb",
+    "meaning": "To involve yourself in matters that do not concern you.",
+    "sentence": "Its instability startled me extremely, and I had a queer reminiscence of the childish days when I used to be forbidden to meddle."
+   },
+   {
+    "lemma": "frightfully",
+    "surface": "frightfully",
+    "ipa": "ˈfɹaɪtfəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "To a very great degree; often used to add emphasis.",
+    "sentence": "“I’m frightfully busy,” said he, “with that thing in there.”"
+   },
+   {
+    "lemma": "ghostly",
+    "surface": "ghostly",
+    "ipa": "ˈɡoʊstɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Pale or strange in a way that seems connected with the dead.",
+    "sentence": "I seemed to see a ghostly, indistinct figure sitting in a whirling mass of black and brass for a moment—a figure so …"
+   }
+  ]
+ },
+ {
+  "name": "Epilogue",
+  "words": [
+   {
+    "lemma": "wearisome",
+    "surface": "wearisome",
+    "ipa": "ˈwɪɹisəm",
+    "partOfSpeech": "adjective",
+    "meaning": "So dull or demanding that it makes you feel mentally tired.",
+    "sentence": "Or did he go forward, into one of the nearer ages, in which men are still men, but with the riddles of our own time answered and its wearisome problems solved?"
+   },
+   {
+    "lemma": "fragmentary",
+    "surface": "fragmentary",
+    "ipa": "ˈfɹæɡmənˌtɛɹi",
+    "partOfSpeech": "adjective",
+    "meaning": "Existing only in separate, incomplete parts.",
+    "sentence": "Into the manhood of the race: for I, for my own part, cannot think that these latter days of weak experiment, fragmentary theory, and mutual discord are indeed man’s culminating time!"
+   }
+  ]
+ }
+]

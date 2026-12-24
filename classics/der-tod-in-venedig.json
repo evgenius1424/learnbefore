@@ -1,0 +1,442 @@
+[
+ {
+  "name": "Erstes Kapitel",
+  "words": [
+   {
+    "lemma": "Miene",
+    "surface": "Miene",
+    "article": "die",
+    "ipa": "ˈmiːnə",
+    "partOfSpeech": "noun",
+    "meaning": "Die Art, wie jemand durch sein Gesicht Gefühle oder Gedanken zeigt.",
+    "sentence": "… Frühlingsnachmittag des Jahres 19.., das unserem Kontinent monatelang eine so gefahrdrohende Miene zeigte, von seiner Wohnung in der Prinz-Regentenstraße zu München aus, allein einen weiteren …"
+   },
+   {
+    "lemma": "Umsicht",
+    "surface": "Umsicht",
+    "article": "die",
+    "ipa": "ˈʊmˌzɪçt",
+    "partOfSpeech": "noun",
+    "meaning": "Die Fähigkeit, ruhig vorauszudenken und Gefahren zu vermeiden.",
+    "sentence": "Überreizt von der schwierigen und gefährlichen, eben jetzt eine höchste Behutsamkeit, Umsicht, Eindringlichkeit und Genauigkeit des Willens erfordernden Arbeit der Vormittagsstunden, hatte …"
+   },
+   {
+    "lemma": "Beredsamkeit",
+    "surface": "Beredsamkeit",
+    "article": "die",
+    "ipa": "bəˈʁeːtzaːmkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Die Fähigkeit, überzeugend und schön zu sprechen.",
+    "sentence": "… Triebwerks in seinem Innern, jenem »motus animi continuus«, worin nach Cicero das Wesen der Beredsamkeit besteht, auch nach der Mittagsmahlzeit nicht Einhalt zu tun vermocht und den entlastenden …"
+   },
+   {
+    "lemma": "vermögen",
+    "surface": "vermocht",
+    "ipa": "fɛəˈmøːɡŋ̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas tun können, oft trotz Schwierigkeiten oder Widerstand.",
+    "sentence": "… Cicero das Wesen der Beredsamkeit besteht, auch nach der Mittagsmahlzeit nicht Einhalt zu tun vermocht und den entlastenden Schlummer nicht gefunden, der ihm, bei zunehmender Abnutzbarkeit seiner …"
+   },
+   {
+    "lemma": "Schlummer",
+    "surface": "Schlummer",
+    "article": "der",
+    "ipa": "ˈʃlʊmɐ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein kurzer, ruhiger Schlaf, oft am Tag.",
+    "sentence": "… besteht, auch nach der Mittagsmahlzeit nicht Einhalt zu tun vermocht und den entlastenden Schlummer nicht gefunden, der ihm, bei zunehmender Abnutzbarkeit seiner Kräfte, einmal untertags so …"
+   },
+   {
+    "lemma": "zart",
+    "surface": "zart",
+    "ipa": "tsaːrt",
+    "partOfSpeech": "adjective",
+    "meaning": "Fein und leicht verletzbar oder angenehm weich im Gefühl.",
+    "sentence": "Der Englische Garten, obgleich nur erst zart belaubt, war dumpfig wie im August und in der Nähe der Stadt voller Wagen und Spaziergänger gewesen."
+   },
+   {
+    "lemma": "volkstümlich",
+    "surface": "volkstümlich",
+    "ipa": "ˈfɔlkstyːmlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Einfach und beliebt bei vielen Menschen, oft mit Bezug zu ihrer Kultur.",
+    "sentence": "… wohin stillere und stillere Wege ihn geführt, hatte Aschenbach eine kleine Weile den volkstümlich belebten Wirtsgarten überblickt, an dessen Rande einige Droschken und Equipagen hielten, …"
+   },
+   {
+    "lemma": "beleben",
+    "surface": "belebten",
+    "ipa": "bəˈleːbn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas oder jemanden frischer, munterer oder spannender machen.",
+    "sentence": "… stillere und stillere Wege ihn geführt, hatte Aschenbach eine kleine Weile den volkstümlich belebten Wirtsgarten überblickt, an dessen Rande einige Droschken und Equipagen hielten, hatte von dort …"
+   },
+   {
+    "lemma": "überblicken",
+    "surface": "überblickt",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas in seiner Größe oder seinem Zusammenhang sehen und verstehen.",
+    "sentence": "… Wege ihn geführt, hatte Aschenbach eine kleine Weile den volkstümlich belebten Wirtsgarten überblickt, an dessen Rande einige Droschken und Equipagen hielten, hatte von dort bei sinkender Sonne …"
+   },
+   {
+    "lemma": "gleißen",
+    "surface": "gleißend",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Sehr hell und stark glänzen.",
+    "sentence": "Weder auf der gepflasterten Ungererstraße, deren Schienengeleise sich einsam gleißend gegen Schwabing erstreckten, noch auf der Föhringer Chaussee war ein Fuhrwerk zu sehen; hinter …"
+   }
+  ]
+ },
+ {
+  "name": "Zweites Kapitel",
+  "words": [
+   {
+    "lemma": "sittlich",
+    "surface": "sittlicher",
+    "ipa": "ˈzɪtlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Nach bestimmten Vorstellungen von richtigem und falschem Verhalten.",
+    "sentence": "… die »Ein Elender« überschrieben ist und einer ganzen dankbaren Jugend die Möglichkeit sittlicher Entschlossenheit jenseits der tiefsten Erkenntnis zeigte; der Verfasser endlich (und damit …"
+   },
+   {
+    "lemma": "Entschlossenheit",
+    "surface": "Entschlossenheit",
+    "article": "die",
+    "ipa": "ɛntˈʃlɔsn̩haɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Der starke Wille, etwas zu tun und nicht aufzugeben.",
+    "sentence": "… Elender« überschrieben ist und einer ganzen dankbaren Jugend die Möglichkeit sittlicher Entschlossenheit jenseits der tiefsten Erkenntnis zeigte; der Verfasser endlich (und damit sind die Werke …"
+   },
+   {
+    "lemma": "leidenschaftlich",
+    "surface": "leidenschaftlichen",
+    "ipa": "ˈlaɪ̯dn̩ʃaftlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit viel Gefühl und innerer Kraft; oft so stark, dass es andere mitreißt.",
+    "sentence": "… der Verfasser endlich (und damit sind die Werke seiner Reifezeit kurz bezeichnet) der leidenschaftlichen Abhandlung über »Geist und Kunst«, deren ordnende Kraft und antithetische Beredsamkeit …"
+   },
+   {
+    "lemma": "naiv",
+    "surface": "naive",
+    "ipa": "na.ˈiːf",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand glaubt zu leicht an das Gute oder kennt die Wirklichkeit wenig.",
+    "sentence": "… Beredsamkeit ernste Beurteiler vermochte, sie unmittelbar neben Schillers Raisonnement über naive und sentimentalische Dichtung zu stellen: Gustav Aschenbach also war zu L., einer Kreisstadt der …"
+   },
+   {
+    "lemma": "straff",
+    "surface": "straffes",
+    "ipa": "ʃtʁaf",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas ist so fest, dass es sich kaum bewegen oder dehnen lässt.",
+    "sentence": "Seine Vorfahren waren Offiziere, Richter, Verwaltungsfunktionäre gewesen, Männer, die im Dienste des Königs, des Staates, ihr straffes, anständig karges Leben geführt hatten."
+   },
+   {
+    "lemma": "karg",
+    "surface": "karges",
+    "ipa": "kaʁk",
+    "partOfSpeech": "adjective",
+    "meaning": "Einfach und ohne viel Ausstattung, Nahrung oder Pflanzen.",
+    "sentence": "Seine Vorfahren waren Offiziere, Richter, Verwaltungsfunktionäre gewesen, Männer, die im Dienste des Königs, des Staates, ihr straffes, anständig karges Leben geführt hatten."
+   },
+   {
+    "lemma": "innig",
+    "surface": "Innigere",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Von starken, warmen Gefühlen geprägt.",
+    "sentence": "Innigere Geistigkeit hatte sich einmal, in der Person eines Predigers, unter ihnen verkörpert; …"
+   },
+   {
+    "lemma": "verkörpern",
+    "surface": "verkörpert",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Eine Idee oder Eigenschaft in besonderer Weise zeigen.",
+    "sentence": "Innigere Geistigkeit hatte sich einmal, in der Person eines Predigers, unter ihnen verkörpert; rascheres, sinnlicheres Blut war der Familie in der vorigen Generation durch die Mutter des …"
+   },
+   {
+    "lemma": "sinnlich",
+    "surface": "sinnlicheres",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Stark auf körperliche Gefühle und angenehme Eindrücke gerichtet.",
+    "sentence": "… hatte sich einmal, in der Person eines Predigers, unter ihnen verkörpert; rascheres, sinnlicheres Blut war der Familie in der vorigen Generation durch die Mutter des Dichters, Tochter eines …"
+   },
+   {
+    "lemma": "Vermählung",
+    "surface": "Vermählung",
+    "article": "die",
+    "ipa": "ˌfɛɐ̯ˈmɛːlʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Eine feierliche Verbindung zweier Menschen durch eine Heirat.",
+    "sentence": "Die Vermählung dienstlich nüchterner Gewissenhaftigkeit mit dunkleren, feurigeren Impulsen ließ einen Künstler und diesen besonderen Künstler erstehen."
+   }
+  ]
+ },
+ {
+  "name": "Drittes Kapitel",
+  "words": [
+   {
+    "lemma": "zerlumpt",
+    "surface": "zerlumptem",
+    "ipa": "t͡sɛɐ̯ˈlʊmpt",
+    "partOfSpeech": "adjective",
+    "meaning": "Kleidung ist alt, zerrissen und hängt in Stücken herab.",
+    "sentence": "… einigen Jahren gerühmten Insel der Adria, unfern der istrischen Küste gelegen, mit farbig zerlumptem, in wildfremden Lauten redendem Landvolk und schön zerrissenen Klippenpartien dort, wo das …"
+   },
+   {
+    "lemma": "wildfremd",
+    "surface": "wildfremden",
+    "ipa": "ˈvɪltˈfʁɛmt",
+    "partOfSpeech": "adjective",
+    "meaning": "So unbekannt, dass man noch nie mit der Person gesprochen hat.",
+    "sentence": "… gerühmten Insel der Adria, unfern der istrischen Küste gelegen, mit farbig zerlumptem, in wildfremden Lauten redendem Landvolk und schön zerrissenen Klippenpartien dort, wo das Meer offen war."
+   },
+   {
+    "lemma": "verdrießen",
+    "surface": "verdrossen",
+    "ipa": "fɛɐ̯ˈdʁiːsn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas macht jemanden unzufrieden oder traurig.",
+    "sentence": "… jenes ruhevoll innigen Verhältnisses zum Meere, das nur ein sanfter, sandiger Strand gewährt, verdrossen ihn, ließen ihn nicht das Bewußtsein gewinnen, den Ort seiner Bestimmung getroffen zu haben; …"
+   },
+   {
+    "lemma": "beunruhigen",
+    "surface": "beunruhigte",
+    "ipa": "bəˈʊnʁuiɡən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas lässt jemanden fürchten, dass etwas Schlimmes passieren könnte.",
+    "sentence": "… Bestimmung getroffen zu haben; ein Zug seines Innern, ihm war noch nicht deutlich, wohin, beunruhigte ihn, er studierte Schiffsverbindungen, er blickte suchend umher, und auf einmal, zugleich …"
+   },
+   {
+    "lemma": "sogleich",
+    "surface": "sogleich",
+    "ipa": "zoˈɡlaɪ̯ç",
+    "partOfSpeech": "adverb",
+    "meaning": "Ohne Zeit zu verlieren oder erst später.",
+    "sentence": "… in dunstiger Frühe über die Wasser in den Kriegshafen zurück, und er ging dort nur an Land, um sogleich über einen Brettersteg das feuchte Verdeck eines Schiffes zu beschreiten, das unter Dampf zur …"
+   },
+   {
+    "lemma": "düster",
+    "surface": "düster",
+    "ipa": "ˈdyːstər",
+    "partOfSpeech": "adjective",
+    "meaning": "Dunkel und so traurig, dass es Angst oder Hoffnungslosigkeit weckt.",
+    "sentence": "Es war ein betagtes Fahrzeug italienischer Nationalität, veraltet, rußig und düster."
+   },
+   {
+    "lemma": "bucklig",
+    "surface": "buckligen",
+    "ipa": "ˈbʊklɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit einem oder mehreren runden Höckern auf dem Rücken oder Boden.",
+    "sentence": "… Koje des inneren Raumes, wohin Aschenbach sofort nach Betreten des Schiffes von einem buckligen und unreinlichen Matrosen mit grinsender Höflichkeit genötigt wurde, saß hinter einem Tische, …"
+   },
+   {
+    "lemma": "Physiognomie",
+    "surface": "Physiognomie",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Die Form und der Ausdruck eines Gesichts, an denen man etwas zu erkennen glaubt.",
+    "sentence": "… in der Stirn und einen Zigarettenstummel im Mundwinkel, ein ziegenbärtiger Mann von der Physiognomie eines altmodischen Zirkusdirektors, der mit grimassenhaft leichtem Geschäftsgebaren die …"
+   },
+   {
+    "lemma": "recken",
+    "surface": "reckte",
+    "ipa": "ˈʁɛkən",
+    "partOfSpeech": "verb",
+    "meaning": "Arme, Beine oder den Körper weit und kräftig strecken.",
+    "sentence": "»Nach Venedig!« wiederholte er Aschenbachs Ansuchen, indem er den Arm reckte und die Feder in den breiigen Restinhalt eines schräg geneigten Tintenfasses stieß."
+   },
+   {
+    "lemma": "geneigt",
+    "surface": "geneigten",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Wahrscheinlich bereit, etwas zu tun oder etwas gut zu finden.",
+    "sentence": "»Nach Venedig!« wiederholte er Aschenbachs Ansuchen, indem er den Arm reckte und die Feder in den breiigen Restinhalt eines schräg geneigten Tintenfasses stieß."
+   }
+  ]
+ },
+ {
+  "name": "Viertes Kapitel",
+  "words": [
+   {
+    "lemma": "flattern",
+    "surface": "flatterte",
+    "ipa": "ˈfla.tərn",
+    "partOfSpeech": "verb",
+    "meaning": "Sich leicht und schnell hin und her bewegen, oft durch Luft oder Wind.",
+    "sentence": "Nun lenkte Tag für Tag der Gott mit den hitzigen Wangen nackend sein gluthauchendes Viergespann durch die Räume des Himmels und sein gelbes Gelock flatterte im zugleich ausstürmenden Ostwind."
+   },
+   {
+    "lemma": "seidig",
+    "surface": "seidiger",
+    "ipa": "ˈzaɪ̯dɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So weich und glatt wie feine Seide.",
+    "sentence": "Weißlich seidiger Glanz lag auf den Weiten des träge wallenden Pontos."
+   },
+   {
+    "lemma": "Glanz",
+    "surface": "Glanz",
+    "article": "der",
+    "ipa": "ɡlants",
+    "partOfSpeech": "noun",
+    "meaning": "Ein starkes Licht, das von einer glatten oder schönen Oberfläche ausgeht.",
+    "sentence": "Weißlich seidiger Glanz lag auf den Weiten des träge wallenden Pontos."
+   },
+   {
+    "lemma": "träge",
+    "surface": "träge",
+    "ipa": "ˈtʁɛːɡə",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne viel Kraft oder Bewegung; alles geschieht nur langsam.",
+    "sentence": "Weißlich seidiger Glanz lag auf den Weiten des träge wallenden Pontos."
+   },
+   {
+    "lemma": "glühen",
+    "surface": "glühte",
+    "ipa": "ˈɡlyːən",
+    "partOfSpeech": "verb",
+    "meaning": "Licht oder Wärme ausstrahlen, ohne Flammen zu zeigen.",
+    "sentence": "Der Sand glühte."
+   },
+   {
+    "lemma": "silbrig",
+    "surface": "silbrig",
+    "ipa": "ˈzɪl.bʁɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Hell glänzend und von der Farbe des Silbers.",
+    "sentence": "Unter der silbrig flirrenden Bläue des Äthers waren rostfarbene Segeltücher vor den Strandhütten ausgespannt, und …"
+   },
+   {
+    "lemma": "Gestirn",
+    "surface": "Gestirne",
+    "article": "das",
+    "ipa": "ɡəˈʃtɪʁn",
+    "partOfSpeech": "noun",
+    "meaning": "Ein leuchtender Körper am Himmel oder mehrere Sterne zusammen.",
+    "sentence": "Aber köstlich war auch der Abend, wenn die Pflanzen des Parks balsamisch dufteten, die Gestirne droben ihren Reigen schritten und das Murmeln des umnachteten Meeres, leise heraufdringend, die …"
+   },
+   {
+    "lemma": "droben",
+    "surface": "droben",
+    "ipa": "ˈdʁoːbm̩",
+    "partOfSpeech": "adverb",
+    "meaning": "An einem höher gelegenen Ort, der weiter entfernt ist.",
+    "sentence": "Aber köstlich war auch der Abend, wenn die Pflanzen des Parks balsamisch dufteten, die Gestirne droben ihren Reigen schritten und das Murmeln des umnachteten Meeres, leise heraufdringend, die Seele …"
+   },
+   {
+    "lemma": "Gewähr",
+    "surface": "Gewähr",
+    "article": "die",
+    "ipa": "ɡəˈvɛːɐ̯",
+    "partOfSpeech": "noun",
+    "meaning": "Die Sicherheit, dass etwas wirklich so ist oder geschehen wird.",
+    "sentence": "Solch ein Abend trug in sich die freudige Gewähr eines neuen Sonnentages von leicht geordneter Muße und geschmückt mit zahllosen, dicht beieinander liegenden Möglichkeiten lieblichen Zufalls."
+   },
+   {
+    "lemma": "Muße",
+    "surface": "Muße",
+    "article": "die",
+    "ipa": "ˈmuːsə",
+    "partOfSpeech": "noun",
+    "meaning": "Zeit, in der man nichts erledigen muss und sich etwas widmen kann.",
+    "sentence": "Solch ein Abend trug in sich die freudige Gewähr eines neuen Sonnentages von leicht geordneter Muße und geschmückt mit zahllosen, dicht beieinander liegenden Möglichkeiten lieblichen Zufalls."
+   }
+  ]
+ },
+ {
+  "name": "Fünftes Kapitel",
+  "words": [
+   {
+    "lemma": "versiegen",
+    "surface": "versiege",
+    "ipa": "fɛɐ̯ˈziːɡn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Nach und nach weniger werden und schließlich nicht mehr fließen oder da sein.",
+    "sentence": "… Gasthofes eher ab-als zunähme, und, insbesondere, als ob die deutsche Sprache um ihn her versiege und verstumme, so daß bei Tisch und am Strand endlich nur noch fremde Laute sein Ohr trafen."
+   },
+   {
+    "lemma": "verstummen",
+    "surface": "verstumme",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Jemand hört auf zu sprechen oder ein Geräusch hört auf.",
+    "sentence": "… eher ab-als zunähme, und, insbesondere, als ob die deutsche Sprache um ihn her versiege und verstumme, so daß bei Tisch und am Strand endlich nur noch fremde Laute sein Ohr trafen."
+   },
+   {
+    "lemma": "stutzig",
+    "surface": "stutzig",
+    "ipa": "ˈʃtʊt͡sɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So fühlt man sich, wenn etwas seltsam wirkt und man daran zweifelt.",
+    "sentence": "Eines Tages dann fing er beim Coiffeur, den er jetzt häufig besuchte, im Gespräche ein Wort auf, das ihn stutzig machte."
+   },
+   {
+    "lemma": "Übel",
+    "surface": "Übel",
+    "article": "das",
+    "ipa": "ˈyːbəl",
+    "partOfSpeech": "noun",
+    "meaning": "Etwas, das Menschen schadet oder ihnen Leid bringt.",
+    "sentence": "… setzte plaudernd und schmeichelnd hinzu: »Sie bleiben, mein Herr; Sie haben keine Furcht vor dem Übel.«"
+   },
+   {
+    "lemma": "Schwätzer",
+    "surface": "Schwätzer",
+    "article": "der",
+    "ipa": "ˈʃvɛt͜sɐ",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Person, die viel redet und dabei oft wenig Wichtiges sagt.",
+    "sentence": "Der Schwätzer verstummte, tat beschäftigt, überhörte die Frage, und als sie dringlicher gestellt ward, erklärte er, er wisse von nichts und suchte mit verlegener Beredsamkeit abzulenken."
+   },
+   {
+    "lemma": "Manie",
+    "surface": "Manie",
+    "article": "die",
+    "ipa": "maˈniː",
+    "partOfSpeech": "noun",
+    "meaning": "Eine starke, oft seltsame Gewohnheit, die jemand kaum lassen kann.",
+    "sentence": "… fuhr Aschenbach bei Windstille und schwerem Sonnenbrand nach Venedig; denn ihn trieb die Manie, den polnischen Geschwistern zu folgen, die er mit ihrer Begleiterin den Weg zur Dampferbrücke …"
+   },
+   {
+    "lemma": "Elend",
+    "surface": "Elend",
+    "article": "das",
+    "ipa": "ˈeːlɛnt",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Zustand, in dem Menschen sehr leiden und kaum etwas haben.",
+    "sentence": "… ihm ins Bewußtsein zu dringen, seinen Sinn berührt,—einen süßlich-offizinellen Geruch, der an Elend und Wunden und verdächtige Reinlichkeit erinnerte."
+   },
+   {
+    "lemma": "schweigsam",
+    "surface": "schweigsam",
+    "ipa": "ˈʃvaɪ̯kzaːm",
+    "partOfSpeech": "adjective",
+    "meaning": "Eine Person spricht meist wenig und erzählt nur selten etwas.",
+    "sentence": "Volksgruppen standen schweigsam auf Brücken und Plätzen beisammen; und der Fremde stand spürend und grübelnd unter ihnen."
+   },
+   {
+    "lemma": "grübeln",
+    "surface": "grübelnd",
+    "ipa": "ˈɡʁyːbəln",
+    "partOfSpeech": "verb",
+    "meaning": "Immer wieder über etwas Schwieriges nachdenken, ohne eine Lösung zu finden.",
+    "sentence": "Volksgruppen standen schweigsam auf Brücken und Plätzen beisammen; und der Fremde stand spürend und grübelnd unter ihnen."
+   },
+   {
+    "lemma": "hastig",
+    "surface": "hastig",
+    "ipa": "ˈhastɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So schnell, dass man kaum Zeit zum Nachdenken oder sorgfältigen Handeln hat.",
+    "sentence": "Der Mann maß ihn mit schweren Augen und ermunterte sich hastig."
+   }
+  ]
+ }
+]

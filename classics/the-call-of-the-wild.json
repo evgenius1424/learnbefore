@@ -1,0 +1,573 @@
+[
+ {
+  "name": "Chapter 1: Into the Primitive",
+  "words": [
+   {
+    "lemma": "nomadic",
+    "surface": "nomadic",
+    "ipa": "noʊˈmædɪk",
+    "partOfSpeech": "adjective",
+    "meaning": "Living by travelling from one place to another.",
+    "sentence": "“Old longings nomadic leap, Chafing at custom’s chain; Again from its brumal sleep Wakens the ferine strain.”"
+   },
+   {
+    "lemma": "bough",
+    "surface": "boughs",
+    "ipa": "ˈbaʊ",
+    "partOfSpeech": "noun",
+    "meaning": "A thick branch growing from the main trunk of a tree.",
+    "sentence": "The house was approached by gravelled driveways which wound about through wide-spreading lawns and under the interlacing boughs of tall poplars."
+   },
+   {
+    "lemma": "pamper",
+    "surface": "pampered",
+    "ipa": "ˈpæmpɝ",
+    "partOfSpeech": "verb",
+    "meaning": "To give someone special comfort and attention.",
+    "sentence": "But he had saved himself by not becoming a mere pampered house-dog."
+   },
+   {
+    "lemma": "progeny",
+    "surface": "progeny",
+    "ipa": "ˈpɹɑdʒəni",
+    "partOfSpeech": "noun",
+    "meaning": "A person's children, or the young produced by an animal or plant.",
+    "sentence": "For to play a system requires money, while the wages of a gardener’s helper do not lap over the needs of a wife and numerous progeny."
+   },
+   {
+    "lemma": "unwonted",
+    "surface": "unwonted",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Not usual or customary; strange because unfamiliar or unexpected.",
+    "sentence": "To be sure, it was an unwonted performance: but he had learned to trust in men he knew, and to give them credit for a wisdom that outreached his own."
+   },
+   {
+    "lemma": "displeasure",
+    "surface": "displeasure",
+    "ipa": "dɪsˈpɫɛʒɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling that something is wrong or has upset you.",
+    "sentence": "He had merely intimated his displeasure, in his pride believing that to intimate was to command."
+   },
+   {
+    "lemma": "deft",
+    "surface": "deft",
+    "ipa": "ˈdɛft",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing skill and speed in a movement or action.",
+    "sentence": "In quick rage he sprang at the man, who met him halfway, grappled him close by the throat, and with a deft twist threw him over on his back."
+   },
+   {
+    "lemma": "hoarse",
+    "surface": "hoarse",
+    "ipa": "ˈhɔɹs",
+    "partOfSpeech": "adjective",
+    "meaning": "Sounding rough and low, often from shouting or illness.",
+    "sentence": "The hoarse shriek of a locomotive whistling a crossing told him where he was."
+   },
+   {
+    "lemma": "kidnapper",
+    "surface": "kidnapper",
+    "ipa": "ˈkɪdˌnæpɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who takes someone away by force and holds them.",
+    "sentence": "The kidnapper undid the bloody wrappings and looked at his lacerated hand."
+   },
+   {
+    "lemma": "bode",
+    "surface": "boded",
+    "ipa": "ˈboʊd",
+    "partOfSpeech": "verb",
+    "meaning": "Be a sign of what is likely to happen.",
+    "sentence": "For two days and nights he neither ate nor drank, and during those two days and nights of torment, he accumulated a fund of wrath that boded ill for whoever first fell foul of him."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 2: The Law of Club and Fang",
+  "words": [
+   {
+    "lemma": "primordial",
+    "surface": "primordial",
+    "ipa": "pɹaɪˈmɔɹdiəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Existing from the earliest time, before later forms developed.",
+    "sentence": "He had been suddenly jerked from the heart of civilization and flung into the heart of things primordial."
+   },
+   {
+    "lemma": "introspective",
+    "surface": "introspective",
+    "ipa": "ˌɪntɹəˈspɛktɪv",
+    "partOfSpeech": "adjective",
+    "meaning": "Thinking carefully about your own feelings and thoughts.",
+    "sentence": "Billee’s one fault was his excessive good nature, while Joe was the very opposite, sour and introspective, with a perpetual snarl and a malignant eye."
+   },
+   {
+    "lemma": "appeasement",
+    "surface": "appeasement",
+    "ipa": "əˈpizmənt",
+    "partOfSpeech": "noun",
+    "meaning": "The act of calming someone by giving them what they want.",
+    "sentence": "Billee wagged his tail appeasingly, turned to run when he saw that appeasement was of no avail, and cried (still appeasingly) when Spitz’s sharp teeth scored his flank."
+   },
+   {
+    "lemma": "writhe",
+    "surface": "writhing",
+    "ipa": "ˈɹɪθ",
+    "partOfSpeech": "verb",
+    "meaning": "To twist your body repeatedly because of pain or strong distress.",
+    "sentence": "… circled, Joe whirled around on his heels to face him, mane bristling, ears laid back, lips writhing and snarling, jaws clipping together as fast as he could snap, and eyes diabolically …"
+   },
+   {
+    "lemma": "discomfiture",
+    "surface": "discomfiture",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Embarrassment and confusion that leave a person unsettled and at a loss.",
+    "sentence": "… was his appearance that Spitz was forced to forego disciplining him; but to cover his own discomfiture he turned upon the inoffensive and wailing Billee and drove him to the confines of the camp."
+   },
+   {
+    "lemma": "gaunt",
+    "surface": "gaunt",
+    "ipa": "ˈɡɔnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Very thin and bony, often from illness or hunger.",
+    "sentence": "By evening Perrault secured another dog, an old husky, long and lean and gaunt, with a battle-scarred face and a single eye which flashed a warning of prowess that commanded respect."
+   },
+   {
+    "lemma": "prowess",
+    "surface": "prowess",
+    "ipa": "ˈpɹaʊəs",
+    "partOfSpeech": "noun",
+    "meaning": "Great skill or ability, especially in a difficult activity.",
+    "sentence": "By evening Perrault secured another dog, an old husky, long and lean and gaunt, with a battle-scarred face and a single eye which flashed a warning of prowess that commanded respect."
+   },
+   {
+    "lemma": "unwittingly",
+    "surface": "unwittingly",
+    "ipa": "ənˈwɪtɪŋɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without knowing that something is happening or being done.",
+    "sentence": "Of this offence Buck was unwittingly guilty, and the first knowledge he had of his indiscretion was when Sol-leks whirled upon him and slashed his shoulder to the bone for three inches up and down."
+   },
+   {
+    "lemma": "consternation",
+    "surface": "consternation",
+    "ipa": "ˌkɑnstɝˈneɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A feeling of shock and worry about something unexpected.",
+    "sentence": "… and François bombarded him with curses and cooking utensils, till he recovered from his consternation and fled ignominiously into the outer cold."
+   },
+   {
+    "lemma": "flee",
+    "surface": "fled",
+    "ipa": "ˈfɫi",
+    "partOfSpeech": "verb",
+    "meaning": "To run away from danger or a bad place, usually in fear.",
+    "sentence": "… bombarded him with curses and cooking utensils, till he recovered from his consternation and fled ignominiously into the outer cold."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 3: The Dominant Primordial Beast",
+  "words": [
+   {
+    "lemma": "supremacy",
+    "surface": "supremacy",
+    "ipa": "səˈpɹɛməsi",
+    "partOfSpeech": "noun",
+    "meaning": "The state of having more power or authority than anyone else.",
+    "sentence": "But it was then that the unexpected happened, the thing which projected their struggle for supremacy far into the future, past many a weary mile of trail and toil."
+   },
+   {
+    "lemma": "pandemonium",
+    "surface": "pandemonium",
+    "ipa": "ˌpændɪˈmoʊniəm",
+    "partOfSpeech": "noun",
+    "meaning": "A scene of loud, wild disorder and confusion.",
+    "sentence": "An oath from Perrault, the resounding impact of a club upon a bony frame, and a shrill yelp of pain, heralded the breaking forth of pandemonium."
+   },
+   {
+    "lemma": "astonish",
+    "surface": "astonished",
+    "ipa": "əˈstɑnɪʃ",
+    "partOfSpeech": "verb",
+    "meaning": "To surprise someone very much.",
+    "sentence": "In the meantime the astonished team-dogs had burst out of their nests only to be set upon by the fierce invaders."
+   },
+   {
+    "lemma": "adversary",
+    "surface": "adversary",
+    "ipa": "ˈædvɝˌsɛɹi",
+    "partOfSpeech": "noun",
+    "meaning": "A person or group that fights or competes against someone.",
+    "sentence": "… crippled animal, breaking its neck with a quick flash of teeth and a jerk, Buck got a frothing adversary by the throat, and was sprayed with blood when his teeth sank through the jugular."
+   },
+   {
+    "lemma": "treacherously",
+    "surface": "treacherously",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is disloyal or dangerously deceptive.",
+    "sentence": "It was Spitz, treacherously attacking from the side."
+   },
+   {
+    "lemma": "warily",
+    "surface": "warily",
+    "ipa": "ˈwɛɹəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a careful way because danger or trouble may be near.",
+    "sentence": "At daybreak they limped warily back to camp, to find the marauders gone and the two men in bad tempers."
+   },
+   {
+    "lemma": "marauder",
+    "surface": "marauders",
+    "ipa": "mɝˈɔdɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who travels around stealing or attacking.",
+    "sentence": "At daybreak they limped warily back to camp, to find the marauders gone and the two men in bad tempers."
+   },
+   {
+    "lemma": "daunt",
+    "surface": "daunted",
+    "ipa": "ˈdɔnt",
+    "partOfSpeech": "verb",
+    "meaning": "To make someone lose courage or feel less willing to continue.",
+    "sentence": "Nothing daunted him."
+   },
+   {
+    "lemma": "rove",
+    "surface": "rove",
+    "ipa": "ˈɹoʊv",
+    "partOfSpeech": "verb",
+    "meaning": "To travel around without a fixed route or destination.",
+    "sentence": "… prayed for just that miracle; and with every thong and sled lashing and the last bit of harness rove into a long rope, the dogs were hoisted, one by one, to the cliff crest."
+   },
+   {
+    "lemma": "prosper",
+    "surface": "prospered",
+    "ipa": "ˈpɹɑspɝ",
+    "partOfSpeech": "verb",
+    "meaning": "To become successful, especially by earning money.",
+    "sentence": "He alone endured and prospered, matching the husky in strength, savagery, and cunning."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 4: Who Has Won to Mastership",
+  "words": [
+   {
+    "lemma": "covet",
+    "surface": "coveted",
+    "ipa": "ˈkəvət",
+    "partOfSpeech": "verb",
+    "meaning": "To want something that belongs to someone else.",
+    "sentence": "Buck trotted up to the place Spitz would have occupied as leader; but François, not noticing him, brought Sol-leks to the coveted position."
+   },
+   {
+    "lemma": "gleefully",
+    "surface": "gleefully",
+    "ipa": "ˈɡɫifəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows excited happiness, sometimes at another's trouble.",
+    "sentence": "François cried, slapping his thighs gleefully."
+   },
+   {
+    "lemma": "sheepishly",
+    "surface": "sheepishly",
+    "ipa": "ˈʃipɪʃɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows embarrassment or mild shame.",
+    "sentence": "He shook it and grinned sheepishly at the courier, who shrugged his shoulders in sign that they were beaten."
+   },
+   {
+    "lemma": "celerity",
+    "surface": "celerity",
+    "ipa": "səˈɫɛɹəti",
+    "partOfSpeech": "noun",
+    "meaning": "Speed of movement or action.",
+    "sentence": "At the Rink Rapids two native huskies, Teek and Koona, were added; and the celerity with which Buck broke them in took away François’s breath."
+   },
+   {
+    "lemma": "aspire",
+    "surface": "aspired",
+    "ipa": "əˈspaɪɹ",
+    "partOfSpeech": "verb",
+    "meaning": "To hope for and work towards an important goal.",
+    "sentence": "Then three or four western bad men aspired to clean out the town, were riddled like pepper-boxes for their pains, and public interest turned to other idols."
+   },
+   {
+    "lemma": "weep",
+    "surface": "wept",
+    "ipa": "ˈwip",
+    "partOfSpeech": "verb",
+    "meaning": "To cry, usually quietly and because of strong sadness.",
+    "sentence": "François called Buck to him, threw his arms around him, wept over him."
+   },
+   {
+    "lemma": "involuntarily",
+    "surface": "involuntarily",
+    "ipa": "ˌɪnˌvɑɫənˈtɝəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without meaning or choosing to do something.",
+    "sentence": "So he was harnessed in again, and proudly he pulled as of old, though more than once he cried out involuntarily from the bite of his inward hurt."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 5: The Toil of Trace and Trail",
+  "words": [
+   {
+    "lemma": "recuperation",
+    "surface": "recuperation",
+    "ipa": "ɹɪˌkupɝˈeɪʃən",
+    "partOfSpeech": "noun",
+    "meaning": "The process of becoming well or strong again after illness.",
+    "sentence": "There was no power of recuperation left, no reserve strength to call upon."
+   },
+   {
+    "lemma": "manifestly",
+    "surface": "manifestly",
+    "ipa": "ˈmænəfɛstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is clear and obvious to everyone.",
+    "sentence": "Both men were manifestly out of place, and why such as they should adventure the North is part of the mystery of things that passes understanding."
+   },
+   {
+    "lemma": "slovenly",
+    "surface": "slovenly",
+    "ipa": "ˈsɫəvənɫi",
+    "partOfSpeech": "adjective",
+    "meaning": "Messy in appearance or habits, showing little care for neatness.",
+    "sentence": "When driven with his mates to the new owners’ camp, Buck saw a slipshod and slovenly affair, tent half stretched, dishes unwashed, everything in disorder; also, he saw a woman."
+   },
+   {
+    "lemma": "remonstrance",
+    "surface": "remonstrance",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A strong protest or objection to something someone has done.",
+    "sentence": "Mercedes continually fluttered in the way of her men and kept up an unbroken chattering of remonstrance and advice."
+   },
+   {
+    "lemma": "contraption",
+    "surface": "contraption",
+    "ipa": "kənˈtɹæpʃən",
+    "partOfSpeech": "noun",
+    "meaning": "A machine or device that looks unusual or works awkwardly.",
+    "sentence": "“An’ of course the dogs can hike along all day with that contraption behind them,” affirmed a second of the men."
+   },
+   {
+    "lemma": "pointedly",
+    "surface": "pointedly",
+    "ipa": "ˈpɔɪnədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that is deliberately clear, often to show criticism.",
+    "sentence": "“Never mind that man,” she said pointedly."
+   },
+   {
+    "lemma": "frantically",
+    "surface": "frantically",
+    "ipa": "ˈfɹænəkəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very worried and hurried way.",
+    "sentence": "The overloaded and unwieldy sled forged ahead, Buck and his mates struggling frantically under the rain of blows."
+   },
+   {
+    "lemma": "unwillingly",
+    "surface": "unwillingly",
+    "ipa": "ənˈwɪɫɪŋɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without wanting to; only because you have to.",
+    "sentence": "Hal and his sister and brother-in-law listened unwillingly, pitched tent, and overhauled the outfit."
+   },
+   {
+    "lemma": "speedily",
+    "surface": "speedily",
+    "ipa": "ˈspidəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a quick way, with little delay.",
+    "sentence": "Buck and his comrades looked upon them with disgust, and though he speedily taught them their places and what not to do, he could not teach them what to do."
+   },
+   {
+    "lemma": "forlorn",
+    "surface": "forlorn",
+    "ipa": "fɝˈɫɔɹn",
+    "partOfSpeech": "adjective",
+    "meaning": "Feeling lonely and unhappy, with little hope of help.",
+    "sentence": "With the newcomers hopeless and forlorn, and the old team worn out by twenty-five hundred miles of continuous trail, the outlook was anything but bright."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 6: For the Love of a Man",
+  "words": [
+   {
+    "lemma": "boundless",
+    "surface": "boundless",
+    "ipa": "ˈbaʊndɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Having no clear end, edge, or limit.",
+    "sentence": "Nig, equally friendly, though less demonstrative, was a huge black dog, half bloodhound and half deerhound, with eyes that laughed and a boundless good nature."
+   },
+   {
+    "lemma": "convalescence",
+    "surface": "convalescence",
+    "ipa": "ˌkɑnvəˈɫɛsəns",
+    "partOfSpeech": "noun",
+    "meaning": "The period of getting well after an illness or operation.",
+    "sentence": "… Thornton himself could not forbear to join; and in this fashion Buck romped through his convalescence and into a new existence."
+   },
+   {
+    "lemma": "expediency",
+    "surface": "expediency",
+    "ipa": "ɪkˈspidiənsi",
+    "partOfSpeech": "noun",
+    "meaning": "The quality of being useful or convenient in a particular situation.",
+    "sentence": "Other men saw to the welfare of their dogs from a sense of duty and business expediency; he saw to the welfare of his as if they were his own children, because he could not help it."
+   },
+   {
+    "lemma": "eloquent",
+    "surface": "eloquent",
+    "ipa": "ˈɛɫəkwənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Able to express ideas clearly and powerfully.",
+    "sentence": "And when, released, he sprang to his feet, his mouth laughing, his eyes eloquent, his throat vibrant with unuttered sound, and in that fashion remained without movement, John …"
+   },
+   {
+    "lemma": "reverently",
+    "surface": "reverently",
+    "ipa": "ˈɹɛvɝəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows deep, almost religious respect.",
+    "sentence": "… with unuttered sound, and in that fashion remained without movement, John Thornton would reverently exclaim, “God!"
+   },
+   {
+    "lemma": "dwelling",
+    "surface": "dwelling",
+    "ipa": "ˈdwɛɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A house, flat or other place where people live.",
+    "sentence": "He would lie by the hour, eager, alert, at Thornton’s feet, looking up into his face, dwelling upon it, studying it, following with keenest interest each fleeting expression, every movement …"
+   },
+   {
+    "lemma": "valor",
+    "surface": "valor",
+    "ipa": "ˈvæɫɝ",
+    "partOfSpeech": "noun",
+    "meaning": "Great courage shown during danger, especially in battle.",
+    "sentence": "… they belonged to John Thornton; but the strange dog, no matter what the breed or valor, swiftly acknowledged Buck’s supremacy or found himself struggling for life with a terrible …"
+   },
+   {
+    "lemma": "merciless",
+    "surface": "merciless",
+    "ipa": "ˈmɝsəɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing no kindness or pity to people who suffer.",
+    "sentence": "And Buck was merciless."
+   },
+   {
+    "lemma": "chasm",
+    "surface": "chasm",
+    "ipa": "ˈkæzəm",
+    "partOfSpeech": "noun",
+    "meaning": "A very deep, steep-sided opening in the ground or rock.",
+    "sentence": "he commanded, sweeping his arm out and over the chasm."
+   },
+   {
+    "lemma": "hankering",
+    "surface": "hankering",
+    "ipa": "ˈhæŋkɝɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A strong wish for something, especially something pleasant or familiar.",
+    "sentence": "“I’m not hankering to be the man that lays hands on you while he’s around,” Pete announced conclusively, nodding his head toward Buck."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 7: The Sounding of the Call",
+  "words": [
+   {
+    "lemma": "fabled",
+    "surface": "fabled",
+    "ipa": "ˈfeɪbəɫd",
+    "partOfSpeech": "adjective",
+    "meaning": "Known through old stories, though perhaps not real.",
+    "sentence": "… for his master to pay off certain debts and to journey with his partners into the East after a fabled lost mine, the history of which was as old as the history of the country."
+   },
+   {
+    "lemma": "ramshackle",
+    "surface": "ramshackle",
+    "ipa": "ˈɹæmˌʃækəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "In poor condition and likely to fall apart.",
+    "sentence": "From the beginning there had been an ancient and ramshackle cabin."
+   },
+   {
+    "lemma": "wherefore",
+    "surface": "wherefore",
+    "ipa": "wɛɹˈfɔɹ",
+    "partOfSpeech": "adverb",
+    "meaning": "For what reason; used mainly in old-fashioned speech.",
+    "sentence": "But no living man had looted this treasure house, and the dead were dead; wherefore John Thornton and Pete and Hans, with Buck and half a dozen other dogs, faced into the East on …"
+   },
+   {
+    "lemma": "uncharted",
+    "surface": "uncharted",
+    "ipa": "ənˈtʃɑɹtɪd",
+    "partOfSpeech": "adjective",
+    "meaning": "Not shown on a map or explored before.",
+    "sentence": "The months came and went, and back and forth they twisted through the uncharted vastness, where no men were and yet where men had been if the Lost Cabin were true."
+   },
+   {
+    "lemma": "vastness",
+    "surface": "vastness",
+    "ipa": "ˈvæstnəs",
+    "partOfSpeech": "noun",
+    "meaning": "The quality of being extremely large or wide.",
+    "sentence": "The months came and went, and back and forth they twisted through the uncharted vastness, where no men were and yet where men had been if the Lost Cabin were true."
+   },
+   {
+    "lemma": "vigilant",
+    "surface": "vigilant",
+    "ipa": "ˈvɪdʒəɫənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Carefully watching for danger or trouble.",
+    "sentence": "… the forest they crept noiselessly, Buck at the hairy man’s heels; and they were alert and vigilant, the pair of them, ears twitching and moving and nostrils quivering, for the man heard and …"
+   },
+   {
+    "lemma": "keenly",
+    "surface": "keenly",
+    "ipa": "ˈkinɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With strong interest, feeling, or awareness.",
+    "sentence": "… of them, ears twitching and moving and nostrils quivering, for the man heard and smelled as keenly as Buck."
+   },
+   {
+    "lemma": "defiantly",
+    "surface": "defiantly",
+    "ipa": "dɪˈfaɪəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that refuses to obey or accept control.",
+    "sentence": "Sometimes he pursued the call into the forest, looking for it as though it were a tangible thing, barking softly or defiantly, as the mood might dictate."
+   },
+   {
+    "lemma": "underbrush",
+    "surface": "underbrush",
+    "ipa": "ˈəndɝˌbɹəʃ",
+    "partOfSpeech": "noun",
+    "meaning": "Low bushes and shrubs growing thickly beneath the taller trees of a wood.",
+    "sentence": "For a day at a time he would lie in the underbrush where he could watch the partridges drumming and strutting up and down."
+   },
+   {
+    "lemma": "recurrent",
+    "surface": "recurrent",
+    "ipa": "ɹiˈkɝənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Happening again and again, usually over a period of time.",
+    "sentence": "One night he sprang from sleep with a start, eager-eyed, nostrils quivering and scenting, his mane bristling in recurrent waves."
+   }
+  ]
+ }
+]

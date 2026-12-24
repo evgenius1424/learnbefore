@@ -1,0 +1,1978 @@
+[
+ {
+  "name": "Erstes Kapitel",
+  "words": [
+   {
+    "lemma": "aufragen",
+    "surface": "aufragte",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas steht hoch und deutlich über seiner Umgebung.",
+    "sentence": "… Schindelturm mit seinem blitzenden, weil neuerdings erst wieder vergoldeten Wetterhahn aufragte."
+   },
+   {
+    "lemma": "gewähren",
+    "surface": "gewährte",
+    "ipa": "ɡəˈvɛːʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem etwas geben, das er braucht oder um das er bittet.",
+    "sentence": "… die Front des Herrenhauses - eine mit Aloekübeln und ein paar Gartenstühlen besetzte Rampe - gewährte bei bewölktem Himmel einen angenehmen und zugleich allerlei Zerstreuung bietenden Aufenthalt; …"
+   },
+   {
+    "lemma": "flüchtig",
+    "surface": "flüchtig",
+    "ipa": "ˈflʏçtɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Nur kurz da oder ohne genaue Aufmerksamkeit gemacht.",
+    "sentence": "… dem Kopf zusammenlegte, so sah auch wohl die Mama von ihrer Handarbeit auf, aber immer nur flüchtig und verstohlen, weil sie nicht zeigen wollte, wie entzückend sie ihr eigenes Kind finde, zu …"
+   },
+   {
+    "lemma": "verstohlen",
+    "surface": "verstohlen",
+    "ipa": "fɛɐ̯ˈʃtoːlən",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass andere möglichst nicht merken, was jemand tut.",
+    "sentence": "… so sah auch wohl die Mama von ihrer Handarbeit auf, aber immer nur flüchtig und verstohlen, weil sie nicht zeigen wollte, wie entzückend sie ihr eigenes Kind finde, zu welcher Regung …"
+   },
+   {
+    "lemma": "Regung",
+    "surface": "Regung",
+    "article": "die",
+    "ipa": "ˈʁeːɡʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein plötzliches, kurzes Gefühl oder ein innerer Wunsch.",
+    "sentence": "… verstohlen, weil sie nicht zeigen wollte, wie entzückend sie ihr eigenes Kind finde, zu welcher Regung mütterlichen Stolzes sie voll berechtigt war."
+   },
+   {
+    "lemma": "Übermut",
+    "surface": "Übermut",
+    "article": "der",
+    "ipa": "ˈʔyːbɐmuːt",
+    "partOfSpeech": "noun",
+    "meaning": "Eine fröhliche, oft unvorsichtige Stimmung voller Selbstvertrauen.",
+    "sentence": "In allem, was sie tat, paarten sich Übermut und Grazie, während ihre lachenden braunen Augen eine große, natürliche Klugheit und viel Lebenslust und Herzensgüte verrieten."
+   }
+  ]
+ },
+ {
+  "name": "Zweites Kapitel",
+  "words": [
+   {
+    "lemma": "Empörung",
+    "surface": "Empörung",
+    "article": "die",
+    "ipa": "ɛmˈpøːʁʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Heftiger Ärger über etwas, das man als ungerecht empfindet.",
+    "sentence": "Sie sprachen noch eine Weile so weiter, wobei sie sich ihrer gemeinschaftlichen Schulstunden und einer ganzen Reihe Holzapfelscher Unpassendheiten mit Empörung und Behagen erinnerten."
+   },
+   {
+    "lemma": "zerknittert",
+    "surface": "zerknittert",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So verformt, dass viele kleine Linien oder Falten zu sehen sind.",
+    "sentence": "… ja aus, ja, wie sag ich nur, du siehst ja aus, wie wenn du vom Kirschenpflücken kämst, alles zerknittert und zerknautscht; das Leinenzeug macht immer so viele Falten, und der große weiße Klappkragen …"
+   },
+   {
+    "lemma": "hüten",
+    "surface": "hüten",
+    "ipa": "ˈhyːtn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Auf jemanden oder etwas achten, damit nichts Schlimmes geschieht.",
+    "sentence": "Ich werde mich aber hüten, dir nachzuklettern, ich bin nicht so waghalsig."
+   },
+   {
+    "lemma": "waghalsig",
+    "surface": "waghalsig",
+    "ipa": "ˈvaːkˌhalzɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So mutig, dass man eine große Gefahr kaum beachtet.",
+    "sentence": "Ich werde mich aber hüten, dir nachzuklettern, ich bin nicht so waghalsig."
+   },
+   {
+    "lemma": "Stille",
+    "surface": "Stille",
+    "article": "die",
+    "ipa": "ˈʃtɪlə",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Zustand, in dem kaum etwas zu hören ist.",
+    "sentence": "Stille Wasser sind tief."
+   },
+   {
+    "lemma": "seitwärts",
+    "surface": "seitwärts",
+    "ipa": "ˈzaɪ̯tvɛʁt͡s",
+    "partOfSpeech": "adverb",
+    "meaning": "Eine Bewegung geht nach links oder rechts, weg von der Mitte.",
+    "sentence": "… und ähnlichen Vorwürfen eilten die Freundinnen ihr nach, weit über das Rondell und die beiden seitwärts stehenden Platanen hinaus, bis die Verschwundene mit einem Male aus ihrem Versteck hervorbrach …"
+   }
+  ]
+ },
+ {
+  "name": "Drittes Kapitel",
+  "words": [
+   {
+    "lemma": "jovial",
+    "surface": "joviale",
+    "ipa": "joˈviaːl",
+    "partOfSpeech": "adjective",
+    "meaning": "Freundlich und fröhlich, oft auf eine offene, gesellige Art.",
+    "sentence": "Der joviale Brautvater, der sich nicht leicht in seiner Feierlichkeitsrolle zurechtfand, hatte bei dem …"
+   },
+   {
+    "lemma": "zurechtfinden",
+    "surface": "zurechtfand",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Wissen, wo man ist oder wie man mit einer Lage umgehen soll.",
+    "sentence": "Der joviale Brautvater, der sich nicht leicht in seiner Feierlichkeitsrolle zurechtfand, hatte bei dem Verlobungsmahl, das folgte, das junge Paar leben lassen, was auf Frau von …"
+   },
+   {
+    "lemma": "prosaisch",
+    "surface": "prosaisch",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne Poesie oder besondere Schönheit; ganz gewöhnlich und sachlich.",
+    "sentence": "Denn mit Briest ließ sich leben, trotzdem er ein wenig prosaisch war und dann und wann einen kleinen frivolen Zug hatte."
+   },
+   {
+    "lemma": "frivol",
+    "surface": "frivolen",
+    "ipa": "fʁiˈvoːl",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas ist unanständig oder nimmt ernste Dinge nicht ernst.",
+    "sentence": "Denn mit Briest ließ sich leben, trotzdem er ein wenig prosaisch war und dann und wann einen kleinen frivolen Zug hatte."
+   },
+   {
+    "lemma": "intim",
+    "surface": "intimere",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So persönlich, dass man es nur wenigen Menschen erzählt oder zeigt.",
+    "sentence": "… die Sache für ihn noch nicht abgeschlossen, vielmehr fuhr er fort, außer dem »Du« zugleich intimere Namen und Titel für den Hausverkehr zu empfehlen, eine Art Gemütlichkeitsrangliste …"
+   },
+   {
+    "lemma": "Eigentümlichkeit",
+    "surface": "Eigentümlichkeiten",
+    "article": "die",
+    "ipa": "ˈaɪɡn̩tyːmlɪçkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Eine besondere Art oder Eigenschaft, durch die sich jemand oder etwas unterscheidet.",
+    "sentence": "… aufzustellen, natürlich unter Wahrung berechtigter, weil wohlerworbener Eigentümlichkeiten."
+   }
+  ]
+ },
+ {
+  "name": "Viertes Kapitel",
+  "words": [
+   {
+    "lemma": "inkognito",
+    "surface": "inkognito",
+    "ipa": "ɪnˈkɔ.ɡni.to",
+    "partOfSpeech": "adverb",
+    "meaning": "So, dass andere nicht erkennen, wer man ist.",
+    "sentence": "»Für Tante Therese«, so hatte Effi gleich nach der Ankunft gesagt, »müssen wir diesmal inkognito bleiben."
+   },
+   {
+    "lemma": "eigentümlich",
+    "surface": "eigentümlich",
+    "ipa": "ˈaɪ̯ɡn̩tyːmlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Anders als erwartet und auf eine schwer erklärbare Art besonders.",
+    "sentence": "… anderes gewesen, der hatte nicht bloß den Gardepli, der hatte vor allem auch mit Hilfe jener eigentümlich guten Laune, wie sie bei den Alexanderoffizieren beinahe traditionell geworden, sowohl Mutter …"
+   },
+   {
+    "lemma": "bedenken",
+    "surface": "bedenken",
+    "ipa": "bəˈdɛŋkŋ̍",
+    "partOfSpeech": "verb",
+    "meaning": "Man denkt sorgfältig über etwas nach, bevor man entscheidet oder handelt.",
+    "sentence": "Und du mußt bedenken, mein erster großer Ball ist vielleicht auch mein letzter."
+   },
+   {
+    "lemma": "Schabernack",
+    "surface": "Schabernack",
+    "article": "der",
+    "ipa": "ˈʃaːbɐnak",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Streich oder Unsinn, der andere zum Lachen bringen soll.",
+    "sentence": "… daß er inmitten seiner Mißbilligung sich eigentlich darüber freute; denn ein kleiner Schabernack entsprach ganz seinem Geschmack, und Tante Therese war wirklich eine lächerliche Figur."
+   },
+   {
+    "lemma": "überfliegen",
+    "surface": "überflog",
+    "ipa": "ˌyːbəʁˈfliːɡən",
+    "partOfSpeech": "verb",
+    "meaning": "Einen Text schnell lesen und dabei viele Einzelheiten auslassen.",
+    "sentence": "… Interesse, das selbst noch anhielt oder wenigstens nicht ganz hinstarb, als er die Rechnung überflog."
+   },
+   {
+    "lemma": "versäumen",
+    "surface": "versäumte",
+    "ipa": "fɛʁˈzɔʏmən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas Wichtiges nicht tun oder nicht rechtzeitig erreichen.",
+    "sentence": "Niemeyer, der sich den Vater der Idee nennen durfte, hatte keinen Augenblick gesäumt, auch die versäumte Nutzanwendung auf Innstetten und Effi hinzuzudichten."
+   }
+  ]
+ },
+ {
+  "name": "Fünftes Kapitel",
+  "words": [
+   {
+    "lemma": "verlorengehen",
+    "surface": "verlorengegangen",
+    "ipa": "fɛɐ̯ˈloːʁənˌɡeːən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas ist plötzlich nicht mehr auffindbar oder kommt abhanden.",
+    "sentence": "Nur Bertha und Hertha hatten so heftig geschluchzt, daß Jahnkes plattdeutsche Verse so gut wie verlorengegangen waren."
+   },
+   {
+    "lemma": "entpuppen",
+    "surface": "entpuppte",
+    "ipa": "ɛntˈpʊpn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Später zeigt sich, dass jemand oder etwas ganz anders ist als zuerst gedacht.",
+    "sentence": "Dieser Koffer entpuppte sich natürlich als eine Riesenbonbonniere von Hövel."
+   },
+   {
+    "lemma": "merkwürdig",
+    "surface": "merkwürdige",
+    "ipa": "ˈmɛʁkˌvʏʁdɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass etwas fremd wirkt und man es nicht gut erklären kann.",
+    "sentence": "… Briest allerlei Bemerkungen über den an manchen Höfen immer noch üblichen Fackeltanz und die merkwürdige Sitte des Strumpfbandaustanzens gemacht hatte, Bemerkungen, die nicht abschließen wollten …"
+   },
+   {
+    "lemma": "zuflüstern",
+    "surface": "zugeflüstert",
+    "ipa": "ˈt͡suːˌflʏstɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem etwas so leise sagen, dass andere es kaum hören.",
+    "sentence": "»Nimm dich zusammen, Briest«, war ihm in ziemlich ernstem Ton von seiner Frau zugeflüstert worden; »du stehst hier nicht, um Zweideutigkeiten zu sagen, sondern um die Honneurs des Hauses zu machen."
+   },
+   {
+    "lemma": "freilich",
+    "surface": "Freilich",
+    "ipa": "ˈfʁaɪ̯lɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Fügt einen Einwand oder eine Einschränkung hinzu.",
+    "sentence": "Freilich, ein Mann in seiner Stellung muß kalt sein."
+   },
+   {
+    "lemma": "beneidenswert",
+    "surface": "Beneidenswert",
+    "ipa": "bəˈnaɪ̯dənsˌveːɐ̯t",
+    "partOfSpeech": "adjective",
+    "meaning": "So gut oder schön, dass andere gern dasselbe hätten.",
+    "sentence": "Beneidenswert."
+   }
+  ]
+ },
+ {
+  "name": "Sechstes Kapitel",
+  "words": [
+   {
+    "lemma": "bleibend",
+    "surface": "bleibenden",
+    "ipa": "ˈblaɪ̯bənt",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass es lange bestehen bleibt und nicht schnell vergeht.",
+    "sentence": "… begrüßte und vorschlug, die zwei bis zum Abgang des Stettiner Zuges noch zur Verfügung bleibenden Stunden zum Besuch des St.-Privat-Panoramas zu benutzen und diesem Panoramabesuch ein kleines …"
+   },
+   {
+    "lemma": "namentlich",
+    "surface": "namentlich",
+    "ipa": "ˈnaːməntlɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Nennt etwas, das besonders wichtig oder gemeint ist.",
+    "sentence": "Bei Sommerzeit, namentlich während der Bademonate, benutzte man statt der Chaussee lieber den Wasserweg und fuhr auf …"
+   },
+   {
+    "lemma": "vergeblich",
+    "surface": "vergeblich",
+    "ipa": "fɛʁˈɡeːplɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne das gewünschte Ergebnis, obwohl man sich darum bemüht.",
+    "sentence": "… Namen verdankte, hinunter; am 1. Oktober aber stellte der »Phönix«, von dem seit langem vergeblich gewünscht wurde, daß er in einer passagierfreien Stunde sich seines Namens entsinnen und …"
+   },
+   {
+    "lemma": "entsinnen",
+    "surface": "entsinnen",
+    "ipa": "ˌɛntˈzɪnən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich an etwas erinnern, das man früher erlebt oder gewusst hat.",
+    "sentence": "… langem vergeblich gewünscht wurde, daß er in einer passagierfreien Stunde sich seines Namens entsinnen und verbrennen möge, regelmäßig seine Fahrten ein, weshalb denn auch Innstetten bereits von …"
+   },
+   {
+    "lemma": "Gefährt",
+    "surface": "Gefährt",
+    "article": "das",
+    "ipa": "ɡəˈfɛːɐ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Fahrzeug, oft ein ungewöhnliches oder altes.",
+    "sentence": "Und nun war gutes Wetter, und Kruse hielt in offenem Gefährt am Bahnhof und begrüßte die Ankommenden mit dem vorschriftsmäßigen Anstand eines herrschaftlichen Kutschers."
+   },
+   {
+    "lemma": "Anstand",
+    "surface": "Anstand",
+    "article": "der",
+    "ipa": "ˈan.ʃtant",
+    "partOfSpeech": "noun",
+    "meaning": "Die Art, sich so zu verhalten, dass andere es passend finden.",
+    "sentence": "Und nun war gutes Wetter, und Kruse hielt in offenem Gefährt am Bahnhof und begrüßte die Ankommenden mit dem vorschriftsmäßigen Anstand eines herrschaftlichen Kutschers."
+   }
+  ]
+ },
+ {
+  "name": "Siebentes Kapitel",
+  "words": [
+   {
+    "lemma": "erwachen",
+    "surface": "erwachte",
+    "ipa": "ɛɐ̯ˈvaxn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Aus dem Schlaf kommen oder wieder bewusst und lebendig werden.",
+    "sentence": "Es war schon heller Tag, als Effi am andern Morgen erwachte."
+   },
+   {
+    "lemma": "Augenschein",
+    "surface": "Augenschein",
+    "article": "der",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Das, was man auf den ersten Blick von etwas wahrnimmt.",
+    "sentence": "Und sich aufrichtend, sah sie sich neugierig um; am Abend vorher war sie zu müde gewesen, um alles, was sie da halb fremdartig, halb altmodisch umgab, genauer in Augenschein zu nehmen."
+   },
+   {
+    "lemma": "empfinden",
+    "surface": "empfunden",
+    "ipa": "ɛmˈpfɪndn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Ein Gefühl oder einen Eindruck in sich haben.",
+    "sentence": "Wie schön es doch war, im eigenen Hause zu sein; soviel Behagen hatte sie während der ganzen Reise nicht empfunden, nicht einmal in Sorrent."
+   },
+   {
+    "lemma": "gnädig",
+    "surface": "Gnädige",
+    "ipa": "ˈɡnɛːdɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand behandelt andere freundlich und bestraft sie nicht streng.",
+    "sentence": "»Gnädige Frau haben befohlen.«"
+   },
+   {
+    "lemma": "glücken",
+    "surface": "glücken",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas gelingt, oft durch Glück oder günstige Umstände.",
+    "sentence": "»Und der Herr …«, es wollte ihr nicht glücken, so ohne ,weiteres von ihrem »Mann« zu sprechen …, »der Herr, er muß sehr leise gemacht haben; ich habe nichts gehört.«"
+   },
+   {
+    "lemma": "sonderbar",
+    "surface": "sonderbarer",
+    "ipa": "ˈzɔndəʁˌbaːʁ",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas wirkt ungewöhnlich und lässt einen staunen oder zweifeln.",
+    "sentence": "»Es war über mir ein ganz sonderbarer Ton, nicht laut, aber doch sehr eindringlich."
+   }
+  ]
+ },
+ {
+  "name": "Achtes Kapitel",
+  "words": [
+   {
+    "lemma": "befangen",
+    "surface": "befangen",
+    "ipa": "bəˈfaŋən",
+    "partOfSpeech": "adjective",
+    "meaning": "Unsicherheit hindert jemanden daran, natürlich zu sprechen oder zu handeln.",
+    "sentence": "… entgegenkommend, dann wird es vorzüglich gehen; er darf nicht verlegen werden; ist er befangen, so kann er kein Wort finden oder sagt die sonderbarsten Dinge; weißt du ihn aber in Zutrauen …"
+   },
+   {
+    "lemma": "lauschig",
+    "surface": "lauschigen",
+    "ipa": "ˈlaʊ̯ʃɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Ruhig, geschützt und angenehm zum Verweilen.",
+    "sentence": "Diese saß, etwas zurückgelehnt, in einem lauschigen Winkel am Fenster und stützte sich, während sie hinaussah, mit ihrem linken Arm auf ein …"
+   },
+   {
+    "lemma": "etlich",
+    "surface": "etlichen",
+    "ipa": "ˈɛtlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mehrere, aber nicht alle; oft eine überraschend große Zahl.",
+    "sentence": "… um Mitte November, war alles leer und still, und nur ein paar arme Kinder, deren Eltern in etlichen ganz am äußersten Rand der »Plantage« gelegenen Strohdachhäusern wohnten, klappten in ihren …"
+   },
+   {
+    "lemma": "Einsamkeit",
+    "surface": "Einsamkeit",
+    "article": "die",
+    "ipa": "ˈaɪ̯n.za(ː)mˌkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Der schmerzhafte Zustand, ohne Nähe oder Gesellschaft zu sein.",
+    "sentence": "Effi empfand aber nichts von dieser Einsamkeit, denn ihre Phantasie war noch immer bei den wunderlichen Dingen, die sie, kurz vorher, während ihrer Umschau haltenden Musterung im Hause gesehen hatte."
+   },
+   {
+    "lemma": "wunderlich",
+    "surface": "wunderlichen",
+    "ipa": "ˈvʊndɐlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So ungewöhnlich, dass andere darüber staunen oder lachen.",
+    "sentence": "Effi empfand aber nichts von dieser Einsamkeit, denn ihre Phantasie war noch immer bei den wunderlichen Dingen, die sie, kurz vorher, während ihrer Umschau haltenden Musterung im Hause gesehen hatte."
+   },
+   {
+    "lemma": "baufällig",
+    "surface": "baufällig",
+    "ipa": "ˈbaʊ̯ˌfɛlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So alt oder beschädigt, dass ein Gebäude bald einstürzen könnte.",
+    "sentence": "Diese war schief, baufällig, dunkel; der Flur dagegen, auf den sie mündete, wirkte beinah heiter, weil er viel Licht und …"
+   }
+  ]
+ },
+ {
+  "name": "Neuntes Kapitel",
+  "words": [
+   {
+    "lemma": "abstatten",
+    "surface": "abstattete",
+    "ipa": "ˈapˌʃtatn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Jemanden kurz besuchen, oft aus Höflichkeit oder Dank.",
+    "sentence": "Zuerst war man bei den Borckes in Rothenmoor, dann ging es nach Morgnitz, Dabergotz und Kroschentin, wo man bei den Ahlemanns, den Jatzkows und den Grasenabbs den pflichtschuldigen Besuch abstattete."
+   },
+   {
+    "lemma": "zweifelhaft",
+    "surface": "zweifelhafter",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass man daran zweifelt, ob es richtig oder ehrlich ist.",
+    "sentence": "Der Eindruck, den Effi empfing, war überall derselbe: mittelmäßige Menschen von meist zweifelhafter Liebenswürdigkeit, die, während sie vorgaben, über Bismarck und die Kronprinzessin zu …"
+   },
+   {
+    "lemma": "Liebenswürdigkeit",
+    "surface": "Liebenswürdigkeit",
+    "article": "die",
+    "ipa": "ˈliːbn̩sˌvʏʁdɪçkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Eine freundliche und angenehme Art, mit anderen Menschen umzugehen.",
+    "sentence": "… den Effi empfing, war überall derselbe: mittelmäßige Menschen von meist zweifelhafter Liebenswürdigkeit, die, während sie vorgaben, über Bismarck und die Kronprinzessin zu sprechen, eigentlich …"
+   },
+   {
+    "lemma": "mustern",
+    "surface": "musterten",
+    "ipa": "ˈmʊstɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Jemanden oder etwas aufmerksam und prüfend ansehen.",
+    "sentence": "… sie vorgaben, über Bismarck und die Kronprinzessin zu sprechen, eigentlich nur Effis Toilette musterten, die von einigen als zu prätentiös für eine so jugendliche Dame, von andern als zuwenig dezent …"
+   },
+   {
+    "lemma": "prätentiös",
+    "surface": "prätentiös",
+    "ipa": "pʁɛtɛnˈt͡si̯øːs",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass jemand wichtiger oder gebildeter wirken will, als er ist.",
+    "sentence": "… Kronprinzessin zu sprechen, eigentlich nur Effis Toilette musterten, die von einigen als zu prätentiös für eine so jugendliche Dame, von andern als zuwenig dezent für eine Dame von …"
+   },
+   {
+    "lemma": "rundweg",
+    "surface": "rundweg",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Ohne Einschränkung oder Zweifel.",
+    "sentence": "… Dabergotz war sie für »rationalistisch angekränkelt«, bei den Grasenabbs in Kroschentin aber rundweg für eine »Atheistin« erklärt worden."
+   }
+  ]
+ },
+ {
+  "name": "Zehntes Kapitel",
+  "words": [
+   {
+    "lemma": "Liebkosung",
+    "surface": "Liebkosungen",
+    "article": "die",
+    "ipa": "ˈliːpkoːzʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Eine sanfte Berührung, mit der man Zuneigung zeigt.",
+    "sentence": "Innstetten war erst sechs Uhr früh von Varzin zurückgekommen und hatte sich, Rollos Liebkosungen abwehrend, so leise wie möglich in sein Zimmer zurückgezogen."
+   },
+   {
+    "lemma": "Gemüt",
+    "surface": "Gemüte",
+    "article": "das",
+    "ipa": "ɡəˈmyːt",
+    "partOfSpeech": "noun",
+    "meaning": "Die Art, wie jemand fühlt und innerlich auf die Welt reagiert.",
+    "sentence": "Sie hatte denselben rosigen Teint wie immer, schien sich also die Vorgänge der Nacht nicht sonderlich zu Gemüte genommen zu haben."
+   },
+   {
+    "lemma": "umklammern",
+    "surface": "umklammert",
+    "ipa": "ʊmˈklam.mern",
+    "partOfSpeech": "verb",
+    "meaning": "Jemanden oder etwas mit den Armen oder Händen sehr fest halten.",
+    "sentence": "»Sie war wie außer sich und hielt das Halsband von Rollo, der neben dem Bett der gnäd'gen Frau stand, fest umklammert."
+   },
+   {
+    "lemma": "beleben",
+    "surface": "belebte",
+    "ipa": "bəˈleːbn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas oder jemanden frischer, munterer oder spannender machen.",
+    "sentence": "Effi trank, was sie sichtlich belebte."
+   },
+   {
+    "lemma": "ergreifen",
+    "surface": "ergriff",
+    "ipa": "ɛʁˈɡʁaɪfən",
+    "partOfSpeech": "verb",
+    "meaning": "Ein Gefühl kommt stark über jemanden und lässt ihn kaum ruhig bleiben.",
+    "sentence": "Dann ergriff sie wieder ihres Mannes Hand und sagte: »Du sollst recht haben; ich sehe ein, das geht nicht."
+   },
+   {
+    "lemma": "begierig",
+    "surface": "begieriger",
+    "ipa": "bəˈɡiːʁɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "stark darauf aus, etwas zu bekommen oder zu erfahren",
+    "sentence": "Ich sage wir, denn ich bin eigentlich begieriger danach als du …«"
+   }
+  ]
+ },
+ {
+  "name": "Elftes Kapitel",
+  "words": [
+   {
+    "lemma": "Widerspruch",
+    "surface": "Widersprüchen",
+    "article": "der",
+    "ipa": "ˈviːdɐˌʃpʁʊx",
+    "partOfSpeech": "noun",
+    "meaning": "Eine klare Aussage, dass man mit etwas nicht einverstanden ist.",
+    "sentence": "»Schon recht, lieber Golchowski«, sagte Innstetten, »aber aus solchen Widersprüchen kommt man im Leben nicht heraus."
+   },
+   {
+    "lemma": "zunutze",
+    "surface": "zunutze",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "Etwas so einsetzen, dass es einem hilft oder einen Vorteil bringt.",
+    "sentence": "»Oh, das wollen wir uns zunutze machen«, sagte Effi."
+   },
+   {
+    "lemma": "Sehnsucht",
+    "surface": "Sehnsucht",
+    "article": "die",
+    "ipa": "ˈzeːnˌzʊxt",
+    "partOfSpeech": "noun",
+    "meaning": "Ein tiefes Gefühl, dass jemand oder etwas sehr fehlt.",
+    "sentence": "Effi war, als der Zug vorbeijagte, von einer herzlichen Sehnsucht erfaßt worden."
+   },
+   {
+    "lemma": "entzücken",
+    "surface": "entzückt",
+    "ipa": "ɛn(t)ˈt͡sʏkən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem sehr große Freude bereiten.",
+    "sentence": "Wenn sie sich eben noch an dem einen oder andern entzückt hatte, so kam ihr doch gleich nachher zum Bewußtsein, was ihr fehlte."
+   },
+   {
+    "lemma": "Verklärung",
+    "surface": "Verklärung",
+    "article": "die",
+    "ipa": "fɛɐ̯ˈklɛːʁʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Darstellung, die etwas schöner oder reiner erscheinen lässt, als es wirklich war.",
+    "sentence": "Innstetten hatte ganz recht gehabt mit dem raschen Wechsel ihrer Stimmung, und sie sah jetzt wieder alles, was zurücklag, wie in einer Verklärung."
+   },
+   {
+    "lemma": "Glockenschlag",
+    "surface": "Glockenschlag",
+    "article": "der",
+    "ipa": "ˈɡlɔkn̩ʃlaːk",
+    "partOfSpeech": "noun",
+    "meaning": "Ein einzelner Ton, den eine Glocke beim Schlagen erzeugt.",
+    "sentence": "… alles erschien ihr schön und frisch, und als sie, nach Kessin zurückgekehrt, fast mit dem Glockenschlag sieben in den Gieshüblerschen Flur eintrat, war ihr nicht bloß behaglich, sondern beinah …"
+   }
+  ]
+ },
+ {
+  "name": "Zwölftes Kapitel",
+  "words": [
+   {
+    "lemma": "ungeniert",
+    "surface": "ungenierten",
+    "ipa": "ˈʊnʒəˌniːɐ̯t",
+    "partOfSpeech": "adjective",
+    "meaning": "So handelnd, als könnten andere einen dafür nicht kritisieren.",
+    "sentence": "… die danebenstehende Trippelli aber, die diese Worte gehört, hatte mit der ihr eigenen ungenierten Beredsamkeit gegen solche zarte Rücksichtnahme protestiert."
+   },
+   {
+    "lemma": "Beredsamkeit",
+    "surface": "Beredsamkeit",
+    "article": "die",
+    "ipa": "bəˈʁeːtzaːmkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Die Fähigkeit, überzeugend und schön zu sprechen.",
+    "sentence": "… Trippelli aber, die diese Worte gehört, hatte mit der ihr eigenen ungenierten Beredsamkeit gegen solche zarte Rücksichtnahme protestiert."
+   },
+   {
+    "lemma": "zart",
+    "surface": "zarte",
+    "ipa": "tsaːrt",
+    "partOfSpeech": "adjective",
+    "meaning": "Fein und leicht verletzbar oder angenehm weich im Gefühl.",
+    "sentence": "… aber, die diese Worte gehört, hatte mit der ihr eigenen ungenierten Beredsamkeit gegen solche zarte Rücksichtnahme protestiert."
+   },
+   {
+    "lemma": "hinwegkommen",
+    "surface": "hinwegzukommen",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Nach einer schweren Erfahrung wieder ruhig und stark werden.",
+    "sentence": "… dürfen; ein Spaziergang unterm Sternenhimmel sei das beste, um über Gieshüblers Rheinwein hinwegzukommen."
+   },
+   {
+    "lemma": "orthodox",
+    "surface": "orthodoxe",
+    "ipa": "ˌɔʁ.toˈdɔks",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand hält genau an alten Regeln oder an einer festen Lehre fest.",
+    "sentence": "… Richtung gefragt und dabei von ihr in Erfahrung gebracht, daß sie nur eine Richtung kenne, die orthodoxe."
+   },
+   {
+    "lemma": "Freigeist",
+    "surface": "Freigeist",
+    "article": "der",
+    "ipa": "ˈfʁaɪ̯ˌɡaɪ̯st",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Mensch, der selbst denkt und sich ungern an Regeln hält.",
+    "sentence": "Ihr Vater sei freilich ein Rationalist gewesen, fast schon ein Freigeist, weshalb er auch den Chinesen am liebsten auf dem Gemeindekirchhof gehabt hätte; sie …"
+   }
+  ]
+ },
+ {
+  "name": "Dreizehntes Kapitel",
+  "words": [
+   {
+    "lemma": "Annäherung",
+    "surface": "Annäherung",
+    "article": "die",
+    "ipa": "ˈanˌnɛːəʁʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Bewegung oder ein Versuch, jemandem oder etwas näher zu kommen.",
+    "sentence": "… blieb auch nach dem Silvesterball alles beim alten, kaum daß Versuche gesellschaftlicher Annäherung gemacht worden wären, und so kam es denn, daß der Winter als recht lange dauernd empfunden …"
+   },
+   {
+    "lemma": "Wehmut",
+    "surface": "Wehmut",
+    "article": "die",
+    "ipa": "ˈveːˌmuːt",
+    "partOfSpeech": "noun",
+    "meaning": "Traurigkeit, die entsteht, wenn man an etwas Vergangenes denkt.",
+    "sentence": "… auch wohl selbst als solche ansahen, dann riß Effi der Faden der Geduld, und sie dachte mit Wehmut an Niemeyer, der immer zurückhaltend und anspruchslos war, trotzdem es bei jeder größeren …"
+   },
+   {
+    "lemma": "zurückhaltend",
+    "surface": "zurückhaltend",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand zeigt seine Gefühle oder Gedanken nur wenig.",
+    "sentence": "… dann riß Effi der Faden der Geduld, und sie dachte mit Wehmut an Niemeyer, der immer zurückhaltend und anspruchslos war, trotzdem es bei jeder größeren Feierlichkeit hieß, er habe das Zeug, …"
+   },
+   {
+    "lemma": "anspruchslos",
+    "surface": "anspruchslos",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand braucht wenig und ist mit Einfachem zufrieden.",
+    "sentence": "… der Faden der Geduld, und sie dachte mit Wehmut an Niemeyer, der immer zurückhaltend und anspruchslos war, trotzdem es bei jeder größeren Feierlichkeit hieß, er habe das Zeug, an den »Dom« …"
+   },
+   {
+    "lemma": "gesinnt",
+    "surface": "gesinnt",
+    "ipa": "ɡəˈzɪnt",
+    "partOfSpeech": "adjective",
+    "meaning": "Es beschreibt, welche Meinung oder Haltung jemand hat.",
+    "sentence": "… den Flemmings, den Grasenabbs, so freundlich die Familien, von Sidonie Grasenabb abgesehen, gesinnt waren - es wollte mit allen nicht so recht gehen, und es hätte mit Freude, Zerstreuung und auch …"
+   },
+   {
+    "lemma": "leidlich",
+    "surface": "leidlichem",
+    "ipa": "ˈlaɪ̯tlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Nicht gut, aber auch nicht besonders schlecht.",
+    "sentence": "… - es wollte mit allen nicht so recht gehen, und es hätte mit Freude, Zerstreuung und auch nur leidlichem Sich-behaglich-Fühlen manchmal recht schlimm gestanden, wenn Gieshübler nicht gewesen wäre."
+   }
+  ]
+ },
+ {
+  "name": "Vierzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "Anblick",
+    "surface": "Anblick",
+    "article": "der",
+    "ipa": "ˈʔanblɪk",
+    "partOfSpeech": "noun",
+    "meaning": "Das, was man sieht, wenn jemand oder etwas vor einem ist.",
+    "sentence": "Als beide hier in den kühlen Flur traten, war Roswitha beim Anblick all des Sonderbaren, das da herumhing, wie befangen; Effi aber ließ sie nicht zu weiteren …"
+   },
+   {
+    "lemma": "Habseligkeit",
+    "surface": "Habseligkeiten",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Wenige einfache Dinge, die jemand besitzt, oft fast alles, was er hat.",
+    "sentence": "Roswitha zog in selbiger Stunde noch mit ihren paar Habseligkeiten in das landrätliche Haus hinüber und richtete sich in dem kleinen Alkoven ein."
+   },
+   {
+    "lemma": "schlittern",
+    "surface": "schlittert",
+    "ipa": "ˈʃlɪtɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Auf einer glatten Fläche rutschen und dabei kaum die Richtung halten können.",
+    "sentence": "Ich meine nur so; so was, wie wenn ein Besen fegt oder wie wenn einer über die Diele schlittert.«"
+   },
+   {
+    "lemma": "Geiz",
+    "surface": "Geiz",
+    "article": "der",
+    "ipa": "ɡaɪ̯t͡s",
+    "partOfSpeech": "noun",
+    "meaning": "Der Wunsch, möglichst wenig Geld auszugeben und nichts abzugeben.",
+    "sentence": "… allerlei kleine Geschichten erzählen zu lassen, und die verstorbene Frau Registratorin und ihr Geiz und ihre Neffen und ihre Frauen boten einen unerschöpflichen Stoff."
+   },
+   {
+    "lemma": "unerschöpflich",
+    "surface": "unerschöpflichen",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So groß oder reich, dass es nicht zu Ende geht.",
+    "sentence": "… verstorbene Frau Registratorin und ihr Geiz und ihre Neffen und ihre Frauen boten einen unerschöpflichen Stoff."
+   },
+   {
+    "lemma": "hegen",
+    "surface": "hegen",
+    "ipa": "ˈheːɡŋ",
+    "partOfSpeech": "verb",
+    "meaning": "Ein Gefühl oder einen Gedanken längere Zeit in sich haben.",
+    "sentence": "Roswitha war einfach die komische Figur, und Neid gegen sie zu hegen wäre für Johanna nichts anderes gewesen, wie wenn sie Rollo um seine Freundschaftsstellung beneidet hätte."
+   }
+  ]
+ },
+ {
+  "name": "Fünfzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "fahl",
+    "surface": "fahles",
+    "ipa": "faːl",
+    "partOfSpeech": "adjective",
+    "meaning": "Blass und ohne kräftige Farbe, oft durch Krankheit oder Angst.",
+    "sentence": "… wieder da war und in den dunklen Flur eintrat, auf den nur von der Treppenstiege her ein etwas fahles Licht fiel, wurde ihr mit einemmal wieder bang, und sie sagte leise: »Solch fahles, gelbes Licht …"
+   },
+   {
+    "lemma": "bang",
+    "surface": "bang",
+    "ipa": "baŋ",
+    "partOfSpeech": "adjective",
+    "meaning": "Man hat Angst vor dem, was vielleicht geschehen wird.",
+    "sentence": "… auf den nur von der Treppenstiege her ein etwas fahles Licht fiel, wurde ihr mit einemmal wieder bang, und sie sagte leise: »Solch fahles, gelbes Licht gibt es in Hohen-Cremmen gar nicht.«"
+   },
+   {
+    "lemma": "verwunschen",
+    "surface": "verwunschenen",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So still oder geheimnisvoll, als läge ein Zauber über dem Ort.",
+    "sentence": "Ja, ein paarmal während ihrer Hohen-Cremmer Tage hatte sie Sehnsucht nach dem »verwunschenen Hause« gehabt, alles in allem aber war ihr doch das Leben daheim voller Glück und Zufriedenheit gewesen."
+   },
+   {
+    "lemma": "alsbald",
+    "surface": "alsbald",
+    "ipa": "alsˈbalt",
+    "partOfSpeech": "adverb",
+    "meaning": "Nach kurzer Zeit oder direkt danach.",
+    "sentence": "… sie die beiden Mädchen bis an die Bank vor dem Schulhause und erzählte, wenn sie dasaßen, dem alsbald hinzukommenden Jahnke von ihrem Leben in Kessin, das halb hanseatisch und halb skandinavisch …"
+   },
+   {
+    "lemma": "Plauderei",
+    "surface": "Plaudereien",
+    "article": "die",
+    "ipa": "ˌplaʊ̯dəˈʁaɪ̯",
+    "partOfSpeech": "noun",
+    "meaning": "Ein leichtes Gespräch über alltägliche Dinge.",
+    "sentence": "… sommerliche Luch schlossen, meist im Jagdwagen; allem voran aber standen für Effi doch die Plaudereien, die sie beinahe jeden Morgen mit der Mama hatte."
+   },
+   {
+    "lemma": "regungslos",
+    "surface": "regungslos",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand oder etwas bewegt sich überhaupt nicht.",
+    "sentence": "… sie sprachen, auf den Park hinunter, auf die Sonnenuhr oder auf die Libellen, die beinahe regungslos über dem Tisch standen, oder auch auf den Fliesengang, wo Herr von Briest neben dem …"
+   }
+  ]
+ },
+ {
+  "name": "Sechzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "auflesen",
+    "surface": "auflas",
+    "ipa": "ˈaʊ̯fˌleːzn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas, das auf dem Boden liegt, nehmen und mitnehmen.",
+    "sentence": "… Schritt in das Wäldchen hinein, auf eine Stelle zu, wo Kastanien ausgestreut lagen, die man nun auflas, um sie dem Kind als Spielzeug zu geben."
+   },
+   {
+    "lemma": "kapital",
+    "surface": "kapital",
+    "ipa": "kapiˈtaːl",
+    "partOfSpeech": "adjective",
+    "meaning": "So schön oder eindrucksvoll, dass es große Bewunderung auslöst.",
+    "sentence": "Der Major fand die Sache kapital, und Innstetten, dem es augenscheinlich weniger paßte so wenig, daß er immer wieder hervorhob, …"
+   },
+   {
+    "lemma": "augenscheinlich",
+    "surface": "augenscheinlich",
+    "ipa": "ˈaʊ̯ɡn̩ˌʃaɪ̯nlɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "So, dass etwas leicht zu sehen oder zu erkennen ist.",
+    "sentence": "Der Major fand die Sache kapital, und Innstetten, dem es augenscheinlich weniger paßte so wenig, daß er immer wieder hervorhob, es werde sich kein Damenpferd finden …"
+   },
+   {
+    "lemma": "nachgeben",
+    "surface": "nachgeben",
+    "ipa": "ˈnaːχˌɡeːbən",
+    "partOfSpeech": "verb",
+    "meaning": "Aufhören, sich zu wehren oder an einer eigenen Forderung festzuhalten.",
+    "sentence": "… daß er immer wieder hervorhob, es werde sich kein Damenpferd finden lassen -, Innstetten mußte nachgeben, als Crampas versicherte, das solle seine Sorge sein."
+   },
+   {
+    "lemma": "rasten",
+    "surface": "rasten",
+    "ipa": "ˈʁastn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Sich auf einer Reise oder nach einer Anstrengung eine Weile ausruhen.",
+    "sentence": "… Rollo mit von der Partie, und weil es sich ein paarmal ereignet hatte, daß man am Strand zu rasten oder auch eine Strecke Wegs zu Fuß zu machen wünschte, so kam man überein, sich von …"
+   },
+   {
+    "lemma": "unvollkommen",
+    "surface": "unvollkommen",
+    "ipa": "ˈʊnfɔlˌkɔmən",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas hat Fehler oder es fehlt noch etwas.",
+    "sentence": "… hieß, und Innstettens Kutscher Kruse zu Reitknechten umgewandelt wurden, allerdings ziemlich unvollkommen, indem sie, zu Effis Leidwesen, in eine Phantasielivree gesteckt wurden, darin der …"
+   }
+  ]
+ },
+ {
+  "name": "Siebzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "ihrerseits",
+    "surface": "ihrerseits",
+    "ipa": "ˈiːʁɐˌzaɪ̯t͡s",
+    "partOfSpeech": "adverb",
+    "meaning": "Zeigt, was eine Frau oder eine Gruppe selbst tut oder sagt.",
+    "sentence": "Effi ihrerseits kleidete sich um und versuchte zu schlafen; es wollte aber nicht glücken, denn ihre Verstimmung war noch größer als ihre Müdigkeit."
+   },
+   {
+    "lemma": "Verstimmung",
+    "surface": "Verstimmung",
+    "article": "die",
+    "ipa": "fɛɐ̯ˈʃtɪmʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein unangenehmes Gefühl zwischen Menschen oder in einer Gruppe.",
+    "sentence": "Effi ihrerseits kleidete sich um und versuchte zu schlafen; es wollte aber nicht glücken, denn ihre Verstimmung war noch größer als ihre Müdigkeit."
+   },
+   {
+    "lemma": "Spuk",
+    "surface": "Spuk",
+    "article": "der",
+    "ipa": "ʃpuːk",
+    "partOfSpeech": "noun",
+    "meaning": "Etwas Unheimliches, das wie das Werk von Geistern wirkt.",
+    "sentence": "Daß Innstetten sich seinen Spuk parat hielt, um ein nicht ganz gewöhnliches Haus zu bewohnen, das mochte hingehen, das stimmte zu …"
+   },
+   {
+    "lemma": "Herzensgüte",
+    "surface": "Herzensgüte",
+    "article": "die",
+    "ipa": "ˈhɛʁt͡sn̩sˌɡyːtə",
+    "partOfSpeech": "noun",
+    "meaning": "Eine tiefe, warme Freundlichkeit gegenüber anderen Menschen.",
+    "sentence": "Es fehlte jede Herzensgüte darin und grenzte schon fast an Grausamkeit."
+   },
+   {
+    "lemma": "Grausamkeit",
+    "surface": "Grausamkeit",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Verhalten, das anderen absichtlich großes Leid zufügt.",
+    "sentence": "Es fehlte jede Herzensgüte darin und grenzte schon fast an Grausamkeit."
+   },
+   {
+    "lemma": "schmieden",
+    "surface": "schmieden",
+    "ipa": "ˈʃmiːdn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Gemeinsam einen Plan machen, oft heimlich oder mit viel Überlegung.",
+    "sentence": "Das Blut stieg ihr zu Kopf, und sie ballte ihre kleine Hand und wollte Pläne schmieden; aber mit einem Male mußte sie wieder lachen."
+   }
+  ]
+ },
+ {
+  "name": "Achtzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "nunmehr",
+    "surface": "nunmehr",
+    "ipa": "ˈnuːnˌmeːɐ̯",
+    "partOfSpeech": "adverb",
+    "meaning": "Ab diesem Zeitpunkt gilt etwas oder geschieht etwas.",
+    "sentence": "Effi war unzufrieden mit sich und freute sich, daß es nunmehr feststand, diese gemeinschaftlichen Ausflüge für die ganze Winterdauer auf sich beruhen zu lassen."
+   },
+   {
+    "lemma": "andeuten",
+    "surface": "angedeutet",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas erkennen lassen, ohne es direkt zu sagen.",
+    "sentence": "Überlegte sie, was während all dieser Wochen und Tage gesprochen, berührt und angedeutet war, so fand sie nichts, um dessentwillen sie sich direkte Vorwürfe zu machen gehabt hätte."
+   },
+   {
+    "lemma": "kümmerlich",
+    "surface": "kümmerlich",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Es gibt davon nur wenig oder es wirkt traurig und schwach.",
+    "sentence": "… kluger Mann, welterfahren, humoristisch, frei, frei auch im Guten, und es wäre kleinlich und kümmerlich gewesen, wenn sie sich ihm gegenüber aufgesteift und jeden Augenblick die Regeln strengen …"
+   },
+   {
+    "lemma": "tadeln",
+    "surface": "tadeln",
+    "ipa": "ˈtaːdl̩n",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem sagen, dass sein Verhalten falsch oder schlecht war.",
+    "sentence": "Nein, sie konnte sich nicht tadeln, auf seinen Ton eingegangen zu sein, und doch hatte sie ganz leise das Gefühl einer …"
+   },
+   {
+    "lemma": "Befriedigung",
+    "surface": "Befriedigung",
+    "article": "die",
+    "ipa": "bəˈfʁiːdɪɡʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Das gute Gefühl, wenn ein Wunsch erfüllt oder ein Ziel erreicht ist.",
+    "sentence": "Effi rechnete sich dies alles mit wachsender Befriedigung heraus und fand schließlich, daß ihr der Verzicht auf das, was sie dem Verkehr mit dem Major verdankte, nicht allzu schwer ankommen würde."
+   },
+   {
+    "lemma": "beherbergen",
+    "surface": "beherberge",
+    "ipa": "bəˈhɛʁbɛʁɡən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem für eine Zeit einen Platz zum Wohnen geben.",
+    "sentence": "… Dinge, die man nur flüchtig gesehen und von denen man kaum wisse, daß man sie in seiner Seele beherberge, kämen einem durch solche nachträglichen Studien erst voll zu Bewußtsein und Besitz."
+   }
+  ]
+ },
+ {
+  "name": "Neunzehntes Kapitel",
+  "words": [
+   {
+    "lemma": "herrühren",
+    "surface": "herrührte",
+    "ipa": "ˈheːɐ̯ˌʁyːʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Aus etwas entstehen oder von dort kommen.",
+    "sentence": "… dem bescheidenen Mobiliar des erst vor anderthalb Jahren verstorbenen Ringschen Amtsvorgängers herrührte."
+   },
+   {
+    "lemma": "patriotisch",
+    "surface": "patriotisch",
+    "ipa": "patʁiˈoːtɪʃ",
+    "partOfSpeech": "adjective",
+    "meaning": "Von Liebe und Stolz für das eigene Land geprägt.",
+    "sentence": "Da hatte sich denn auch Ring patriotisch besonnen, und der alte Kolbergverteidiger war der Oberförsterei verblieben."
+   },
+   {
+    "lemma": "besinnen",
+    "surface": "besonnen",
+    "ipa": "ˌbəˈzɪnən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemand denkt nach und erkennt, was wichtig oder richtig ist.",
+    "sentence": "Da hatte sich denn auch Ring patriotisch besonnen, und der alte Kolbergverteidiger war der Oberförsterei verblieben."
+   },
+   {
+    "lemma": "verbleiben",
+    "surface": "verblieben",
+    "ipa": "fɛʁˈblaɪ̯bən",
+    "partOfSpeech": "verb",
+    "meaning": "An einem Ort oder in einem Zustand bleiben.",
+    "sentence": "Da hatte sich denn auch Ring patriotisch besonnen, und der alte Kolbergverteidiger war der Oberförsterei verblieben."
+   },
+   {
+    "lemma": "Glanz",
+    "surface": "Glanz",
+    "article": "der",
+    "ipa": "ɡlants",
+    "partOfSpeech": "noun",
+    "meaning": "Ein starkes Licht, das von einer glatten oder schönen Oberfläche ausgeht.",
+    "sentence": "… ziemlich viel zu wünschen übrig; sonst aber verriet alles, wie schon angedeutet, eine beinahe an Glanz streifende Wohlhabenheit, und dem entsprach denn auch das Mahl, das aufgetragen wurde."
+   },
+   {
+    "lemma": "Mahl",
+    "surface": "Mahl",
+    "article": "das",
+    "ipa": "maːl",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Mahlzeit, oft in einem feierlichen oder gehobenen Zusammenhang.",
+    "sentence": "… angedeutet, eine beinahe an Glanz streifende Wohlhabenheit, und dem entsprach denn auch das Mahl, das aufgetragen wurde."
+   }
+  ]
+ },
+ {
+  "name": "Zwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "verbergen",
+    "surface": "verbirgt",
+    "ipa": "fɛɐ̯ˈbɛʁɡn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Dafür sorgen, dass andere etwas nicht sehen oder davon erfahren.",
+    "sentence": "Es verbirgt sich ein Vorwurf dahinter, und ich ahne, weshalb.«"
+   },
+   {
+    "lemma": "beiläufig",
+    "surface": "beiläufig",
+    "ipa": "ˈbaɪ̯ˌlɔɪ̯fɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Ohne besondere Betonung oder Aufmerksamkeit, als wäre es nicht wichtig.",
+    "sentence": "Und als er mir erst gegenübersaß, beiläufig jämmerlich genug auf der elenden schmalen Leiste, sollte ich ihn da ausweisen, als die Grasenabbs kamen und mit einem Male die Fahrt weiterging?"
+   },
+   {
+    "lemma": "jämmerlich",
+    "surface": "jämmerlich",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So schlecht oder schwach, dass es Mitleid oder Verachtung weckt.",
+    "sentence": "Und als er mir erst gegenübersaß, beiläufig jämmerlich genug auf der elenden schmalen Leiste, sollte ich ihn da ausweisen, als die Grasenabbs kamen und mit einem Male die Fahrt weiterging?"
+   },
+   {
+    "lemma": "Fauxpas",
+    "surface": "Fauxpas",
+    "article": "der",
+    "ipa": "foˈpaː",
+    "partOfSpeech": "noun",
+    "meaning": "Ein unpassendes Verhalten, das andere überrascht oder verletzt.",
+    "sentence": "Im übrigen, wie du schon sagtest, bin ich selber schuld; von einem Fauxpas mag ich nicht sprechen, das ist in diesem Zusammenhang kein gutes Wort."
+   },
+   {
+    "lemma": "verkennen",
+    "surface": "verkennst",
+    "ipa": "fɛɐ̯ˈkɛnn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Nicht richtig verstehen, wie jemand ist oder was etwas bedeutet.",
+    "sentence": "Nur soviel, ich glaube, du verkennst ihn.«"
+   },
+   {
+    "lemma": "Eifersucht",
+    "surface": "Eifersucht",
+    "article": "die",
+    "ipa": "ˈʔaɪ̯fɐzʊxt",
+    "partOfSpeech": "noun",
+    "meaning": "Angst oder Ärger, einen geliebten Menschen an jemand anderen zu verlieren.",
+    "sentence": "»Eine Geheimkorrespondenz mit Gieshübler«, sagte sie; »Stoff zu neuer Eifersucht für meinen gestrengen Herrn."
+   }
+  ]
+ },
+ {
+  "name": "Einundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "Entgegenkommen",
+    "surface": "Entgegenkommen",
+    "article": "das",
+    "ipa": "ʔɛntˈɡeːɡənˌkɔmən",
+    "partOfSpeech": "noun",
+    "meaning": "Die Bereitschaft, auf Wünsche eines anderen einzugehen.",
+    "sentence": "… Blüchersche Husaren, bewürben, daß man gewohnt sei, bei solchem Anerbieten einem herzlichen Entgegenkommen, aber nicht einem zögernden zu begegnen."
+   },
+   {
+    "lemma": "gönnen",
+    "surface": "gönnte",
+    "ipa": "ˈɡœnən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem etwas Gutes erlauben, ohne neidisch oder böse zu sein.",
+    "sentence": "Als Crampas das mitteilte, machte der Magistrat ein ziemlich verlegenes Gesicht; nur Gieshübler, weil er der Philisterei seiner Kollegen eine Niederlage gönnte, triumphierte."
+   },
+   {
+    "lemma": "triumphieren",
+    "surface": "triumphierte",
+    "ipa": "tʁiʊmˈfiːʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Nach einem Kampf oder Wettbewerb deutlich gewinnen und sich darüber freuen.",
+    "sentence": "Als Crampas das mitteilte, machte der Magistrat ein ziemlich verlegenes Gesicht; nur Gieshübler, weil er der Philisterei seiner Kollegen eine Niederlage gönnte, triumphierte."
+   },
+   {
+    "lemma": "erheitern",
+    "surface": "erheitert",
+    "ipa": "ɛɐ̯ˈhaɪ̯tɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas macht jemanden fröhlicher oder bringt ihn zum Lachen.",
+    "sentence": "Die Tage, wo sie sich darüber erheitert hätte, lagen noch nicht allzuweit zurück; aber in der Seelenstimmung, in der sie sich seit …"
+   },
+   {
+    "lemma": "unbefangen",
+    "surface": "unbefangen",
+    "ipa": "ˈʊnbəˌfaŋən",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand verhält sich natürlich und macht sich wenig Gedanken darüber, wie er wirkt.",
+    "sentence": "… der Seelenstimmung, in der sie sich seit Schluß des Jahres befand, war sie nicht mehr fähig, unbefangen und ausgelassen über derlei Dinge zu lachen."
+   },
+   {
+    "lemma": "schelmisch",
+    "surface": "schelmisch",
+    "ipa": "ˈʃɛlmɪʃ",
+    "partOfSpeech": "adjective",
+    "meaning": "Auf spielerische Weise frech und zu Streichen aufgelegt.",
+    "sentence": "Ihre Gesichtszüge hatten einen ganz anderen Ausdruck angenommen, und das halb rührend, halb schelmisch Kindliche, was sie noch als Frau gehabt hatte, war hin."
+   }
+  ]
+ },
+ {
+  "name": "Zweiundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "Missstimmung",
+    "surface": "Mißstimmung",
+    "article": "die",
+    "ipa": "ˈmɪsˌʃtɪmʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Zwischen Menschen herrscht Ärger oder ein stilles Gefühl des Unbehagens.",
+    "sentence": "Innstetten hatte seine Mißstimmung und Schlimmeres überwunden, und Effi lebte so ganz dem Gefühl ihrer Befreiung, daß sie nicht …"
+   },
+   {
+    "lemma": "Jungfrau",
+    "surface": "Jungfrau",
+    "article": "die",
+    "ipa": "ˈjʊŋˌfʁaʊ̯",
+    "partOfSpeech": "noun",
+    "meaning": "Ein altes Wort für eine junge Frau, besonders in Erzählungen.",
+    "sentence": "… Kaiser Wilhelm mit Zepter und Krone oder auch was Kirchliches, heilige Elisabeth oder Jungfrau Maria."
+   },
+   {
+    "lemma": "schwerlich",
+    "surface": "schwerlich",
+    "ipa": "ˈʃveːɐ̯lɪç",
+    "partOfSpeech": "adverb",
+    "meaning": "Wahrscheinlich nicht oder nur mit großer Mühe.",
+    "sentence": "Die guten Wohnungen werden schwerlich auf uns warten!«"
+   },
+   {
+    "lemma": "zusammenrücken",
+    "surface": "zusammenrückte",
+    "ipa": "t͡suˈzamənˌʁʏkn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Näher zueinanderrücken, sodass weniger Platz zwischen Personen oder Dingen bleibt.",
+    "sentence": "… das Kaffeegeschirr, um eine aufsteigende Verlegenheit zu verbergen, ziemlich geräuschvoll zusammenrückte, »nein, so soll's auch nicht sein, nicht heut und nicht morgen, aber doch in den nächsten …"
+   },
+   {
+    "lemma": "bedürfen",
+    "surface": "bedürfen",
+    "ipa": "bəˈdʏʁfən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas brauchen; meist in einer ernsten oder offiziellen Situation.",
+    "sentence": "Wenn Du, meine liebe Effi, glaubst, meines Rates dabei bedürfen zu können, so komme, so rasch es Dir Deine Zeit erlaubt."
+   },
+   {
+    "lemma": "gleichgültig",
+    "surface": "gleichgültig",
+    "ipa": "ˈɡlaɪ̯çˌɡʏltɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Etwas ist jemandem egal; es ist ihm nicht wichtig.",
+    "sentence": "Briest wird unendlich glücklich sein, er tut immer so gleichgültig gegen dergleichen, eigentlich hängt er aber mehr daran als ich."
+   }
+  ]
+ },
+ {
+  "name": "Dreiundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "Gedränge",
+    "surface": "Gedränge",
+    "article": "das",
+    "ipa": "ɡəˈdʁɛŋə",
+    "partOfSpeech": "noun",
+    "meaning": "Viele Menschen stehen oder bewegen sich eng zusammen.",
+    "sentence": "Auf dem Friedrichstraßen-Bahnhof war ein Gedränge; aber trotzdem, Effi hatte schon vom Coupé aus die Mama erkannt und neben ihr den Vetter Briest."
+   },
+   {
+    "lemma": "vollends",
+    "surface": "vollends",
+    "ipa": "ˈfɔlɛnt͡s",
+    "partOfSpeech": "adverb",
+    "meaning": "So vollständig, dass nichts mehr fehlt oder offen ist.",
+    "sentence": "Die wissen nun vollends nichts.«"
+   },
+   {
+    "lemma": "erwidern",
+    "surface": "erwidern",
+    "ipa": "ɛrˈviːdərn",
+    "partOfSpeech": "verb",
+    "meaning": "Auf Worte oder Gefühle mit passenden eigenen Worten oder Gefühlen reagieren.",
+    "sentence": "»Ich könnte dir erwidern, daß Kinder am besten beobachten."
+   },
+   {
+    "lemma": "leugnen",
+    "surface": "leugnen",
+    "ipa": "ˈlɔʏ̯ɡnən",
+    "partOfSpeech": "verb",
+    "meaning": "Sagen, dass etwas nicht wahr ist, obwohl andere es behaupten.",
+    "sentence": "Ich will auch nicht leugnen, daß das das Beste von der Sache ist und mich über die mutmaßlich lange Kurdauer schon vorweg tröstet."
+   },
+   {
+    "lemma": "Eitelkeit",
+    "surface": "Eitelkeiten",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Der Wunsch, bewundert zu werden und wichtig zu wirken.",
+    "sentence": "»Ach, das sind ja bloß Eitelkeiten."
+   },
+   {
+    "lemma": "widerfahren",
+    "surface": "widerfahren",
+    "ipa": "ˌvidɐˈfaːʁən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem geschieht etwas, meist etwas Unangenehmes oder Unerwartetes.",
+    "sentence": "Denn schon im Buche Hiob heißt es: 'Leid soll mir nicht widerfahren', oder auch 'wieder fahren' in zwei Wörtern und mit einem e.«"
+   }
+  ]
+ },
+ {
+  "name": "Vierundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "Vestibül",
+    "surface": "Vestibül",
+    "article": "das",
+    "ipa": "vɛstiˈbyːl",
+    "partOfSpeech": "noun",
+    "meaning": "Ein großer Raum am Eingang eines vornehmen Gebäudes.",
+    "sentence": "»Ach, da hast du gut gewählt, Effi«, sagte Innstetten, als er in das Vestibül eintrat, »kein Haifisch, kein Krokodil und hoffentlich auch kein Spuk.«"
+   },
+   {
+    "lemma": "unerbittlich",
+    "surface": "unerbittlich",
+    "ipa": "ʊnɛɐˈbɪtlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Lässt sich durch Bitten nicht ändern oder aufhalten.",
+    "sentence": "»Hier muß es stehen«, so habe es unerbittlich geheißen, und immer habe sie's getroffen, wodurch natürlich viel Zeit gespart und die gute Laune nie gestört worden sei."
+   },
+   {
+    "lemma": "glänzen",
+    "surface": "glänzen",
+    "ipa": "ˈɡlɛnt͡sən",
+    "partOfSpeech": "verb",
+    "meaning": "Licht zurückwerfen und dadurch hell erscheinen.",
+    "sentence": "In seiner Wissenschaft soll er nicht gerade glänzen, aber Mama sagt, das sei ein Vorzug."
+   },
+   {
+    "lemma": "aufrichtig",
+    "surface": "aufrichtig",
+    "ipa": "ˈaʊf.ʁɪç.tɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass jemand ehrlich sagt, was er denkt oder fühlt.",
+    "sentence": "Unsere Freundin Sidonie war sogar spitz, und nur die gute Frau von Padden, zu der ich eigens vorgestern noch hinüberfuhr, freute sich aufrichtig über deinen Gruß und deine Liebeserklärung an sie."
+   },
+   {
+    "lemma": "Entschluss",
+    "surface": "Entschluß",
+    "article": "der",
+    "ipa": "ɛntˈʃlʊs",
+    "partOfSpeech": "noun",
+    "meaning": "Eine klare Wahl, nach der jemand handeln will.",
+    "sentence": "… werde aber in zwei, drei Tagen mit dem Rest der Sachen eintreffen; er sei froh über ihren Entschluß, denn sie sei immer die Brauchbarste gewesen und von einem ausgesprochenen großstädtischen …"
+   },
+   {
+    "lemma": "Ansinnen",
+    "surface": "Ansinnen",
+    "article": "das",
+    "ipa": "ˈanˌzɪnən",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Bitte oder Forderung, die jemand für unpassend hält.",
+    "sentence": "… einen weiten Weg, übrigens solle sie niemand begleiten, der Droschkenstand sei ja nah - ein Ansinnen, das Vetter Briest natürlich ablehnte."
+   }
+  ]
+ },
+ {
+  "name": "Fünfundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "traben",
+    "surface": "trabte",
+    "ipa": "ˈtʁaːbən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich schnell und gleichmäßig bewegen, wie ein Pferd.",
+    "sentence": "Am andern Abend war Effi wieder in Berlin, und Innstetten empfing sie am Bahnhof, mit ihm Rollo, der, als sie plaudernd durch den Tiergarten hinfuhren, nebenher trabte."
+   },
+   {
+    "lemma": "verkünden",
+    "surface": "verkünden",
+    "ipa": "fɛɐ̯ˈkʏndn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas Wichtiges laut und offiziell sagen, damit viele davon erfahren.",
+    "sentence": "Von Juni an schläft dann alles ein, und die heruntergelassenen Rollos verkünden einem schon auf hundert Schritt 'Alles ausgeflogen'; ob wahr oder nicht, macht keinen Unterschied …"
+   },
+   {
+    "lemma": "Fülle",
+    "surface": "Fülle",
+    "article": "die",
+    "ipa": "ˈfʏlə",
+    "partOfSpeech": "noun",
+    "meaning": "Es gibt von etwas mehr als genug.",
+    "sentence": "Niemand erheiterte sich dabei mehr als Effi, was dann meistens Veranlassung wurde, kleinstädtische Geschichten in Hülle und Fülle folgen zu lassen."
+   },
+   {
+    "lemma": "zärtlich",
+    "surface": "zärtliche",
+    "ipa": "ˈt͡sɛʁtlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit viel Liebe und vorsichtiger Wärme im Umgang mit jemandem.",
+    "sentence": "… sondern auch fernerstehende Personen begegneten, und nicht zum wenigsten die beinah zärtliche Freundschaft, die die Ministerin, eine selbst noch junge Frau, für sie an den Tag legte - all …"
+   },
+   {
+    "lemma": "mindern",
+    "surface": "mindern",
+    "ipa": "ˈmɪndɐn",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas kleiner oder schwächer machen.",
+    "sentence": "… sie an den Tag legte - all das ließ die Sorgen und Ängste zurückliegender Tage sich wenigstens mindern, und als ein zweites Jahr ins Land gegangen war und die Kaiserin, bei Gelegenheit einer neuen …"
+   },
+   {
+    "lemma": "Fortbestand",
+    "surface": "Fortbestand",
+    "article": "der",
+    "ipa": "ˈfɔɐ̯tbəˌʃtant",
+    "partOfSpeech": "noun",
+    "meaning": "Der Zustand, dass etwas weiterhin da ist oder weiterlebt.",
+    "sentence": "Briest, der den Fortbestand anderer Familien obenhin behandelte, weil er eigentlich nur an die Briests glaubte, scherzte …"
+   }
+  ]
+ },
+ {
+  "name": "Sechsundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "belesen",
+    "surface": "belesen",
+    "ipa": "bəˈleːzn̩",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit vielen Büchern vertraut und über vieles gut informiert.",
+    "sentence": "Dabei sei sie so belesen, auch in fremder Literatur, und als sie, Effi beispielsweise neulich von Nana gesprochen und …"
+   },
+   {
+    "lemma": "Unsitte",
+    "surface": "Unsitte",
+    "article": "die",
+    "ipa": "ˈʊnˌzɪtə",
+    "partOfSpeech": "noun",
+    "meaning": "Eine verbreitete Handlung, die als falsch oder störend gilt.",
+    "sentence": "Ich habe es aber abgelehnt, weil ich weiß, daß Du die Unsitte unserer Zeit aus diesem und ähnlichem herleitest, und wohl mit Recht."
+   },
+   {
+    "lemma": "herleiten",
+    "surface": "herleitest",
+    "ipa": "ˈheːɐ̯ˌlaɪ̯tn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Durch Überlegen zeigen, woher etwas kommt oder wie es entstanden ist.",
+    "sentence": "Ich habe es aber abgelehnt, weil ich weiß, daß Du die Unsitte unserer Zeit aus diesem und ähnlichem herleitest, und wohl mit Recht."
+   },
+   {
+    "lemma": "außerordentlich",
+    "surface": "außerordentlich",
+    "ipa": "ˈaʊ̯sɐʔɔʁdɛntlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So besonders, dass es deutlich von dem abweicht, was man kennt.",
+    "sentence": "Wir leiden hier außerordentlich unter der Hitze.«"
+   },
+   {
+    "lemma": "Empfindung",
+    "surface": "Empfindungen",
+    "article": "die",
+    "ipa": "ɛmˈp͡fɪndʊŋ",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Gefühl oder Eindruck, den jemand in sich wahrnimmt.",
+    "sentence": "Innstetten hatte diesen letzten Brief mit geteilten Empfindungen gelesen, etwas erheitert, aber doch auch ein wenig mißmutig."
+   },
+   {
+    "lemma": "missmutig",
+    "surface": "mißmutig",
+    "ipa": "ˈmɪsˌmuːtɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Unzufrieden und ärgerlich, oft ohne es offen zu sagen.",
+    "sentence": "Innstetten hatte diesen letzten Brief mit geteilten Empfindungen gelesen, etwas erheitert, aber doch auch ein wenig mißmutig."
+   }
+  ]
+ },
+ {
+  "name": "Siebenundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "stumm",
+    "surface": "stumm",
+    "ipa": "ʃtʊm",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne zu sprechen, obwohl man sprechen könnte oder etwas sagen möchte.",
+    "sentence": "Innstetten und Annie saßen sich eine Weile stumm gegenüber; endlich als ihm die Stille peinlich wurde, tat er ein paar Fragen über die …"
+   },
+   {
+    "lemma": "redselig",
+    "surface": "redseliger",
+    "ipa": "ˈʁeːdˌzeːlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass jemand gern und lange mit anderen spricht.",
+    "sentence": "Annie wurde bei diesem Anblicke denn auch etwas redseliger, und ebenso zeigte sich Innstettens Stimmung gebessert, als es gleich danach klingelte und Geheimrat Rummschüttel eintrat."
+   },
+   {
+    "lemma": "gleiten",
+    "surface": "gleiten",
+    "ipa": "ˈɡlaɪ̯tən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich ruhig und ohne sichtbare Anstrengung über eine Fläche oder durch die Luft bewegen.",
+    "sentence": "Als er das sagte, wand er den roten Faden ab und ließ, während Johanna das Zimmer verließ, den ganzen Inhalt des Päckchens rasch durch die Finger gleiten."
+   },
+   {
+    "lemma": "Korrespondenz",
+    "surface": "Korrespondenz",
+    "article": "die",
+    "ipa": "kɔʁɛspɔnˈdɛnt͡s",
+    "partOfSpeech": "noun",
+    "meaning": "Briefe oder Nachrichten, die Menschen regelmäßig miteinander austauschen.",
+    "sentence": "Innstetten wußte nichts von einer Korrespondenz zwischen Crampas und Effi, und in seinem Kopf begann sich alles zu drehen."
+   },
+   {
+    "lemma": "Bildnis",
+    "surface": "Bildnisse",
+    "article": "das",
+    "ipa": "ˈbɪltnɪs",
+    "partOfSpeech": "noun",
+    "meaning": "Ein gemaltes oder gezeichnetes Bild, das einen Menschen zeigt.",
+    "sentence": "In dem grünen Schirm befanden sich halb durchsichtige Ovale mit Fotografien, allerlei Bildnisse seiner Frau, die noch in Kessin, damals, als man den Wichertschen »Schritt vom Wege« …"
+   },
+   {
+    "lemma": "schwül",
+    "surface": "schwül",
+    "ipa": "ʃvyːl",
+    "partOfSpeech": "adjective",
+    "meaning": "Von der Luft: warm und so feucht, dass man sich schwer fühlt.",
+    "sentence": "Dann ließ er ab davon, öffnete, weil er es schwül fand, die Balkontür und nahm schließlich das Briefpaket wieder zur Hand."
+   }
+  ]
+ },
+ {
+  "name": "Achtundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "aufhorchen",
+    "surface": "aufhorchte",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Auf einmal genau hinhören, weil etwas die Aufmerksamkeit weckt.",
+    "sentence": "… und der Frieden, der sich über die Felder breitete, das Zuchtvieh in den Koppeln, das aufhorchte, wenn er vorüberfuhr, die Leute bei der Arbeit, die Fruchtbarkeit der Äcker, das alles hatte …"
+   },
+   {
+    "lemma": "prächtig",
+    "surface": "prächtige",
+    "ipa": "ˈpʁɛçtɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Sehr schön, groß oder eindrucksvoll.",
+    "sentence": "So fuhren sie den Fluß hinab, und bald nachdem sie die prächtige Wasserfläche des Breitling passiert, kam der Kessiner Kirchturm in Sicht und gleich danach …"
+   },
+   {
+    "lemma": "Bollwerk",
+    "surface": "Bollwerk",
+    "article": "das",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Ein stark befestigter Ort oder Schutz gegen einen Angriff.",
+    "sentence": "… des Breitling passiert, kam der Kessiner Kirchturm in Sicht und gleich danach auch das Bollwerk und die lange Häuserreihe mit Schiffen und Booten davor."
+   },
+   {
+    "lemma": "Sachlichkeit",
+    "surface": "Sachlichkeiten",
+    "article": "die",
+    "ipa": "ˈzaxlɪçkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Eine ruhige Art, bei der Gefühle und persönliche Meinungen zurücktreten.",
+    "sentence": "»Ich habe mich gestern früh hier einquartiert«, sagte Wüllersdorf, der nicht gleich mit den Sachlichkeiten beginnen wollte."
+   },
+   {
+    "lemma": "dreist",
+    "surface": "dreist",
+    "ipa": "draɪ̯st",
+    "partOfSpeech": "adjective",
+    "meaning": "Ohne Respekt handeln und dabei keine Scham zeigen.",
+    "sentence": "Ich bezweifle nicht, daß mein Freund, der Oberkellner, drei Sprachen spricht; seinem Scheitel und seiner ausgeschnittnen Weste nach können wir dreist auf vier rechnen …"
+   },
+   {
+    "lemma": "Unruhe",
+    "surface": "Unruhe",
+    "article": "die",
+    "ipa": "ˈʊnˌruːə",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Zustand, in dem jemand innerlich nicht still oder ruhig sein kann.",
+    "sentence": "Innstetten begriff vollkommen, warum Wüllersdorf diesen Ton anschlug, war auch damit einverstanden, konnte aber seiner Unruhe nicht ganz Herr werden und zog unwillkürlich die Uhr."
+   }
+  ]
+ },
+ {
+  "name": "Neunundzwanzigstes Kapitel",
+  "words": [
+   {
+    "lemma": "hinfällig",
+    "surface": "hinfällig",
+    "ipa": "ˈhɪnˌfɛlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Ein Mensch ist sehr schwach; ein Plan oder Grund gilt nicht mehr.",
+    "sentence": "»Schuld, wenn sie überhaupt was ist, ist nicht an Ort und Stunde gebunden und kann nicht hinfällig werden von heute auf morgen."
+   },
+   {
+    "lemma": "Sühne",
+    "surface": "Sühne",
+    "article": "die",
+    "ipa": "ˈzyːnə",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Handlung oder Strafe, mit der jemand für eine schwere Schuld bezahlt.",
+    "sentence": "Schuld verlangt Sühne; das hat einen Sinn."
+   },
+   {
+    "lemma": "Narr",
+    "surface": "Narr",
+    "article": "der",
+    "ipa": "nar",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Mensch, der wenig klug handelt oder die Wahrheit nicht sieht.",
+    "sentence": "Dann hätte Wüllersdorf gesagt: 'Innstetten, seien Sie kein Narr.'"
+   },
+   {
+    "lemma": "Lächerlichkeit",
+    "surface": "Lächerlichkeit",
+    "article": "die",
+    "ipa": "ˈlɛçɐlɪçˌkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Etwas, das so unsinnig ist, dass andere darüber lachen.",
+    "sentence": "Treibt man etwas auf die Spitze, so übertreibt man und hat die Lächerlichkeit."
+   },
+   {
+    "lemma": "Duell",
+    "surface": "Duell",
+    "article": "das",
+    "ipa": "duˈ(ʔ)ɛl",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Kampf zwischen zwei Menschen, oft mit Waffen oder Worten.",
+    "sentence": "Zehn Jahre verlangen noch ein Duell, und da heißt es Ehre, und nach elf Jahren oder vielleicht schon bei zehnundeinhalb heißt es Unsinn."
+   },
+   {
+    "lemma": "vergegenwärtigen",
+    "surface": "vergegenwärtige",
+    "ipa": "fɛɐ̯ˈɡeːɡn̩ˌvɛʁtɪɡn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Sich etwas klar vorstellen oder bewusst machen.",
+    "sentence": "Wenn ich mir seinen letzten Blick vergegenwärtige, resigniert und in seinem Elend doch noch ein Lächeln, so hieß der Blick: 'Innstetten, Prinzipienreiterei …"
+   }
+  ]
+ },
+ {
+  "name": "Dreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "emsig",
+    "surface": "emsig",
+    "ipa": "ˈɛmzɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "Mit viel Fleiß und Eifer bei einer Arbeit sein.",
+    "sentence": "… der frischen Luft in nichts zu beschränken, und sowohl Effi wie die Geheimrätin waren ziemlich emsig bei ihrer Handarbeit."
+   },
+   {
+    "lemma": "begreifen",
+    "surface": "begreife",
+    "ipa": "bəˈɡʁaɪ̯fən",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas so verstehen, dass man seinen Sinn oder seine Folgen erkennt.",
+    "sentence": "»Ich begreife nicht«, sagte Effi, »daß ich schon seit vier Tagen keinen Brief habe; er schreibt sonst täglich."
+   },
+   {
+    "lemma": "Schneid",
+    "surface": "Schneid",
+    "article": "der",
+    "ipa": "ʃnaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Mut, trotz Gefahr oder Angst etwas zu tun.",
+    "sentence": "»Natürlich an dem Postboten; er ist aus dem Siegenschen und hat keinen Schneid."
+   },
+   {
+    "lemma": "quick",
+    "surface": "quick",
+    "ipa": "kvɪk",
+    "partOfSpeech": "adjective",
+    "meaning": "Jemand ist so voller Leben und Bewegung und wirkt dabei heiter.",
+    "sentence": "»Und so quick und kasch, und ich möchte fast sagen, von einer natürlichen Anmut."
+   },
+   {
+    "lemma": "Anmut",
+    "surface": "Anmut",
+    "article": "die",
+    "ipa": "ˈanmuːt",
+    "partOfSpeech": "noun",
+    "meaning": "Eine ruhige, schöne Art, sich zu bewegen oder aufzutreten.",
+    "sentence": "»Und so quick und kasch, und ich möchte fast sagen, von einer natürlichen Anmut."
+   },
+   {
+    "lemma": "ungemein",
+    "surface": "ungemein",
+    "ipa": "ˈʊnɡəˌmaɪ̯n",
+    "partOfSpeech": "adverb",
+    "meaning": "In einem sehr hohen Maß oder stärker als gewöhnlich.",
+    "sentence": "Ich wollte sagen, daß mich diese Afra ganz ungemein an die stattliche Person erinnert, die ich in Ihrem Hause …«"
+   }
+  ]
+ },
+ {
+  "name": "Einunddreißgstes Kapitel",
+  "words": [
+   {
+    "lemma": "Alleinsein",
+    "surface": "Alleinseins",
+    "article": "das",
+    "ipa": "aˈlaɪ̯nˌzaɪ̯n",
+    "partOfSpeech": "noun",
+    "meaning": "Der Zustand, wenn jemand ohne andere Menschen ist.",
+    "sentence": "Das Gefühl des Alleinseins in der Welt überkam sie mit seiner ganzen Schwere."
+   },
+   {
+    "lemma": "heranreichen",
+    "surface": "heranreichte",
+    "ipa": "hɛˈʁanˌʁaɪ̯çn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Beinahe so groß, weit oder gut sein wie etwas anderes.",
+    "sentence": "… war und deren Teilnahme, wenn etwas davon existierte, sicher an das Maß ihrer Neugier nicht heranreichte."
+   },
+   {
+    "lemma": "Sphäre",
+    "surface": "Sphäre",
+    "article": "die",
+    "ipa": "ˈsfɛːʁə",
+    "partOfSpeech": "noun",
+    "meaning": "Der Bereich, zu dem eine Person oder Sache gehört oder in dem sie wirkt.",
+    "sentence": "Du wirst einsam leben, und wenn Du das nicht willst, wahrscheinlich aus Deiner Sphäre herabsteigen müssen."
+   },
+   {
+    "lemma": "Zuflucht",
+    "surface": "Zuflucht",
+    "article": "die",
+    "ipa": "ˈt͡suːˌflʊxt",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Ort, an dem man Schutz vor Gefahr oder Problemen findet.",
+    "sentence": "… Dir verschlossen sein, wir können Dir keinen stillen Platz in Hohen-Cremmen anbieten, keine Zuflucht in unserem Hause, denn es hieße das, dies Haus von aller Welt abschließen, und das zu tun, sind …"
+   },
+   {
+    "lemma": "ankämpfen",
+    "surface": "angekämpft",
+    "ipa": "ˈanˌkɛmp͡fn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Mit großer Mühe versuchen, etwas Schlechtes oder Starkes zu besiegen.",
+    "sentence": "… nicht weiterlesen; ihre Augen füllten sich mit Tränen, und nachdem sie vergeblich dagegen angekämpft hatte, brach sie zuletzt in ein heftiges Schluchzen und Weinen aus, darin sich ihr Herz …"
+   },
+   {
+    "lemma": "begreiflich",
+    "surface": "begreiflich",
+    "ipa": "bəˌɡʁaɪ̯flɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass man verstehen kann, warum etwas geschieht oder jemand so handelt.",
+    "sentence": "»Mir nur zu begreiflich, so sehr ich es beklage, diese letzten Emser Tage nun ohne Sie verbringen zu sollen."
+   }
+  ]
+ },
+ {
+  "name": "Zweiunddreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "apart",
+    "surface": "apart",
+    "ipa": "aˈpaʁt",
+    "partOfSpeech": "adjective",
+    "meaning": "Ungewöhnlich und zugleich schön oder interessant in seiner Wirkung.",
+    "sentence": "Und doch war es eine apart hübsche Wohnung, die jedem, der sie sah, angenehm auffiel, am meisten vielleicht dem alten …"
+   },
+   {
+    "lemma": "kränkeln",
+    "surface": "kränkelte",
+    "ipa": "ˈkʁɛŋkl̩n",
+    "partOfSpeech": "verb",
+    "meaning": "Über längere Zeit immer wieder ein wenig krank sein.",
+    "sentence": "Er war jetzt ausgangs Siebzig, aber wenn Effi, die seit einiger Zeit ziemlich viel kränkelte, ihn brieflich um seinen Besuch bat, so war er am anderen Vormittag auch da und wollte von …"
+   },
+   {
+    "lemma": "Metier",
+    "surface": "Metier",
+    "article": "das",
+    "ipa": "meˈti̯eː",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Beruf oder Bereich, in dem jemand besonders erfahren ist.",
+    "sentence": "»Nur keine Entschuldigungen, meine liebe gnädigste Frau; denn erstens ist es mein Metier, und zweitens bin ich glücklich und beinahe stolz, die drei Treppen so gut noch steigen zu können."
+   },
+   {
+    "lemma": "segnen",
+    "surface": "segne",
+    "ipa": "ˈzeːɡnən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem oder etwas Schutz und Glück wünschen.",
+    "sentence": "»Ich höre von einer Terrassierung des Kreuzbergs sprechen, Gott segne die Stadtverwaltung, und wenn dann erst die kahle Stelle da hinten mehr in Grün stehen wird …"
+   },
+   {
+    "lemma": "umständlich",
+    "surface": "umständlich",
+    "ipa": "ˈʊmˌʃtɛntlɪç",
+    "partOfSpeech": "adjective",
+    "meaning": "So schwierig oder lang, dass es mehr Mühe als nötig macht.",
+    "sentence": "Es kam da so vieles zusammen, daß ein Eindringenwollen in die Geheimnisse jedes einzelnen viel zu umständlich gewesen wäre."
+   },
+   {
+    "lemma": "Zurückhaltung",
+    "surface": "Zurückhaltung",
+    "article": "die",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "Die Art, wenig von sich zu zeigen oder nicht sofort zu handeln.",
+    "sentence": "… Kreuzverhöre der Zwicker noch in Erinnerung hatte, fühlte sich denn auch von dieser Zurückhaltung der Pensionsdamen sehr angenehm berührt; als aber vierzehn Tage vorüber waren, empfand sie …"
+   }
+  ]
+ },
+ {
+  "name": "Dreiunddreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "Gemahl",
+    "surface": "Gemahl",
+    "article": "der",
+    "ipa": "ɡəˈmaːl",
+    "partOfSpeech": "noun",
+    "meaning": "Ein Mann, mit dem eine Frau verheiratet ist.",
+    "sentence": "Alles ging nach Wunsch; Ihr Herr Gemahl ist zu sehr Mann von Welt, um einer Dame eine von ihr vorgetragene Bitte abschlagen zu können; …"
+   },
+   {
+    "lemma": "abschlagen",
+    "surface": "abschlagen",
+    "ipa": "ˈapʃlaːɡŋ",
+    "partOfSpeech": "verb",
+    "meaning": "Man sagt Nein zu einer Bitte oder trennt etwas mit einem Schlag ab.",
+    "sentence": "… Ihr Herr Gemahl ist zu sehr Mann von Welt, um einer Dame eine von ihr vorgetragene Bitte abschlagen zu können; zugleich aber - auch das darf ich Ihnen nicht verschweigen -, ich sah deutlich, daß …"
+   },
+   {
+    "lemma": "verschweigen",
+    "surface": "verschweigen",
+    "ipa": "fɛʁˈʃvaɪ̯ɡən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemand sagt etwas Wichtiges absichtlich nicht.",
+    "sentence": "… ihr vorgetragene Bitte abschlagen zu können; zugleich aber - auch das darf ich Ihnen nicht verschweigen -, ich sah deutlich, daß sein 'Ja' nicht dem entsprach, was er für klug und recht hält."
+   },
+   {
+    "lemma": "rücksichtsvoll",
+    "surface": "rücksichtsvoll",
+    "ipa": "ˈʁʏkzɪçt͡sˌfɔl",
+    "partOfSpeech": "adjective",
+    "meaning": "So, dass man die Wünsche und Gefühle anderer beachtet.",
+    "sentence": "»Ach, ich sehe, du bist sehr rücksichtsvoll, und darüber werde ich mich wohl freuen müssen."
+   },
+   {
+    "lemma": "aufflammen",
+    "surface": "aufflammte",
+    "ipa": "",
+    "partOfSpeech": "verb",
+    "meaning": "Ein Feuer oder starkes Gefühl beginnt plötzlich wieder.",
+    "sentence": "Und bei diesem dritten »wenn ich darf« war das Maß voll; Effi sprang auf, und ein Blick, in dem es wie Empörung aufflammte, traf das Kind."
+   },
+   {
+    "lemma": "krampfhaft",
+    "surface": "krampfhaftes",
+    "ipa": "ˈkʁampfhaft",
+    "partOfSpeech": "adjective",
+    "meaning": "So bemüht, dass es gezwungen wirkt oder kaum gelingt.",
+    "sentence": "Kaum aber, daß Roswitha draußen die Tür ins Schloß gezogen hatte, so riß Effi, weil sie zu ersticken drohte, ihr Kleid auf und verfiel in ein krampfhaftes Lachen."
+   }
+  ]
+ },
+ {
+  "name": "Vierunddreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "entreißen",
+    "surface": "entreißt",
+    "ipa": "ɛntˈʁaɪ̯sn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas mit Kraft aus den Händen oder dem Besitz einer Person nehmen.",
+    "sentence": "Ihre Frau Tochter, wenn nicht etwas geschieht, das sie der Einsamkeit und dem Schmerzlichen ihres nun seit Jahren geführten Lebens entreißt, wird schnell hinsiechen."
+   },
+   {
+    "lemma": "Übel",
+    "surface": "Übel",
+    "article": "das",
+    "ipa": "ˈyːbəl",
+    "partOfSpeech": "noun",
+    "meaning": "Etwas, das Menschen schadet oder ihnen Leid bringt.",
+    "sentence": "Eine Disposition zu Phtisis war immer da, weshalb ich schon vorjahren Ems verordnete; zu diesem alten Übel hat sich nun ein neues gesellt: Ihre Nerven zehren sich auf."
+   },
+   {
+    "lemma": "siechen",
+    "surface": "siecht",
+    "ipa": "ˈziːçən",
+    "partOfSpeech": "verb",
+    "meaning": "Lange schwer krank sein und immer schwächer werden.",
+    "sentence": "Denn, meine gnädigste Frau, was Ihrer Frau Tochter Genesung bringen kann, ist nicht Luft allein; sie siecht hin, weil sie nichts hat als Roswitha."
+   },
+   {
+    "lemma": "Ewigkeit",
+    "surface": "Ewigkeit",
+    "article": "die",
+    "ipa": "ˈeːvɪçkaɪ̯t",
+    "partOfSpeech": "noun",
+    "meaning": "Eine Zeit, die kein Ende hat oder sehr lange dauert.",
+    "sentence": "Aber das ist nun schon wieder eine halbe Ewigkeit her; soll ich hier bis an mein Lebensende den Großinquisitor spielen?"
+   },
+   {
+    "lemma": "behelfen",
+    "surface": "behelfen",
+    "ipa": "bəˈhɛlfən",
+    "partOfSpeech": "verb",
+    "meaning": "Eine Lösung nutzen, obwohl sie nicht besonders gut oder bequem ist.",
+    "sentence": "»Es ist sehr schwer, sich ohne Gesellschaft zu behelfen.«"
+   },
+   {
+    "lemma": "aushalten",
+    "surface": "aushalten",
+    "ipa": "ˈʔaʊ̯shaltn̩",
+    "partOfSpeech": "verb",
+    "meaning": "Etwas Schweres lange ertragen, ohne aufzugeben.",
+    "sentence": "»Ich kann's aushalten."
+   }
+  ]
+ },
+ {
+  "name": "Fünfunddreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "fragend",
+    "surface": "fragend",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So schauend oder klingend, als wolle jemand eine Antwort bekommen.",
+    "sentence": "Mir gefällt das alles nicht; sie nimmt sichtlich ab, und die roten Flecke und der Glanz in den Augen, wenn sie mich mit einem Male so fragend ansieht."
+   },
+   {
+    "lemma": "reizbar",
+    "surface": "reizbar",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Wer reizbar ist, wird schnell wütend oder ungeduldig.",
+    "sentence": "Ich bin so reizbar geworden; alles ärgert mich."
+   },
+   {
+    "lemma": "schleichen",
+    "surface": "schleicht",
+    "ipa": "ˈʃlaɪ̯çən",
+    "partOfSpeech": "verb",
+    "meaning": "Sich langsam und möglichst unbemerkt fortbewegen.",
+    "sentence": "»Unter unseren Leuten bist du sicher; aber es schleicht auch so viel fremdes Gesindel umher.«"
+   },
+   {
+    "lemma": "Gesindel",
+    "surface": "Gesindel",
+    "article": "das",
+    "ipa": "ɡəˈzɪndl̩",
+    "partOfSpeech": "noun",
+    "meaning": "Abwertendes Wort für Menschen, die man für schlecht oder gefährlich hält.",
+    "sentence": "»Unter unseren Leuten bist du sicher; aber es schleicht auch so viel fremdes Gesindel umher.«"
+   },
+   {
+    "lemma": "geraum",
+    "surface": "geraumer",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "Es vergeht eine längere Zeit, bevor etwas geschieht oder endet.",
+    "sentence": "… einschlafen würde, war er aufgestanden, um sich an eine Arbeit zu machen, die schon seit geraumer Zeit der Erledigung harrte."
+   },
+   {
+    "lemma": "harren",
+    "surface": "harrte",
+    "ipa": "ˈharən",
+    "partOfSpeech": "verb",
+    "meaning": "Lange warten, oft ohne zu wissen, wann etwas geschieht.",
+    "sentence": "… er aufgestanden, um sich an eine Arbeit zu machen, die schon seit geraumer Zeit der Erledigung harrte."
+   }
+  ]
+ },
+ {
+  "name": "Sechsunddreißigstes Kapitel",
+  "words": [
+   {
+    "lemma": "schmerzlich",
+    "surface": "schmerzliches",
+    "ipa": "",
+    "partOfSpeech": "adjective",
+    "meaning": "So schlimm, dass es innerlich stark wehtut.",
+    "sentence": "Der Mai war schön, der Juni noch schöner, und Effi, nachdem ein erstes schmerzliches Gefühl, das Rollos Eintreffen in ihr geweckt hatte, glücklich überwunden war, war voll …"
+   },
+   {
+    "lemma": "wohlwollend",
+    "surface": "wohlwollend",
+    "ipa": "ˈvoːlˌvɔlənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Bereit, jemandem freundlich und mit Verständnis zu begegnen.",
+    "sentence": "Den Jagdhund behandelte er wohlwollend, aber doch als ein Wesen auf niederer Stufe."
+   },
+   {
+    "lemma": "beglücken",
+    "surface": "beglückt",
+    "ipa": "bəˈɡlʏkən",
+    "partOfSpeech": "verb",
+    "meaning": "Jemandem große Freude machen oder großes Glück geben.",
+    "sentence": "An allem freute sie sich, atmete beglückt den Duft ein, der von den Raps- und Kleefeldern herüberkam, oder folgte dem Aufsteigen der …"
+   },
+   {
+    "lemma": "Lerche",
+    "surface": "Lerchen",
+    "article": "die",
+    "ipa": "ˈlɛʁçə",
+    "partOfSpeech": "noun",
+    "meaning": "Ein kleiner Vogel, der oft singend über Feldern fliegt.",
+    "sentence": "… den Duft ein, der von den Raps- und Kleefeldern herüberkam, oder folgte dem Aufsteigen der Lerchen und zählte die Ziehbrunnen und Tröge, daran das Vieh zur Tränke ging."
+   },
+   {
+    "lemma": "tapfer",
+    "surface": "tapfer",
+    "ipa": "ˈtapfər",
+    "partOfSpeech": "adjective",
+    "meaning": "So ist jemand, der trotz Angst oder Schmerz weiter handelt.",
+    "sentence": "… jeden Tag, wenn sie mit der Mama um den Teich schritt oder einen Frühapfel vom Zweig brach und tapfer einbiß."
+   },
+   {
+    "lemma": "Allüre",
+    "surface": "Allüren",
+    "article": "die",
+    "ipa": "aˈlyːʁə",
+    "partOfSpeech": "noun",
+    "meaning": "Eine besondere Art, sich zu geben, oft gekünstelt oder auffällig.",
+    "sentence": "… Nerven hast, dann geht es, dann ärgert man sich nicht mehr, dann lacht man über die großen Allüren und das gekräuselte Haar."
+   }
+  ]
+ }
+]

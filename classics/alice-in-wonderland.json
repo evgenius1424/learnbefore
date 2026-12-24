@@ -1,0 +1,329 @@
+[
+ {
+  "name": "Chapter 1: Down the Rabbit-Hole",
+  "words": [
+   {
+    "lemma": "earnestly",
+    "surface": "earnestly",
+    "ipa": "ˈɝnəstɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a very serious and sincere way.",
+    "sentence": "She felt that she was dozing off, and had just begun to dream that she was walking hand in hand with Dinah, and saying to her very earnestly, “Now, Dinah, tell me the truth: did you ever eat a bat?”"
+   },
+   {
+    "lemma": "alas",
+    "surface": "alas",
+    "ipa": "əˈɫæs",
+    "partOfSpeech": "interjection",
+    "meaning": "Used to show sadness or regret about something that has happened.",
+    "sentence": "… key, and Alice’s first thought was that it might belong to one of the doors of the hall; but, alas!"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 2: The Pool of Tears",
+  "words": [
+   {
+    "lemma": "hastily",
+    "surface": "hastily",
+    "ipa": "ˈheɪstəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Quickly and without taking enough care.",
+    "sentence": "After a time she heard a little pattering of feet in the distance, and she hastily dried her eyes to see what was coming."
+   },
+   {
+    "lemma": "hoarse",
+    "surface": "hoarse",
+    "ipa": "ˈhɔɹs",
+    "partOfSpeech": "adjective",
+    "meaning": "Sounding rough and low, often from shouting or illness.",
+    "sentence": "… hands on her lap as if she were saying lessons, and began to repeat it, but her voice sounded hoarse and strange, and the words did not come the same as they used to do:— “How doth the little …"
+   },
+   {
+    "lemma": "weep",
+    "surface": "wept",
+    "ipa": "ˈwip",
+    "partOfSpeech": "verb",
+    "meaning": "To cry, usually quietly and because of strong sadness.",
+    "sentence": "However, she soon made out that she was in the pool of tears which she had wept when she was nine feet high."
+   },
+   {
+    "lemma": "sorrowful",
+    "surface": "sorrowful",
+    "ipa": "ˈsɑɹoʊfəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Feeling or showing great sadness.",
+    "sentence": "cried Alice in a sorrowful tone, “I’m afraid I’ve offended it again!”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 3: A Caucus-Race and a Long Tale",
+  "words": [
+   {
+    "lemma": "ahem",
+    "surface": "Ahem",
+    "ipa": "",
+    "partOfSpeech": "interjection",
+    "meaning": "A sound made by clearing your throat to get attention.",
+    "sentence": "“Ahem!”"
+   },
+   {
+    "lemma": "solemnly",
+    "surface": "solemnly",
+    "ipa": "ˈsɔɫəmɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious manner, without joking or smiling.",
+    "sentence": "“In that case,” said the Dodo solemnly, rising to its feet, “I move that the meeting adjourn, for the immediate adoption of more energetic remedies—” “Speak English!”"
+   },
+   {
+    "lemma": "audibly",
+    "surface": "audibly",
+    "ipa": "ˈɑdəbɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that can be heard by other people.",
+    "sentence": "And the Eaglet bent down its head to hide a smile: some of the other birds tittered audibly."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 5: Advice from a Caterpillar",
+  "words": [
+   {
+    "lemma": "languid",
+    "surface": "languid",
+    "ipa": "ˈɫæŋɡwəd",
+    "partOfSpeech": "adjective",
+    "meaning": "Moving or acting slowly, without much energy or effort.",
+    "sentence": "The Caterpillar and Alice looked at each other for some time in silence: at last the Caterpillar took the hookah out of its mouth, and addressed her in a languid, sleepy voice."
+   },
+   {
+    "lemma": "sternly",
+    "surface": "sternly",
+    "ipa": "ˈstɝnɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a serious, firm way that shows little kindness.",
+    "sentence": "said the Caterpillar sternly."
+   },
+   {
+    "lemma": "chrysalis",
+    "surface": "chrysalis",
+    "ipa": "ˈkɹɪsəɫɪs",
+    "partOfSpeech": "noun",
+    "meaning": "The hard covering in which a young butterfly changes.",
+    "sentence": "“Well, perhaps you haven’t found it so yet,” said Alice; “but when you have to turn into a chrysalis—you will some day, you know—and then after that into a butterfly, I should think you’ll feel …"
+   },
+   {
+    "lemma": "uncommonly",
+    "surface": "uncommonly",
+    "ipa": "ˌənˈkɑmənɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "More than is usual; exceptionally.",
+    "sentence": "“You are old,” said the youth, “as I mentioned before, And have grown most uncommonly fat; Yet you turned a back-somersault in at the door— Pray, what is the reason of that?”"
+   },
+   {
+    "lemma": "timidly",
+    "surface": "timidly",
+    "ipa": "ˈtɪmədɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a hesitant, easily frightened way, lacking confidence to act boldly.",
+    "sentence": "“Not quite right, I’m afraid,” said Alice, timidly; “some of the words have got altered.”"
+   },
+   {
+    "lemma": "indignantly",
+    "surface": "indignantly",
+    "ipa": "ˌɪnˈdɪɡnəntˌɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Angrily, because something seems unfair or insulting.",
+    "sentence": "said Alice indignantly."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 6: Pig and Pepper",
+  "words": [
+   {
+    "lemma": "footman",
+    "surface": "footman",
+    "ipa": "ˈfʊtmən",
+    "partOfSpeech": "noun",
+    "meaning": "A male servant who attended guests and helped in a large home.",
+    "sentence": "… a minute or two she stood looking at the house, and wondering what to do next, when suddenly a footman in livery came running out of the wood—(she considered him to be a footman because he was in …"
+   },
+   {
+    "lemma": "uncivil",
+    "surface": "uncivil",
+    "ipa": "ənˈsɪvəɫ",
+    "partOfSpeech": "adjective",
+    "meaning": "Rude or discourteous in speech or behavior.",
+    "sentence": "He was looking up into the sky all the time he was speaking, and this Alice thought decidedly uncivil."
+   },
+   {
+    "lemma": "bough",
+    "surface": "bough",
+    "ipa": "ˈbaʊ",
+    "partOfSpeech": "noun",
+    "meaning": "A thick branch growing from the main trunk of a tree.",
+    "sentence": "… way to change them—” when she was a little startled by seeing the Cheshire Cat sitting on a bough of a tree a few yards off."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 7: A Mad Tea-Party",
+  "words": [
+   {
+    "lemma": "wearily",
+    "surface": "wearily",
+    "ipa": "ˈwɛɹəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows you are very tired or bored.",
+    "sentence": "Alice sighed wearily."
+   },
+   {
+    "lemma": "sulkily",
+    "surface": "sulkily",
+    "ipa": "",
+    "partOfSpeech": "adverb",
+    "meaning": "In a silent, bad-tempered way after feeling hurt or annoyed.",
+    "sentence": "and the Dormouse sulkily remarked, “If you can’t be civil, you’d better finish the story for yourself.”"
+   },
+   {
+    "lemma": "unwillingly",
+    "surface": "unwillingly",
+    "ipa": "ənˈwɪɫɪŋɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "Without wanting to; only because you have to.",
+    "sentence": "He moved on as he spoke, and the Dormouse followed him: the March Hare moved into the Dormouse’s place, and Alice rather unwillingly took the place of the March Hare."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 8: The Queen’s Croquet-Ground",
+  "words": [
+   {
+    "lemma": "courtier",
+    "surface": "courtiers",
+    "ipa": "ˈkɔɹtiɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person who serves or spends time at a king's court.",
+    "sentence": "… the three gardeners, oblong and flat, with their hands and feet at the corners: next the ten courtiers; these were ornamented all over with diamonds, and walked two and two, as the soldiers did."
+   },
+   {
+    "lemma": "merrily",
+    "surface": "merrily",
+    "ipa": "ˈmɛɹəɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a happy, lively, and carefree way.",
+    "sentence": "After these came the royal children; there were ten of them, and the little dears came jumping merrily along hand in hand, in couples: they were all ornamented with hearts."
+   },
+   {
+    "lemma": "executioner",
+    "surface": "executioner",
+    "ipa": "ˌɛksəkˈjuʃənɝ",
+    "partOfSpeech": "noun",
+    "meaning": "A person whose job is to carry out a death sentence.",
+    "sentence": "“I’ll fetch the executioner myself,” said the King eagerly, and he hurried off."
+   }
+  ]
+ },
+ {
+  "name": "Chapter 9: The Mock Turtle’s Story",
+  "words": [
+   {
+    "lemma": "affectionately",
+    "surface": "affectionately",
+    "ipa": "əˈfɛkʃənətɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows warm, gentle love.",
+    "sentence": "said the Duchess, as she tucked her arm affectionately into Alice’s, and they walked off together."
+   },
+   {
+    "lemma": "tut",
+    "surface": "Tut",
+    "ipa": "ˈtət",
+    "partOfSpeech": "interjection",
+    "meaning": "A sound made to show annoyance or disappointment.",
+    "sentence": "“Tut, tut, child!”"
+   },
+   {
+    "lemma": "simpleton",
+    "surface": "simpleton",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A person thought to be foolish or easily tricked.",
+    "sentence": "“Well, then,” the Gryphon went on, “if you don’t know what to uglify is, you are a simpleton.”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 10: The Lobster Quadrille",
+  "words": [
+   {
+    "lemma": "contemptuous",
+    "surface": "contemptuous",
+    "ipa": "kənˈtɛmptʃuəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Showing that you think someone or something is worthless.",
+    "sentence": "… continued as follows When the sands are all dry, he is gay as a lark, And will talk in contemptuous tones of the Shark, But, when the tide rises and sharks are around, His voice has a timid and …"
+   },
+   {
+    "lemma": "tremulous",
+    "surface": "tremulous",
+    "ipa": "ˈtɹɛmjəɫəs",
+    "partOfSpeech": "adjective",
+    "meaning": "Shaking slightly, especially because of fear, weakness, or nervousness.",
+    "sentence": "… tones of the Shark, But, when the tide rises and sharks are around, His voice has a timid and tremulous sound.]"
+   },
+   {
+    "lemma": "faintly",
+    "surface": "faintly",
+    "ipa": "ˈfeɪntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "In a way that shows very little strength or clarity.",
+    "sentence": "and ran the faster, while more and more faintly came, carried on the breeze that followed them, the melancholy words:— “Soo—oop of the e—e—evening, Beautiful, beautiful Soup!”"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 11: Who Stole the Tarts?",
+  "words": [
+   {
+    "lemma": "indignant",
+    "surface": "indignant",
+    "ipa": "ˌɪnˈdɪɡnənt",
+    "partOfSpeech": "adjective",
+    "meaning": "Angry because something seems unfair or wrong.",
+    "sentence": "Alice began in a loud, indignant voice, but she stopped hastily, for the White Rabbit cried out, “Silence in the court!”"
+   },
+   {
+    "lemma": "dunce",
+    "surface": "dunce",
+    "ipa": "",
+    "partOfSpeech": "noun",
+    "meaning": "A person thought to be stupid or unable to learn.",
+    "sentence": "“Do you take me for a dunce?"
+   }
+  ]
+ },
+ {
+  "name": "Chapter 12: Alice’s Evidence",
+  "words": [
+   {
+    "lemma": "diligently",
+    "surface": "diligently",
+    "ipa": "ˈdɪɫədʒəntɫi",
+    "partOfSpeech": "adverb",
+    "meaning": "With careful, steady effort and attention to work.",
+    "sentence": "… and their slates and pencils had been found and handed back to them, they set to work very diligently to write out a history of the accident, all except the Lizard, who seemed too much overcome to …"
+   },
+   {
+    "lemma": "tinkling",
+    "surface": "tinkling",
+    "ipa": "ˈtɪŋkəɫɪŋ",
+    "partOfSpeech": "noun",
+    "meaning": "A series of small, clear ringing sounds.",
+    "sentence": "… wind, and the pool rippling to the waving of the reeds—the rattling teacups would change to tinkling sheep-bells, and the Queen’s shrill cries to the voice of the shepherd boy—and the sneeze of …"
+   }
+  ]
+ }
+]
