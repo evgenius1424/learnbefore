@@ -2,7 +2,7 @@ import { expect, test } from 'vite-plus/test'
 import { readable } from '../src/app/parts'
 import { pickWords } from '../src/picker/picker'
 import { tokenize } from '../src/picker/tokens'
-import { lexicon } from './fixtures'
+import { lexicon } from './fixtures-english'
 
 test.each([
   ['Add 1 heaped teaspoon of baking powder.', 'heap', ['untidy pile', 'give in large amounts']],

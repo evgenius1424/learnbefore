@@ -9,7 +9,11 @@ import type { SyncRecord } from '../src/sync/local'
 import { merge, type CollectedWord } from '../src/words/record'
 
 vi.mock('../src/books/picking', async () => {
-  const [{ withSenses }, { lexicon, russianLexicon }] = await Promise.all([import('../src/books/cards'), import('./fixtures')])
+  const [{ withSenses }, { lexicon }, { russianLexicon }] = await Promise.all([
+    import('../src/books/cards'),
+    import('./fixtures-english'),
+    import('./fixtures-russian'),
+  ])
   return {
     fillSenses: async (chapters: WireChapter[], language: string, level: ComfortLevel) =>
       withSenses(language === 'ru' ? russianLexicon : lexicon, level, chapters),

@@ -2,7 +2,10 @@ import { expect, test } from 'vite-plus/test'
 import type { Language, Lexicon } from '../src/picker/lexicon'
 import { iosWordLimit, pickWords } from '../src/picker/picker'
 import { tokenize } from '../src/picker/tokens'
-import { germanGoldens, germanLexicon, goldens, levels, lexicon, russianGoldens, russianLexicon, type Golden } from './fixtures'
+import { levels, type Golden } from './fixtures'
+import { germanGoldens, germanLexicon } from './fixtures-german'
+import { goldens, lexicon } from './fixtures-english'
+import { russianGoldens, russianLexicon } from './fixtures-russian'
 
 test('picks mostly the same English words as iOS from raw text', () => {
   expect(sharedPicks(goldens, lexicon, 'en')).toBeGreaterThan(0.95)

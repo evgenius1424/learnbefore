@@ -1,7 +1,7 @@
 import { expect, test } from 'vite-plus/test'
 import { needsSenses, toWire, withSenses } from '../src/books/cards'
 import { pickWords } from '../src/picker/picker'
-import { goldens, lexicon } from './fixtures'
+import { goldens, lexicon } from './fixtures-english'
 
 test('a book goes over the wire as words only and comes back with meanings from the dictionary', () => {
   const chapters = [{ name: 'one', words: [{ lemma: 'trudge', surface: 'trudged', ipa: 'x', partOfSpeech: 'verb', meaning: 'walk slowly', example: '' }] }]

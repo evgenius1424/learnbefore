@@ -1,7 +1,7 @@
 import { expect, test } from 'vite-plus/test'
 import { pickWords, type ComfortLevel } from '../src/picker/picker'
 import { tokenize } from '../src/picker/tokens'
-import { lexicon } from './fixtures'
+import { lexicon } from './fixtures-english'
 
 const lemmas = (text: string, level: ComfortLevel) => pickWords(lexicon, tokenize(text), level).map((word) => word.lemma)
 
