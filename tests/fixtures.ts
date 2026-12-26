@@ -23,14 +23,7 @@ export const levels: ComfortLevel[] = ['gettingBy', 'comfortable', 'almostFluent
 
 const sql = await initSqlJs()
 
-export const lexicon = openLexicon('en')
-export const germanLexicon = openLexicon('de')
-export const russianLexicon = openLexicon('ru')
-export const goldens = readGoldens('en')
-export const germanGoldens = readGoldens('de')
-export const russianGoldens = readGoldens('ru')
-
-function openLexicon(language: Language): Lexicon {
+export function openLexicon(language: Language): Lexicon {
   return new Lexicon(sql, {
     language,
     database: readFileSync(`public/lexicon-${language}.sqlite`),
@@ -40,7 +33,7 @@ function openLexicon(language: Language): Lexicon {
   })
 }
 
-function readGoldens(language: Language): Golden[] {
+export function readGoldens(language: Language): Golden[] {
   const folder = `parity/${language}`
   if (!existsSync(`${folder}/golden`)) return []
   return readdirSync(`${folder}/golden`)
